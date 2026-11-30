@@ -10,7 +10,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-<style>html,body{margin:0;background:#F9FAFD}img{max-width:100%}*{box-sizing:border-box}#measure{position:absolute;left:-20000px;top:0;width:1440px;visibility:hidden;display:none}</style>
+<style>html,body{margin:0;background:#F9FAFD}img{max-width:100%}*{box-sizing:border-box}#measure{position:absolute;left:-20000px;top:0;width:1440px;visibility:hidden;display:none}
+/* phones: form fields at 16px so iPhone does not zoom the page in when a field is tapped */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+</style>
 <style>
 /* v2 phone header */
 .yv-h{position:sticky!important;top:0;z-index:60;background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
@@ -67,6 +70,10 @@ html.yv-menu .yv-drawer{opacity:1;transform:none;pointer-events:auto}
 }
 /* phone: masterclass detail chips keep their compact size (two neat rows) */
 @media (max-width:699px){
+/* masterclass chapters: the title gets the whole first line, its formats and length go under it */
+#root div[style*="padding: 18px 22px; border-bottom: 1px solid #EEF4F5"]{flex-wrap:wrap!important;row-gap:2px!important;column-gap:12px!important}
+#root div[style*="padding: 18px 22px; border-bottom: 1px solid #EEF4F5"] > span[style*="flex: 1"]{flex:1 1 calc(100% - 54px)!important}
+#root div[style*="padding: 18px 22px; border-bottom: 1px solid #EEF4F5"] > span:nth-child(3){margin-inline-start:50px}
 #root div[style*="max-width: 470px"]{font-size:15px!important;gap:10px!important}
 #root span[style*="padding: 12px 18px; border-radius: 16px"]{padding:9px 14px!important;border-radius:14px!important}
 #root span[style*="padding: 12px 18px; border-radius: 16px"]>span{font-size:17px!important}

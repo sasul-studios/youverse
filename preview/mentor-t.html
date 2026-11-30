@@ -296,7 +296,7 @@ body.mside #intro,body.mside #ask,body.mside #cast{display:none}
  .goal{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 14px 15px}.goal i{width:38px;height:38px}.goal b{font-size:14.5px;line-height:1.5}.goal small{display:none}
  .chead{margin-bottom:18px}
  .cact{width:100%;flex-wrap:nowrap}.gpill{flex:1;min-width:0;max-width:none}#editGoal{display:none}.fbtn{flex:none}
- .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px 4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters select{flex-shrink:0}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filters select{width:100%;min-width:0;padding:0 12px;text-overflow:ellipsis}   /* all four filters in view: nothing cut at the screen edge */.filters::-webkit-scrollbar{display:none}.filters select{flex-shrink:0}
  .front{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-18px;padding:10px 14vw 26px;scrollbar-width:none}
  .front::-webkit-scrollbar{display:none}
  .front .pst{width:72vw;max-width:310px;scroll-snap-align:center}
@@ -323,6 +323,9 @@ body.mside #intro,body.mside #ask,body.mside #cast{display:none}
  #sky canvas,.lt .halo,.ihint i,.grain,.fx.ready .fframe .pimg img{animation:none!important}
  .pin,.pimg img{transition:none!important}
 }
+
+/* phones: form fields at 16px so iPhone does not zoom the page in when a field is tapped */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body class="cold">

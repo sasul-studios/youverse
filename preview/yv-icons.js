@@ -27,7 +27,7 @@ window.YVI=function(n,s,c,w){return '<svg class="yvi" viewBox="0 0 24 24" width=
 window.YVI.paths=P;
 /* placeholders waiting for the client: «[X]» shows as red «(X لاحقاً)» so we can tell them apart */
 const st=document.createElement('style');st.textContent='.yv-later{color:#E5484D!important;font-weight:700}';(document.head||document.documentElement).appendChild(st);
-const lbl=(x,en)=>{x=x.trim();if(en){if(/name/i.test(x))x='Name';return '('+x+', later)';}
+const lbl=(x,en)=>{x=x.trim().replace(/[.،,؛;:]+$/,'');   /* no stray full stop before «لاحقاً» / «later» */if(en){if(/name/i.test(x))x='Name';return '('+x+', later)';}
  if(/^اسم/.test(x))x='الاسم';return '('+x+' لاحقاً)';};
 window.YVLater=function(root,en){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];let n;
  while((n=w.nextNode()))if(/\[[^\]]+\]/.test(n.nodeValue)&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('script,style,textarea,.yv-later')))list.push(n);
