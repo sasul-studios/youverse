@@ -3,7 +3,7 @@
 (function(){
 const en=new URLSearchParams(location.search).get('lang')==='en';
 const V3=/-v3\.html$/.test(location.pathname),X=V3?'-v3':'';
-const APP='app'+X+'.html',TEST='test'+X+'.html',FINDER='finder'+X+'.html',MENTOR='mentor'+X+'.html';
+const APP='app'+X+'.html',TEST='test'+X+'.html',FINDER='finder'+X+'.html',MENTOR='mentor'+X+'.html',PARTNER='partner.html';
 let light=null;try{light=localStorage.getItem('yvLight');}catch(e){}
 const LN={ar:{H:'الأفق',F:'الصانع',O:'المدار',S:'الشرارة',C:'البوصلة'},en:{H:'Horizon',F:'Forge',O:'Orbit',S:'Spark',C:'Compass'}};
 const box=document.getElementById('yv-shell');const page=box&&box.dataset.page||'';
@@ -15,8 +15,7 @@ const I={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0
  mentor:'<path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><path d="M8.5 10h7M8.5 13h4.5"/>',
  you:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
-const links=[['home',T.home,APP+h],['finder',T.finder,FINDER+q],['partner',T.partner,APP+h.replace('#','#')+'' ],['mentor',T.mentor,MENTOR+q],['you',en?'My Space':'مساحتي',APP+(en?'#you-en':'#you')]];
-links[2][2]=APP+(en?'#en':'#home');   /* YouPartner lives on the home page for now */
+const links=[['home',T.home,APP+h],['finder',T.finder,FINDER+q],['partner',T.partner,PARTNER+q],['mentor',T.mentor,MENTOR+q],['you',en?'My Space':'مساحتي',APP+(en?'#you-en':'#you')]];
 const tLabel=light&&LN.ar[light]?T.your+LN[en?'en':'ar'][light]:T.test,tHref=light?FINDER+q:TEST+q;
 const nav=links.map(([k,t,u])=>'<a href="'+u+'"'+(k===page?' class="on" aria-current="page"':'')+'>'+svg(k)+'<span>'+t+'</span></a>').join('');
 const other=location.pathname.split('/').pop()+(en?'':'?lang=en');

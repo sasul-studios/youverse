@@ -26,7 +26,7 @@ function header(k){
  return `<header style="background: #FFFFFF; border-bottom: 1px solid #E6EEF0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="Main${E}.dc.html" aria-label="${en?'Youverse home':'Youverse الرئيسية'}"><img src="img/logo-h128.webp" alt="Youverse" style="height: 44px; display: block"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; font-weight: 700"><a href="Main${E}.dc.html"${on('Main.dc.html')}>${L.home}</a><a href="YouFinder${E}.dc.html"${on('YouFinder.dc.html')}>YouFinder</a><a href="Main${E}.dc.html#worlds">YouPartner</a><a href="mentor.html${en?'?lang=en':''}">${L.mentor}</a><a href="You${E}.dc.html"${on('You.dc.html')}>${L.you}</a></nav>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; font-weight: 700"><a href="Main${E}.dc.html"${on('Main.dc.html')}>${L.home}</a><a href="YouFinder${E}.dc.html"${on('YouFinder.dc.html')}>YouFinder</a><a href="partner.html${en?'?lang=en':''}">YouPartner</a><a href="mentor.html${en?'?lang=en':''}">${L.mentor}</a><a href="You${E}.dc.html"${on('You.dc.html')}>${L.you}</a></nav>
 <div style="display: flex; gap: 12px; align-items: center">
 <a href="Register${E}.dc.html" style="font-weight: 700; padding: 12px 18px">${L.login}</a>
 <a href="${other}" style="font-family: ${L.langFont}; font-weight: 700; border: 1px solid #CFE3E6; padding: 10px 14px; border-radius: 12px">${L.lang}</a>
@@ -58,10 +58,10 @@ window.yvHeader=function(box,phone){yh(box,phone);
 function portal(en){
  const D=en?[
   {h:'YouFinder.dc.html',t:'YouFinder World',d:'People who built something real, each with their own world.',i:'finder',bg:'#0C1E25',fg:'#FFFFFF',sub:'rgba(232,244,246,0.75)',ib:'rgba(92,225,230,0.12)',ic:'#5CE1E6',bb:'#BFF3F5',bc:'#032E36'},
-  {h:'Main-EN.dc.html#worlds',t:'YouPartner World',d:'Partners who open doors: internships, masterclasses and certificates.',i:'partner',bg:'#DFF4F5',fg:'#032E36',sub:'#3E5C62',ib:'#FFFFFF',ic:'#127F87',bb:'#032E36',bc:'#FFFFFF'},
+  {h:'partner.html?lang=en',t:'YouPartner World',d:'Partners who open doors: internships, masterclasses and certificates.',i:'partner',bg:'#DFF4F5',fg:'#032E36',sub:'#3E5C62',ib:'#FFFFFF',ic:'#127F87',bb:'#032E36',bc:'#FFFFFF'},
   {h:'mentor.html?lang=en',t:'YouMentor',d:'Book a one-to-one online session with a mentor in your field.',i:'mentor',bg:'#FBF1DE',fg:'#032E36',sub:'#5B5446',ib:'#FFFFFF',ic:'#9A6A12',bb:'#032E36',bc:'#FFFFFF'}]:[
   {h:'YouFinder.dc.html',t:'عالم يو فايندر',d:'شخصيات بنت شيئاً حقيقياً، ولكل منها عالمها.',i:'finder',bg:'#0C1E25',fg:'#FFFFFF',sub:'rgba(232,244,246,0.75)',ib:'rgba(92,225,230,0.12)',ic:'#5CE1E6',bb:'#BFF3F5',bc:'#032E36'},
-  {h:'Main.dc.html#worlds',t:'عالم يو بارتنر',d:'جهات تفتح لك الأبواب: تدريب وماستركلاس وشهادات.',i:'partner',bg:'#DFF4F5',fg:'#032E36',sub:'#3E5C62',ib:'#FFFFFF',ic:'#127F87',bb:'#032E36',bc:'#FFFFFF'},
+  {h:'partner.html',t:'عالم يو بارتنر',d:'جهات تفتح لك الأبواب: تدريب وماستركلاس وشهادات.',i:'partner',bg:'#DFF4F5',fg:'#032E36',sub:'#3E5C62',ib:'#FFFFFF',ic:'#127F87',bb:'#032E36',bc:'#FFFFFF'},
   {h:'mentor.html',t:'عالم يو مينتور',d:'احجز جلسة فردية أونلاين مع مرشد في تخصصك.',i:'mentor',bg:'#FBF1DE',fg:'#032E36',sub:'#5B5446',ib:'#FFFFFF',ic:'#9A6A12',bb:'#032E36',bc:'#FFFFFF'}];
  const T=en?{badge:'A platform to discover yourself and your skills',h1:'Discover your world,<br>begin your journey',sub:'Three worlds are waiting for you. Choose what suits you and step in.',go:'Enter',dark:'The world is dark.',find:'Find your Light.',orb:'Ten questions tell you which Light you are, and which world you belong to.',cta:'Take the test'}
            :{badge:'منصة لاكتشاف الذات والمهارات',h1:'اكتشف عالمك،<br>وابدأ رحلتك',sub:'ثلاثة عوالم بانتظارك. اختر ما يناسبك وادخل.',go:'ادخل',dark:'العالم مظلم.',find:'اكتشف ضوءك.',orb:'عشرة أسئلة تخبرك أي ضوء أنت، وأي عالم تنتمي إليه.',cta:'ابدأ الاختبار'};
@@ -102,6 +102,7 @@ if(window.YVI){const Y=window.YVI,M={'📖':'book','⏱️':'clock','⏱':'clock
   s=s.replace(/aria-hidden="true">✦<\/div>/g,'aria-hidden="true">'+Y('sparkle',28,'#4A3F75')+'</div>');
   {const X=TEST==='test.html'?'':'-v3';s=s.split('href="YouFinder-EN.dc.html"').join('href="finder'+X+'.html?lang=en"').split('href="YouFinder.dc.html"').join('href="finder'+X+'.html"');if(X)s=s.split('href="mentor.html').join('href="mentor-v3.html');}
   s=s.split('href="test.html?lang=en"').join('href="'+TEST+'?lang=en"').split('href="test.html"').join('href="'+TEST+'"');
+  s=s.split('href="Main-EN.dc.html#worlds"').join('href="partner.html?lang=en"').split('href="Main.dc.html#worlds"').join('href="partner.html"');   /* YouPartner has its own page */
   P[k]=s;}}
 
 /* styles for this round */
