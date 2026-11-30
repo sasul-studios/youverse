@@ -265,7 +265,7 @@ textarea:focus{border-color:var(--cyan)}textarea::placeholder{color:rgba(234,244
 #side{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:44px 32px 90px}
 #side .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 #side .top h1{font-size:clamp(42px,5vw,64px);color:#fff}#side .top p{margin:8px 0 0;color:var(--mut);font-size:17px;line-height:1.8}
-.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:26px}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:26px}.panel>*{min-width:0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
 .box h3{font-size:24px;margin-bottom:4px;color:#fff}.box .hint{color:var(--mut);font-size:13px;margin-bottom:14px}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.kp .box{padding:18px}.kp small{color:var(--mut);font-size:13px;font-weight:700}.kp b{display:block;font-size:28px;margin-top:6px}
@@ -278,8 +278,8 @@ textarea:focus{border-color:var(--cyan)}textarea::placeholder{color:rgba(234,244
 .row small.udate{color:rgba(234,244,246,.75)}.row small.unote{color:#fff;font-size:13.5px;margin-top:2px}
 .row .acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .st{display:inline-block;border-radius:20px;padding:3px 9px;font-size:11.5px;font-weight:800}.st.ok{background:rgba(30,158,106,.16);color:#5FD3A0}.st.wait{background:rgba(242,169,59,.14);color:#F2C06B}
-.price{display:flex;gap:10px}.price label{flex:1;font-size:13px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;gap:6px}
-.price input{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;outline:none;background:var(--card);color:#fff;color-scheme:dark}
+.price{display:flex;gap:10px}.price label{flex:1;min-width:0;font-size:13px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;gap:6px}
+.price input{width:100%;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;outline:none;background:var(--card);color:#fff;color-scheme:dark}
 .applyb{background:rgba(242,169,59,.07)!important;border-color:rgba(242,169,59,.28)!important}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#0E1828;border:1px solid var(--line);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;z-index:150;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 body.mside #intro,body.mside #ask,body.mside #cast{display:none}
@@ -315,7 +315,7 @@ body.mside #intro,body.mside #ask,body.mside #cast{display:none}
  .fbtns .btn.lc{display:none}
  .fx-x{top:10px;inset-inline-end:14px;width:36px;height:36px;font-size:18px}
  #side{padding:26px 16px 70px}#side .top p{font-size:15.5px}
- .panel,.kp{grid-template-columns:1fr}.kp{grid-template-columns:repeat(3,1fr)}.kp b{font-size:22px}
+ .panel,.kp{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(3,1fr)}.kp b{font-size:22px}
  .row{flex-wrap:wrap}.row .acts{width:100%;margin-inline-start:56px;justify-content:flex-start}
  .sheet{padding:22px 18px 40px}
 }
@@ -492,7 +492,7 @@ const rel=t=>{if(!t)return '—';const d=Math.round((dayStart(t)-dayStart(new Da
 const nextTxt=m=>m.sample?later(en?'Slot':'الموعد'):rel(nextSlot(m));
 /* poster art: the mentor's photo when there is one, otherwise a lit placeholder */
 const art=(m,w)=>m.photo?`<span class="pimg"><img class="ph" src="${esc(m.photo)}" alt="" decoding="async"${w<600?' loading="lazy"':''}></span>`
- :`<span class="pimg art"${w>600?` style="background:url(img/mentors/${m.v||'stage'}-${m.l}-480.webp) center/cover"`:''}><img src="img/mentors/${m.v||'stage'}-${m.l}-${w}.webp" alt="" decoding="async"${w<600?' loading="lazy"':''}></span>${m.v?'':`<span class="ini">${esc(m.ini)}</span>`}`;
+ :`<span class="pimg art"${w>600?` style="background:url(img/mentors/${m.v||'stage'}-${m.l}-480.webp) center/cover"`:''}><img src="img/mentors/${m.v||'stage'}-${m.l}-${w}.webp"${w<600?` srcset="img/mentors/${m.v||'stage'}-${m.l}-480.webp 480w, img/mentors/${m.v||'stage'}-${m.l}-800.webp 800w" sizes="(max-width:760px) 72vw, 300px" loading="lazy"`:''} alt="" decoding="async"></span>${m.v?'':`<span class="ini">${esc(m.ini)}</span>`}`;
 
 /* ---------- the sky: stars drawn once ---------- */
 (function(){const mob=innerWidth<760,dpr=Math.min(devicePixelRatio||1,mob?1.5:2);const NS=mob?[44,14,6]:[105,30,12];
