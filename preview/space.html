@@ -82,7 +82,7 @@ const T=EN?{hi:'Hello',space:'My Space',nolight:'You have not taken the test yet
  acc:'حسابي',name:'الاسم الكامل',save:'حفظ',newpw:'كلمة مرور جديدة',chpw:'تغيير كلمة المرور',out:'تسجيل الخروج',saved:'تم الحفظ.',pwShort:'8 أحرف على الأقل.',pwOk:'تم تغيير كلمة المرور.',
  st:{pending_payment:['بانتظار الدفع','w'],pending_consent:['بانتظار موافقة ولي الأمر','w'],confirmed:['مؤكدة','g'],cancelled:['ملغاة','r'],completed:['مكتملة',''],no_show:['لم يُحضَر','r']},
  os:{pending:['معلّق','w'],paid:['مدفوع','g'],failed:['فشل','r'],cancelled:['ملغى','r'],refunded:['مسترد','w']},min:'دقيقة',q:'ر.ق',monthly:'شهري',yearly:'سنوي'};
-const loc=EN?'en-GB':'ar-QA';
+const loc=EN?'en-GB':'ar-QA-u-nu-latn';
 const dt=d=>new Date(d).toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});
 const dtt=d=>new Date(d).toLocaleString(loc,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const pill=(m,k)=>{const v=m[k]||[k,''];return `<span class="pill ${v[1]}">${esc(v[0])}</span>`;};

@@ -89,7 +89,7 @@ let session=null;
 })();
 async function loadOrders(){
  const {data}=await SB.from('orders').select('item_type,item_label,amount_qar,status,skipcash_status_id,env,created_at').order('created_at',{ascending:false}).limit(15);
- $('#orders').innerHTML=(data&&data.length?data:[]).map(o=>{const s=ST[o.status]||[o.status,''];return `<tr><td>${esc(o.item_label||o.item_type)}</td><td>${o.amount_qar} ر.ق</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td>${o.skipcash_status_id==null?'—':(SC[o.skipcash_status_id]||o.skipcash_status_id)}</td><td>${o.env==='production'?'حقيقي':'تجربة'}</td><td>${new Date(o.created_at).toLocaleString('ar-QA')}</td></tr>`}).join('')||'<tr><td colspan="6" style="color:var(--mut)">لا توجد طلبات بعد</td></tr>';
+ $('#orders').innerHTML=(data&&data.length?data:[]).map(o=>{const s=ST[o.status]||[o.status,''];return `<tr><td>${esc(o.item_label||o.item_type)}</td><td>${o.amount_qar} ر.ق</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td>${o.skipcash_status_id==null?'—':(SC[o.skipcash_status_id]||o.skipcash_status_id)}</td><td>${o.env==='production'?'حقيقي':'تجربة'}</td><td>${new Date(o.created_at).toLocaleString('ar-QA-u-nu-latn')}</td></tr>`}).join('')||'<tr><td colspan="6" style="color:var(--mut)">لا توجد طلبات بعد</td></tr>';
 }
 document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=async()=>{
  const t=b.dataset.t,body={item_type:t,first_name:$('#fn').value,last_name:$('#ln').value,phone:$('#ph').value};
