@@ -29,14 +29,14 @@
 .load{position:absolute;bottom:52px;left:50%;width:150px;height:2px;margin-left:-75px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;display:none;transition:opacity .5s}
 .load span{display:block;height:100%;width:0;background:linear-gradient(90deg,#5CE1E6,#D9D5F5);transition:width .2s}
 .top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:22px 36px;z-index:5}
-.skip{transition:opacity .2s;color:#fff;text-decoration:none;font-size:14px;padding:9px 18px;border-radius:30px;background:linear-gradient(180deg,rgba(150,170,200,.20),rgba(90,110,145,.16));-webkit-backdrop-filter:blur(26px) saturate(140%) brightness(1.05);backdrop-filter:blur(26px) saturate(140%) brightness(1.05);border:1px solid rgba(150,180,240,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.22);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.skip{transition:opacity .2s;color:#fff;text-decoration:none;font-size:14px;padding:9px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(150,170,200,.20),rgba(90,110,145,.16));-webkit-backdrop-filter:blur(26px) saturate(140%) brightness(1.05);backdrop-filter:blur(26px) saturate(140%) brightness(1.05);border:1px solid rgba(150,180,240,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.22);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .dim{position:absolute;inset:0;background:#02050d;opacity:0;pointer-events:none;transition:opacity .3s ease-out}   /* laptop: extra scroll on the title screen darkens the sky */
 .hero{position:absolute;inset:0;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 60px}
 .hero h1{font-family:Amiri,serif;font-size:clamp(46px,6.4vw,92px);color:#fff;margin:0 0 4px;line-height:1.3;text-shadow:0 0 34px rgba(92,225,230,.35),0 4px 30px rgba(0,0,0,.55)}
 .hero .sub{font-family:Amiri,serif;font-size:clamp(26px,3vw,40px);color:#DDF7F8;margin:0 0 34px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
 .hero p{font-size:clamp(15px,1.4vw,19px);color:rgba(236,243,250,.82);max-width:560px;line-height:1.9;margin:30px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.55)}
-.cta{display:inline-block;background:#5CE1E6;color:#032E36;text-decoration:none;font-weight:800;padding:17px 44px;border-radius:40px;font-size:18px;box-shadow:0 14px 40px rgba(92,225,230,.35)}
-.cta3{display:inline-block;margin:14px 8px 0;color:#EAFBFC;text-decoration:none;font-weight:700;padding:14px 38px;border-radius:40px;font-size:16px;border:1.5px solid rgba(92,225,230,.7);background:rgba(92,225,230,.08);transition:background .3s,transform .3s}.cta3:hover{background:rgba(92,225,230,.18);transform:translateY(-2px)}.cta3[hidden]{display:none}
+.cta{display:inline-block;background:#5CE1E6;color:#032E36;text-decoration:none;font-weight:800;padding:17px 44px;border-radius:14px;font-size:18px;box-shadow:0 14px 40px rgba(92,225,230,.35)}
+.cta3{display:inline-block;margin:14px 8px 0;color:#EAFBFC;text-decoration:none;font-weight:700;padding:14px 38px;border-radius:14px;font-size:16px;border:1.5px solid rgba(92,225,230,.7);background:rgba(92,225,230,.08);transition:background .3s,transform .3s}.cta3:hover{background:rgba(92,225,230,.18);transform:translateY(-2px)}.cta3[hidden]{display:none}
 .cta2{display:block;margin-top:16px;color:#BFF3F5;text-decoration:none;font-size:15px}
 /* laptop hover: the main button lifts, glows and a light sweeps across it; the second link lights up with an underline */
 .cta{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s}
@@ -113,12 +113,16 @@ html.vb #scene,html.vb .top{display:none}
 .bkbg{position:absolute;inset:-3%;background:#04070f url(v5d/cosmos-2x.webp) center/cover no-repeat;animation:bkz 26s ease-in-out infinite alternate;will-change:transform}
 @media (max-aspect-ratio:1/1){.bkbg{background-image:url(v5/cosmos-2x.webp)}}
 @keyframes bkz{from{transform:scale(1)}to{transform:scale(1.06)}}
-.bkv{position:absolute;inset:0;background:radial-gradient(ellipse 78% 66% at 50% 52%,rgba(2,6,18,.66) 0%,rgba(2,6,18,.44) 50%,rgba(2,6,18,.18) 88%)}
+.bkv{position:absolute;inset:0;background:radial-gradient(ellipse 78% 66% at 50% 52%,rgba(2,6,18,.74) 0%,rgba(2,6,18,.6) 55%,rgba(2,6,18,.46) 100%)}   /* a little darker */
 .bklogo{position:absolute;top:20px;inset-inline-start:22px;z-index:2}.bklogo img{height:30px;width:auto;display:block}
 .hero.bk{position:relative;inset:auto;opacity:1;pointer-events:auto;min-height:100vh;min-height:100svh;z-index:1;padding:96px 24px 70px}
-.lo{--c:#5CE1E6;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;flex:none;
- background:radial-gradient(circle at 36% 30%,#fff 0%,color-mix(in srgb,var(--c) 70%,#fff) 30%,var(--c) 62%,color-mix(in srgb,var(--c) 55%,#03060E) 100%);
- box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 14%,transparent),0 0 60px -6px var(--c)}
+.lo{--c:#5CE1E6;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 44px;flex:none;
+ background:radial-gradient(circle at 36% 30%,#fff 0%,color-mix(in srgb,var(--c) 70%,#fff) 30%,var(--c) 62%,color-mix(in srgb,var(--c) 70%,#03060E) 100%);
+ box-shadow:0 0 34px 4px color-mix(in srgb,var(--c) 60%,transparent),0 0 90px 18px color-mix(in srgb,var(--c) 22%,transparent);   /* a soft glow that fades out: no hard edge */
+ animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.07);opacity:1}}
+.hero.bk h1{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.lo{animation:none}}
 .btns{display:flex;flex-direction:column;align-items:center}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;font-size:15px}
 .links a{color:#BFF3F5;text-decoration:none;border-bottom:1px solid rgba(191,243,245,.35);padding-bottom:2px;transition:color .3s,border-color .3s}
@@ -138,7 +142,6 @@ html.vb #scene,html.vb .top{display:none}
 </head>
 <body>
 <section id="back" aria-label="Youverse"><div class="bkbg"></div><div class="bkv"></div>
- <a class="bklogo" href="app.html#home"><img src="img/logo-light.webp" alt="Youverse" width="81" height="30"></a>
  <div class="hero bk" id="bk"></div></section>
 <script src="yv-icons.js"></script>
 <script>/* the welcome text and buttons for each kind of visitor (formal Arabic, like the rest of the site) */

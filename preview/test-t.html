@@ -128,7 +128,11 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="preload" as="image" href="img/logo-light.webp">
-<style>html,body{overscroll-behavior-y:none}a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}</style>
+<style>html,body{overscroll-behavior-y:none}a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.bkh{font-size:clamp(30px,4.4vw,44px);line-height:1.35;color:#fff;margin:0 0 8px;text-align:center}
+.bkl{font-size:clamp(16px,2vw,18px);color:rgba(234,244,246,.72);margin:0 auto 6px;text-align:center}
+/* one button shape across the site: a rounded rectangle like «أعد الاختبار» (radius 14px) */
+.btn{border-radius:14px!important}.field{border-radius:14px}</style>
 </head>
 <body class="dark">
 <div class="bg"></div>
@@ -189,7 +193,7 @@ function render(anim){const t=T();let h='';document.body.className=(S.screen==='
   <p class="err" id="err"></p><button class="btn" id="reveal" type="button" style="margin-top:4px">${esc(t.emailBtn)}</button><p class="note">${esc(t.emailNote)}</p></section>`;}
  else if(S.screen==='back'){const L=t.lights[S.light],c=D.COLORS[S.light],b=BK[lang];
   h=`<section class="screen c" style="--c:${c}"><div class="orb" style="--c:${c}">${YVI(S.light,40,"#032E36",1.6)}</div>
-  <p class="hello st" style="--d:.1s">${esc(b.hello(S.name.trim()))}</p><p class="lead st" style="--d:.2s;margin:0 0 6px">${esc(b.lead)}</p>
+  <h2 class="bkh serif st" style="--d:.1s">${esc(b.hello(S.name.trim()))}</h2><p class="bkl st" style="--d:.2s">${esc(b.lead)}</p>
   <h1 class="title serif st" style="--d:.3s">${esc(t.lightTitle(L.name))}</h1><p class="tag serif st" style="--d:.45s">${esc(L.tagline)}</p>
   <div class="st" style="--d:.6s;margin-top:30px"><a class="btn" href="finder.html${lang==='en'?'?lang=en':''}">${esc(b.world)}</a></div>
   <div class="row st" style="--d:.7s;justify-content:center;max-width:440px;margin:14px auto 0"><button class="btn2" id="see" type="button">${esc(b.see)}</button><button class="btn2" id="again" type="button">↻ ${esc(b.again)}</button></div></section>`;}
