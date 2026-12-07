@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youverse · مساحة وليّ الأمر</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="img/logo-h128.webp">
+<script>window.YV_LOGO='img/logo-h128.webp';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2A33;--ink2:#244850;--mut:#5B7480;--line:#DCEBEE;--teal:#127F87;--cy:#5CE1E6;--amb:#B26B00;--red:#B3263E}
+*{box-sizing:border-box}html,body{margin:0;overscroll-behavior-y:none}
+html.lock{overflow:hidden}
+[hidden]{display:none!important}
+body{font-family:Almarai,sans-serif;color:var(--ink);background:linear-gradient(135deg,#E6F8F9 0%,#EFECFB 50%,#FAEDF3 100%);min-height:100vh}
+.serif{font-family:Amiri,serif}html[lang=en] .serif{font-family:Lora,serif}
+main{max-width:1120px;margin:0 auto;padding:28px 22px 90px}
+.demo{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#8A5A00;background:#FFF3DA;border-radius:12px;padding:7px 12px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}
+.top small{display:block;color:var(--mut);font-size:14px;margin-bottom:10px}
+h1{font-size:48px;margin:0;line-height:1.35}
+.lead{color:var(--ink2);font-size:16.5px;line-height:1.8;margin:6px 0 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:filter .15s,background .15s}
+.b:hover{filter:brightness(.98)}
+.b.p{background:var(--teal);border-color:var(--teal);color:#fff}.b.p:hover{filter:brightness(1.07)}
+.b.red{background:var(--red);border-color:var(--red);color:#fff}
+.b.wide{width:100%;height:52px;font-size:16px}
+.sm{display:none}
+.lnk{background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:700;color:var(--teal);cursor:pointer}
+.lnk.mute{color:var(--mut)}.lnk.red{color:var(--red)}
+.grid{display:grid;gap:18px;margin-top:22px}
+.kp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.c{background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:22px;box-shadow:0 10px 40px rgba(11,42,51,.05);min-width:0}
+.c h2,.sec{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.sec{margin:34px 0 0}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:8px;background:#FFE7C2;color:#8A5A00;font-size:13px;font-weight:800}
+.k b{display:block;font-size:30px;margin-top:6px}.k span{color:var(--mut);font-size:14px}
+.k.hot{background:#FFF8EA;border-color:#FBE3B8}.k.hot b{color:#9A5B00}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:15px;line-height:1.6}.row .t small{color:var(--mut);font-size:13px;line-height:1.7}
+.amt{font-weight:800;white-space:nowrap}
+.end{display:grid;justify-items:end;gap:6px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;font-size:12.5px;font-weight:700;background:#E8F7F8;color:var(--teal);white-space:nowrap}
+.pill.w{background:#FFF3DA;color:#8A5A00}.pill.r{background:#FDE7EA;color:var(--red)}.pill.g{background:#E3F6EA;color:#17713A}
+.dot{width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:#F0F7F8}
+.empty{color:var(--mut);font-size:14.5px;line-height:1.8;padding:4px 0}
+.bar{height:6px;border-radius:4px;background:#E5F0F2;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#032E36;
+ background:radial-gradient(circle at 36% 30%,#fff 0%,color-mix(in srgb,var(--c,#5CE1E6) 65%,#fff) 34%,var(--c,#5CE1E6) 74%);box-shadow:0 0 22px -6px var(--c,#5CE1E6)}
+.av.sm{width:40px;height:40px;font-size:17px}
+.av.dim{background:#EEF3F5;box-shadow:none;color:var(--mut)}
+/* payment requests */
+.due{border:1.5px solid #F7D8A2;background:rgba(255,251,242,.92)}
+.di{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:start;padding:16px 0;border-top:1px solid #F3E3C6}.di:first-of-type{border-top:0;padding-top:4px}
+.di .t b{display:block;font-size:16px;line-height:1.6}.di .t small{display:block;color:var(--mut);font-size:13.5px;line-height:1.7}
+.di .hold{display:flex;align-items:center;gap:6px;color:var(--amb);font-size:13px;font-weight:700;margin-top:4px}
+.pb{display:grid;gap:10px;min-width:260px;background:#fff;border:1px solid #F3E3C6;border-radius:18px;padding:14px}
+.pb .amt2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pb .amt2 span{color:var(--mut);font-size:13.5px}.pb .amt2 b{font-size:18px}
+.da{display:grid;grid-template-columns:1fr;gap:8px}
+/* children */
+.kids{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;align-items:start}
+.kid{display:flex;flex-direction:column;gap:16px}
+.kh{display:flex;align-items:center;gap:14px}.kh .av{grid-row:span 2}.kh .t{flex:1;min-width:0}.kh b{display:block;font-size:18px}.kh small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5px;margin-top:3px}
+.ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ks div{background:#F4F9FA;border-radius:14px;padding:12px 10px;text-align:center}.ks b{display:block;font-size:22px}.ks span{color:var(--mut);font-size:12.5px}
+.kl small{color:var(--mut);font-size:13px}.kl b{display:block;font-size:14.5px;margin-top:3px}
+.kf{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.kid.inv{background:rgba(255,255,255,.6);border-style:dashed;border-color:#CFE3E7}
+.kid .ip{color:var(--ink2);font-size:14px;line-height:1.8;margin:0}
+/* switches */
+.sw{position:relative;width:46px;height:28px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:14px;background:#CFDDE1;transition:background .2s;pointer-events:none}
+.sw i:after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .2s}
+.sw input:checked+i{background:var(--teal)}
+html[dir=ltr] .sw input:checked+i:after{transform:translateX(18px)}html[dir=rtl] .sw input:checked+i:after{transform:translateX(-18px)}
+.sw input:disabled{cursor:not-allowed}.sw input:disabled+i{opacity:.6}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(5,22,28,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:81;background:#fff;left:50%;top:50%;width:min(480px,calc(100vw - 32px));max-height:min(720px,calc(100vh - 48px));overflow:auto;border-radius:24px;padding:26px;
+ transform:translate(-50%,-46%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility 0s .28s;box-shadow:0 30px 80px -20px rgba(5,22,28,.45)}
+.sheet.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;pointer-events:auto;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility 0s}
+.sheet h3{font-size:22px;margin:0 0 10px;padding-inline-end:36px;line-height:1.5}
+.sheet .sub{color:var(--ink2);line-height:1.85;font-size:15px;margin:0 0 18px}
+.x{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border-radius:12px;border:0;background:#F0F5F6;color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
+.sum{background:#F6FAFB;border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin:0 0 18px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}.sum div:first-child{border-top:0}
+.sum span{color:var(--mut)}.sum b{text-align:end}.sum .tot b{font-size:18px}
+.fine{font-size:12.5px;color:var(--mut);text-align:center;margin:12px 0 0;line-height:1.7}
+.done{text-align:center}.done .ok{width:72px;height:72px;border-radius:50%;margin:6px auto 16px;display:flex;align-items:center;justify-content:center;background:#E3F6EA;box-shadow:0 0 0 10px rgba(30,158,106,.08)}
+.done h3{padding:0}.done .sub{max-width:380px;margin-inline:auto}
+.btns{display:flex;gap:10px}.btns .b{flex:1}
+form{display:grid;gap:14px}label{display:grid;gap:7px;font-size:14px;font-weight:700;color:var(--ink2)}
+input[type=text],input[type=email]{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,127,135,.12)}
+input.bad{border-color:#D0465A}
+.err{min-height:18px;color:var(--red);font-size:13.5px}
+ol.how{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px;counter-reset:h}
+ol.how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;counter-increment:h}
+ol.how li:before{content:counter(h);width:34px;height:34px;border-radius:11px;background:#E6F6F7;color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.how b{display:block;font-size:15.5px}ol.how span{display:block;color:var(--ink2);font-size:14px;line-height:1.8;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0B2A33;color:#fff;border-radius:14px;padding:12px 18px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ys-test{border-radius:12px!important}
+@media (max-width:860px){
+ main{padding:18px 14px 80px}h1{font-size:36px}.lead{font-size:15px}
+ .top{margin-top:14px}.acts{width:100%}.acts .b{flex:1;padding:0 12px;font-size:14px}
+ .kp{gap:10px}.k{padding:14px}.k b{font-size:24px}.k span{font-size:12.5px}
+ .two,.kids{grid-template-columns:minmax(0,1fr)}.c{padding:18px;border-radius:20px}
+ .di{grid-template-columns:auto minmax(0,1fr)}.pb{grid-column:1/-1;min-width:0}.da{grid-template-columns:1fr 1fr}
+ .lg{display:none}.sm{display:inline}
+ .kh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.kh .pill{grid-column:2;justify-self:start}
+ .toast{top:calc(env(safe-area-inset-top) + 66px);bottom:auto;transform:translate(-50%,-14px)}.toast.on{transform:translate(-50%,0)}
+ .sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:88vh;border-radius:24px 24px 0 0;padding:24px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);opacity:1}
+ .sheet.on{transform:none}
+}
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+</style>
+</head>
+<body>
+<div id="yv-shell" data-page="you"></div>
+<main id="app"></main>
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" type="button" id="x" aria-label="×">×</button><div id="sb"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="yv-icons.js"></script>
+<script src="yv-shell.js"></script>
+<script>
+/* Parent space (preview with sample data).
+   Decisions from the client: the parent approves a child's account once; the parent pays for every session of a child under 18.
+   Live version: reads the parent's linked children (guardians table), their bookings awaiting the parent's payment, sessions, certificates and orders. */
+const Q=new URLSearchParams(location.search),EN=Q.get('lang')==='en',LQ=EN?'?lang=en':'';
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Youverse · Parent space';}
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=(n,s=18,c,w)=>window.YVI?YVI(n,s,c,w):'';
+const LT={H:{ar:'ضوء الأفق',en:'Horizon Light',w:['عالم المؤسسين','Founders world'],c:'#7FB2FF'},F:{ar:'ضوء الصانع',en:'Forge Light',w:['عالم الصنّاع','Makers world'],c:'#F2A93B'},O:{ar:'ضوء المدار',en:'Orbit Light',w:['عالم التأثير','Influence world'],c:'#5CE1E6'},S:{ar:'ضوء الشرارة',en:'Spark Light',w:['عالم المبدعين','Creators world'],c:'#F08BB4'},C:{ar:'ضوء البوصلة',en:'Compass Light',w:['عالم الاكتشاف','Explorers world'],c:'#A99BFF'}};
+const T=EN?{
+ demo:'Preview with sample data: the parent space',hi:'Hello',lead:'Follow your children’s journey and pay for their sessions, all in one place.',
+ add:'Add your son or daughter',addS:'Add a child',how:'How the parent account works',howS:'How it works',
+ k1:'My children',k2:'Awaiting your payment',k3:'Upcoming sessions',
+ dueH:'Awaiting your payment',dueNone:'No session requests are waiting for you.',
+ sess:(l,m)=>l+'-minute session with '+m,hold:h=>'The slot is held for '+h+' more hours',pay:'Pay now',decline:'Decline',
+ kidsH:'My children',okPill:'Approved',invPill:'Invitation pending',offPill:'Approval paused',
+ mcL:'Masterclasses',ssL:'Sessions',ctL:'Certificates',learning:'In progress',
+ invP:'The invitation went to this email. The account links to yours once it is accepted.',
+ resend:'Resend the invitation',cancelInv:'Cancel the invitation',withdraw:'Withdraw approval',restore:'Approve again',
+ upH:'Upcoming sessions',upNone:'No upcoming sessions.',certH:'Certificates',payH:'My payments',notifH:'Notifications',
+ confirmed:'Confirmed',paid:'Paid',view:'View',
+ nt:[['Session requests','An email as soon as a session is requested',1],['Session reminders','One hour before each session',0],['Certificates','An email when a new certificate is earned',0]],
+ ntLock:'Always on, as every session waits for your payment.',
+ payT:'Pay for the session',acc:'Account',session:'Session',when:'Time',total:'Total',payBtn:'Pay with SkipCash',payFine:'Preview: payment is not live yet, and nothing is charged.',
+ paidH:'Paid: the session is confirmed',paidP:n=>n+' receives the session link and two reminders before it, and your receipt reaches your email.',done:'Done',
+ declH:'Decline the session',declP:n=>n+' will be notified and the held slot released. Nothing is charged.',back:'Back',declBtn:'Decline the session',declToast:'The session was declined.',
+ addH:'Add your son or daughter',addP:'We send an invitation to the email you enter. Once it is accepted, the account links to yours with no further approval from you.',
+ kn:'Name',km:'Email',send:'Send the invitation',addFine:'Preview: no message is sent.',invToast:e=>'Invitation sent to '+e,resToast:'The invitation was sent again.',cxToast:'The invitation was cancelled.',
+ eName:'Please enter the name.',eMail:'Please enter a valid email.',
+ howH:'How the parent account works',
+ hw:[['Linking','Your son or daughter enters your email when signing up, or you add them from this space.'],['One approval','You approve the account once, and it links to yours.'],['You pay','Every session request reaches you here and by email; a session is confirmed only after you pay.'],['Following','You follow masterclasses, sessions and certificates, and you can withdraw your approval at any time.']],
+ seeMail:'See the email a parent receives',
+ wdH:'Withdraw approval',wdP:n=>n+'’s account returns to browsing only, and new session requests are not accepted. Paid sessions stay as they are.',wdBtn:'Withdraw approval',wdToast:'Approval withdrawn.',rsToast:'Approval restored.',min:'min'}
+:{
+ demo:'معاينة ببيانات تجريبية: مساحة وليّ الأمر',hi:'أهلاً',lead:'تابِع رحلة أبنائك، وادفع رسوم جلساتهم من مكان واحد.',
+ add:'أضف ابنك أو ابنتك',addS:'أضف ابنك أو ابنتك',how:'كيف يعمل حساب وليّ الأمر؟',howS:'كيف يعمل؟',
+ k1:'أبنائي',k2:'بانتظار دفعك',k3:'الجلسات القادمة',
+ dueH:'بانتظار دفعك',dueNone:'لا توجد طلبات جلسات بانتظارك.',
+ sess:(l,m)=>'جلسة '+l+' دقيقة مع '+m,hold:h=>'ينتهي الحجز المؤقت للموعد خلال '+h+' ساعة',pay:'ادفع الآن',decline:'اعتذار عن الجلسة',
+ kidsH:'أبنائي',okPill:'الموافقة مفعّلة',invPill:'بانتظار قبول الدعوة',offPill:'الموافقة موقوفة',
+ mcL:'ماستركلاس',ssL:'جلسات',ctL:'شهادات',learning:'قيد التعلّم',
+ invP:'أُرسلت الدعوة إلى هذا البريد، ويُربط الحساب بحسابك بعد قبولها.',
+ resend:'إعادة إرسال الدعوة',cancelInv:'إلغاء الدعوة',withdraw:'سحب الموافقة',restore:'إعادة الموافقة',
+ upH:'الجلسات القادمة',upNone:'لا توجد جلسات قادمة.',certH:'الشهادات',payH:'مدفوعاتي',notifH:'الإشعارات',
+ confirmed:'مؤكدة',paid:'مدفوع',view:'عرض',
+ nt:[['طلبات الجلسات','بريد فور طلب جلسة جديدة',1],['التذكير بالجلسات','قبل موعد كل جلسة بساعة',0],['الشهادات','بريد عند الحصول على شهادة جديدة',0]],
+ ntLock:'مفعّل دائماً، لأن كل جلسة تنتظر دفعك.',
+ payT:'دفع رسوم الجلسة',acc:'الحساب',session:'الجلسة',when:'الموعد',total:'الإجمالي',payBtn:'ادفع عبر SkipCash',payFine:'معاينة: الدفع غير مفعّل بعد، ولن يُخصم أي مبلغ.',
+ paidH:'تم الدفع وتأكّدت الجلسة',paidP:n=>'يصل إلى '+n+' رابط الجلسة وتذكيران قبلها، ويصلك إيصال الدفع على بريدك.',done:'تم',
+ declH:'الاعتذار عن الجلسة',declP:n=>'سيصل إلى '+n+' إشعار بالاعتذار، ويُلغى الحجز المؤقت للموعد، دون خصم أي مبلغ.',back:'رجوع',declBtn:'تأكيد الاعتذار',declToast:'تم الاعتذار عن الجلسة.',
+ addH:'أضف ابنك أو ابنتك',addP:'نرسل دعوة إلى البريد الذي تكتبه، وبعد قبولها يُربط الحساب بحسابك مباشرة، دون حاجة إلى موافقة أخرى منك.',
+ kn:'الاسم',km:'البريد الإلكتروني',send:'أرسل الدعوة',addFine:'معاينة: لن تُرسل أي رسالة.',invToast:e=>'أُرسلت الدعوة إلى '+e,resToast:'أُعيد إرسال الدعوة.',cxToast:'أُلغيت الدعوة.',
+ eName:'يُرجى إدخال الاسم.',eMail:'يُرجى إدخال بريد إلكتروني صحيح.',
+ howH:'كيف يعمل حساب وليّ الأمر؟',
+ hw:[['الربط','يكتب ابنك أو ابنتك بريدك عند التسجيل، أو تضيفه أنت من هذه المساحة.'],['موافقة واحدة','توافق مرة واحدة على الحساب، فيُربط بحسابك.'],['الدفع منك','يصلك كل طلب جلسة هنا وعلى بريدك، ولا تُؤكَّد الجلسة إلا بعد دفعك.'],['المتابعة','تتابع الماستركلاس والجلسات والشهادات، ويمكنك سحب موافقتك في أي وقت.']],
+ seeMail:'شاهد البريد الذي يصل إلى وليّ الأمر',
+ wdH:'سحب الموافقة',wdP:n=>'سيعود حساب '+n+' للتصفّح فقط، ولن تُقبل منه طلبات جلسات جديدة، أما الجلسات المدفوعة فتبقى كما هي.',wdBtn:'سحب الموافقة',wdToast:'تم سحب الموافقة.',rsToast:'أُعيدت الموافقة.',min:'دقيقة'};
+const loc=EN?'en-GB':'ar-QA-u-nu-latn';
+const dt=d=>d.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});
+const dtt=d=>d.toLocaleString(loc,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true});
+const at=(days,h,m)=>{const x=new Date();x.setDate(x.getDate()+days);x.setHours(h,m||0,0,0);return x;};
+/* sample data: placeholders in [ ] show in red until the client's mentors, masterclasses and prices are in */
+const MENTOR=EN?'[Mentor name]':'[اسم المرشد]',MC=EN?'[Masterclass name]':'[اسم الماستركلاس]',PRICE=EN?'[Price]':'[السعر] ر.ق';
+const KIDS=[
+ {id:'s',name:EN?'Sara Khalid':'سارة خالد',first:EN?'Sara':'سارة',light:'H',st:'ok',mc:2,ss:3,ct:1,learn:{t:MC,p:60}},
+ {id:'y',name:EN?'Yousef Khalid':'يوسف خالد',first:EN?'Yousef':'يوسف',email:'yousef@email.com',st:'inv'}];
+let DUE=[{id:1,kid:'s',len:30,field:EN?'Entrepreneurship':'ريادة الأعمال',at:at(3,17),hold:23}];
+const UP=[{kid:'s',len:60,at:at(6,16,30)}];
+const CERT=[{kid:'s',t:MC,at:at(-9,12)}];
+const PAY=[{kid:'s',len:60,at:at(-9,12)}];
+const kid=id=>KIDS.find(k=>k.id===id);
+const later=()=>{if(window.YVLater)YVLater($('#app'),EN);};
+
+function render(){const linked=KIDS.filter(k=>k.st!=='inv').length,n=DUE.length;
+ $('#app').innerHTML=`<div class="demo">${ic('sparkle',15)}${T.demo}</div>
+ <div class="top"><div><small>${new Date().toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small>
+  <h1 class="serif">${T.hi} ${EN?'Khalid':'خالد'}</h1><p class="lead">${T.lead}</p></div>
+  <div class="acts"><button class="b p" type="button" id="add">${ic('plus',18,'#fff',2.2)}<span class="lg">${T.add}</span><span class="sm">${T.addS}</span></button><button class="b" type="button" id="how">${ic('bulb',18,'#127F87')}<span class="lg">${T.how}</span><span class="sm">${T.howS}</span></button></div></div>
+ <div class="grid kp">
+  <div class="c k"><span>${T.k1}</span><b>${linked}</b></div>
+  <div class="c k ${n?'hot':''}"><span>${T.k2}</span><b>${n}</b></div>
+  <div class="c k"><span>${T.k3}</span><b>${UP.length}</b></div></div>
+ ${n?`<div class="c due" style="margin-top:22px"><h2>${ic('card',19,'#B26B00')}${T.dueH} <span class="cnt">${n}</span></h2>
+  ${DUE.map(d=>{const k=kid(d.kid),L=LT[k.light];return `<div class="di"><div class="av sm" style="--c:${L.c}">${esc(k.first.slice(0,1))}</div>
+   <div class="t"><b>${T.sess(d.len,MENTOR)}</b><small>${esc(k.name)} · ${esc(d.field)}</small><small>${dtt(d.at)}</small><span class="hold">${ic('clock',15,'#B26B00')}${T.hold(d.hold)}</span></div>
+   <div class="pb"><div class="amt2"><span>${T.total}</span><b>${PRICE}</b></div>
+   <div class="da"><button class="b p" type="button" data-pay="${d.id}">${T.pay}</button><button class="b" type="button" data-dec="${d.id}">${T.decline}</button></div></div></div>`;}).join('')}</div>`:''}
+ <h2 class="sec">${ic('users',20,'#127F87')}${T.kidsH}</h2>
+ <div class="grid kids">${KIDS.map(kidCard).join('')}</div>
+ <div class="grid two">
+  <div class="c"><h2>${ic('calendar',18,'#127F87')}${T.upH}</h2>
+   ${UP.length?UP.map(u=>{const k=kid(u.kid);return `<div class="row"><div class="dot">${ic('calendar',18,'#127F87')}</div><div class="t"><b>${T.sess(u.len,MENTOR)}</b><small>${esc(k.first)} · ${dtt(u.at)}</small></div><span class="pill g">${T.confirmed}</span></div>`;}).join(''):`<div class="empty">${T.upNone}</div>`}</div>
+  <div class="c"><h2>${ic('award',18,'#127F87')}${T.certH}</h2>
+   ${CERT.map(c=>{const k=kid(c.kid);return `<div class="row"><div class="dot">${ic('award',18,'#127F87')}</div><div class="t"><b>${c.t}</b><small>${esc(k.first)} · ${dt(c.at)}</small></div><button class="lnk" type="button">${T.view}</button></div>`;}).join('')}</div></div>
+ <div class="grid two">
+  <div class="c"><h2>${ic('card',18,'#127F87')}${T.payH}</h2>
+   ${PAY.map(p=>{const k=kid(p.kid);return `<div class="row"><div class="t"><b>${T.sess(p.len,MENTOR)}</b><small>${esc(k.first)} · ${dt(p.at)}</small></div><div class="end"><span class="amt">${PRICE}</span><span class="pill g">${T.paid}</span></div></div>`;}).join('')}</div>
+  <div class="c"><h2>${ic('bell',18,'#127F87')}${T.notifH}</h2>
+   ${T.nt.map(([a,b,lock],i)=>`<div class="row"><div class="t"><b>${a}</b><small>${lock?T.ntLock:b}</small></div><label class="sw" aria-label="${esc(a)}"><input type="checkbox" checked ${lock?'disabled':''}><i></i></label></div>`).join('')}</div></div>`;
+ later();bind();}
+function kidCard(k){
+ if(k.st==='inv')return `<div class="c kid inv"><div class="kh"><div class="av dim">${esc(k.first.slice(0,1))}</div><div class="t"><b>${esc(k.name)}</b><small dir="ltr" style="justify-content:${EN?'flex-start':'flex-end'}">${esc(k.email)}</small></div><span class="pill w">${T.invPill}</span></div>
+  <p class="ip">${T.invP}</p><div class="kf"><button class="lnk" type="button" data-res="${k.id}">${T.resend}</button><button class="lnk mute" type="button" data-cx="${k.id}">${T.cancelInv}</button></div></div>`;
+ const L=LT[k.light],off=k.st==='off';
+ return `<div class="c kid"><div class="kh"><div class="av" style="--c:${L.c}">${esc(k.first.slice(0,1))}</div><div class="t"><b>${esc(k.name)}</b><small>${ic(k.light,15,L.c)}${EN?L.en:L.ar} · ${L.w[EN?1:0]}</small></div>
+  <span class="pill ${off?'r':'g'}">${off?'':ic('check',13,'#17713A',2.6)}${off?T.offPill:T.okPill}</span></div>
+  <div class="ks"><div><b>${k.mc}</b><span>${T.mcL}</span></div><div><b>${k.ss}</b><span>${T.ssL}</span></div><div><b>${k.ct}</b><span>${T.ctL}</span></div></div>
+  <div class="kl"><small>${T.learning}</small><b>${k.learn.t}</b><div class="bar"><i style="width:${k.learn.p}%"></i></div></div>
+  <div class="kf">${off?`<button class="lnk" type="button" data-rs="${k.id}">${T.restore}</button>`:`<button class="lnk red" type="button" data-wd="${k.id}">${T.withdraw}</button>`}</div></div>`;}
+
+/* sheet */
+let lastFocus=null;
+function sheet(h){lastFocus=document.activeElement;$('#sb').innerHTML=h;YVLater&&YVLater($('#sb'),EN);$('#sheet').classList.add('on');$('#ov').classList.add('on');document.documentElement.classList.add('lock');$('#sheet').scrollTop=0;
+ setTimeout(()=>{const f=$('#sb input,#sb .b');if(f&&matchMedia('(pointer:fine)').matches)f.focus();},60);}
+function close(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on');document.documentElement.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}
+$('#x').onclick=close;$('#ov').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600);}
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const tickBig=ic('check',36,'#1E9E6A',2.6);
+
+function bind(){
+ $('#add').onclick=()=>{sheet(`<h3>${T.addH}</h3><p class="sub">${T.addP}</p><form id="fa" novalidate><label>${T.kn}<input type="text" id="kn" maxlength="80" autocomplete="off"></label><label>${T.km}<input type="email" id="km" dir="ltr" autocomplete="off" placeholder="name@email.com"></label><div class="err" id="ea"></div><button class="b p wide" type="submit">${T.send}</button></form><p class="fine">${T.addFine}</p>`);
+  $('#sb').querySelectorAll('input').forEach(i=>i.oninput=()=>{i.classList.remove('bad');$('#ea').textContent='';});
+  $('#fa').onsubmit=e=>{e.preventDefault();const nm=$('#kn').value.trim(),em=$('#km').value.trim().toLowerCase();
+   if(!nm){$('#kn').classList.add('bad');$('#kn').focus();return $('#ea').textContent=T.eName;}
+   if(!okEmail(em)){$('#km').classList.add('bad');$('#km').focus();return $('#ea').textContent=T.eMail;}
+   KIDS.push({id:'k'+Date.now(),name:nm,first:nm.split(/\s+/)[0],email:em,st:'inv'});close();render();toast(T.invToast(em));};};
+ $('#how').onclick=()=>sheet(`<h3>${T.howH}</h3><ol class="how">${T.hw.map(([a,b])=>`<li><div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ol><a class="b wide" href="consent-t.html?demo=1${EN?'&lang=en':''}">${ic('mail',18,'#127F87')}${T.seeMail}</a>`);
+ document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{const d=DUE.find(x=>x.id==b.dataset.pay),k=kid(d.kid);
+  sheet(`<h3>${T.payT}</h3><div class="sum"><div><span>${T.acc}</span><b>${esc(k.name)}</b></div><div><span>${T.session}</span><b>${T.sess(d.len,MENTOR)}</b></div><div><span>${T.when}</span><b>${dtt(d.at)}</b></div><div class="tot"><span>${T.total}</span><b>${PRICE}</b></div></div>
+   <button class="b p wide" type="button" id="go">${ic('card',18,'#fff')}${T.payBtn}</button><p class="fine">${T.payFine}</p>`);
+  $('#go').onclick=()=>{DUE=DUE.filter(x=>x!==d);UP.unshift({kid:d.kid,len:d.len,at:d.at});UP.sort((a,b)=>a.at-b.at);render();
+   sheet(`<div class="done"><div class="ok">${tickBig}</div><h3>${T.paidH}</h3><p class="sub">${T.paidP(k.first)}</p><button class="b p wide" type="button" id="fin">${T.done}</button></div>`);$('#fin').onclick=close;};});
+ document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const d=DUE.find(x=>x.id==b.dataset.dec),k=kid(d.kid);
+  sheet(`<h3>${T.declH}</h3><p class="sub">${T.declP(k.first)}</p><div class="btns"><button class="b" type="button" id="bk">${T.back}</button><button class="b red" type="button" id="cf">${T.declBtn}</button></div>`);
+  $('#bk').onclick=close;$('#cf').onclick=()=>{DUE=DUE.filter(x=>x!==d);close();render();toast(T.declToast);};});
+ document.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const k=kid(b.dataset.wd);
+  sheet(`<h3>${T.wdH}</h3><p class="sub">${T.wdP(k.first)}</p><div class="btns"><button class="b" type="button" id="bk">${T.back}</button><button class="b red" type="button" id="cf">${T.wdBtn}</button></div>`);
+  $('#bk').onclick=close;$('#cf').onclick=()=>{k.st='off';close();render();toast(T.wdToast);};});
+ document.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{kid(b.dataset.rs).st='ok';render();toast(T.rsToast);});
+ document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>toast(T.resToast));
+ document.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const i=KIDS.findIndex(k=>k.id===b.dataset.cx);if(i>-1)KIDS.splice(i,1);render();toast(T.cxToast);});
+}
+render();
+</script>
+</body>
+</html>
