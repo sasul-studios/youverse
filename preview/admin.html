@@ -340,18 +340,25 @@ V.users=()=>`<div class="card"><div class="tools">
   <div class="tw"><table><thead><tr><th>المستخدم</th><th>الضوء</th><th>العمر</th><th>الاشتراك</th><th>موافقة ولي الأمر</th><th>آخر نشاط</th><th>التسجيل</th></tr></thead><tbody id="ub"></tbody></table></div>
   <div class="foot"><span id="uc"></span></div></div>`;
 const uFilter=()=>USERS.filter(u=>(!uq||u.n.includes(uq)||u.e.includes(uq))&&(!ul||(ul==='none'?!u.lt:u.lt===ul))&&(!us||(us==='sub'?u.plan:us==='minor'?u.age<18:u.consent==='wait')));
-const uRows=()=>{const r=uFilter();$('#ub').innerHTML=r.length?r.map(u=>`<tr data-u="${u.id}"><td><div class="u">${avatar(u.n,u.lt)}<div><b>${esc(u.n)}</b><small>${u.e}</small></div></div></td><td>${lightTag(u.lt)}</td><td>${u.age}</td>
+const uRows=()=>{const r=uFilter();$('#ub').innerHTML=r.length?r.map(u=>`<tr data-u="${u.id}"><td><div class="u">${avatar(u.n,u.lt)}<div><b>${esc(u.n)}</b><small>${esc(u.e)}</small></div></div></td><td>${lightTag(u.lt)}</td><td>${u.age}</td>
  <td>${u.plan?'<span class="st ok">'+u.plan+'</span>':'<span class="st mute">مجاني</span>'}</td><td>${u.consent==null?'—':u.consent==='ok'?'<span class="st ok">تمت</span>':'<span class="st warn">بانتظار</span>'}</td><td>${ago(u.act)}</td><td>${date(u.joined)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">لا توجد نتائج</td></tr>';
  $('#uc').textContent=r.length+' مستخدم';};
 const userDrawer=id=>{const u=USERS.find(x=>x.id==id);if(!u)return;const ps=PAYS.filter(p=>p.u===u);
- openDr(`<div class="hd">${avatar(u.n,u.lt)}<div><h2>${esc(u.n)}</h2><small>${u.e}</small></div></div>
+ openDr(`<div class="hd">${avatar(u.n,u.lt)}<div><h2>${esc(u.n)}</h2><small>${esc(u.e)}</small></div></div>
  <dl class="kv"><dt>الضوء</dt><dd>${lightTag(u.lt)}</dd>${u.lt?`<dt>العالم</dt><dd>${LIGHTS[u.lt].w}</dd>`:''}<dt>العمر</dt><dd>${u.age} سنة</dd>
  ${u.consent?`<dt>ولي الأمر</dt><dd>${u.consent==='ok'?'<span class="st ok">وافق</span>':'<span class="st warn">بانتظار الموافقة</span>'}</dd>`:''}
  <dt>الاشتراك</dt><dd>${u.plan||'مجاني'}</dd><dt>تاريخ التسجيل</dt><dd>${date(u.joined)}</dd><dt>آخر نشاط</dt><dd>${ago(u.act)}</dd><dt>الحالة</dt><dd>${u.status==='active'?'<span class="st ok">نشط</span>':'<span class="st bad">موقوف</span>'}</dd></dl>
  <div class="sec">التقدّم</div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>${u.mcs} ماستركلاس</span><b>${u.prog}%</b></div><div class="prog"><i style="width:${u.prog}%"></i></div>
  <div class="sec">المدفوعات</div><div class="list">${ps.length?ps.map(p=>`<div class="it"><div><b>${esc(p.what)}</b><small>${p.id} · ${date(p.when)}</small></div><span class="when">${qar(p.amt)} ${payStat(p.st)}</span></div>`).join(''):'<div class="empty">لا توجد مدفوعات</div>'}</div>
- <div class="act" style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${u.consent==='wait'?'<button class="btn sm" data-a="remind">تذكير ولي الأمر</button>':''}<button class="btn sm ghost" data-a="mail">مراسلة</button><button class="btn sm ghost" data-a="block" style="color:var(--bad)">${u.status==='active'?'إيقاف الحساب':'تفعيل الحساب'}</button></div>`);
- $('#drb').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='block'){const ns=u.status==='active'?'blocked':'active';if(!DEMO){SB.from('profiles').update({status:ns}).eq('id',u.id).then(({error})=>{if(error)return toast('تعذّر الحفظ: '+error.message);u.status=ns;userDrawer(id);toast(ns==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب');});return;}u.status=ns;userDrawer(id);toast(ns==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب');}else toast(a==='remind'?'سيُرسل التذكير بعد ربط البريد':'المراسلة تعمل بعد ربط البريد');};};
+ <div class="act" style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${u.consent==='wait'?'<button class="btn sm" data-a="consent">اعتماد موافقة ولي الأمر</button><button class="btn sm ghost" data-a="remind">تذكير ولي الأمر</button>':''}<button class="btn sm ghost" data-a="mail">مراسلة</button><button class="btn sm ghost" data-a="block" style="color:var(--bad)">${u.status==='active'?'إيقاف الحساب':'تفعيل الحساب'}</button></div>`);
+ $('#drb').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+ /* approving the parent's consent: the database then confirms this user's paid sessions that were waiting for it, with the mentor's link */
+ if(a==='consent'){if(!confirm('اعتماد موافقة ولي الأمر لهذا الحساب؟ ستتأكد جلساته المدفوعة القادمة تلقائياً.'))return;
+  if(DEMO){u.consent='ok';go(cur);userDrawer(id);toast('تم اعتماد الموافقة (بيانات تجريبية)');return;}
+  SB.from('profiles').update({parent_consent:'approved'}).eq('id',u.id).select('parent_consent').then(({data,error})=>{
+   if(error||!data||!data[0]||data[0].parent_consent!=='approved')return toast('تعذّر اعتماد الموافقة'+(error?': '+error.message:''));
+   u.consent='ok';go(cur);userDrawer(id);toast('تم اعتماد الموافقة وتأكيد الجلسات المدفوعة');});return;}
+ if(a==='block'){const ns=u.status==='active'?'blocked':'active';if(!DEMO){SB.from('profiles').update({status:ns}).eq('id',u.id).then(({error})=>{if(error)return toast('تعذّر الحفظ: '+error.message);u.status=ns;userDrawer(id);toast(ns==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب');});return;}u.status=ns;userDrawer(id);toast(ns==='active'?'تم تفعيل الحساب':'تم إيقاف الحساب');}else toast(a==='remind'?'سيُرسل التذكير بعد ربط البريد':'المراسلة تعمل بعد ربط البريد');};};
 
 V.test=()=>{const done=RESULTS,pl=done.filter(r=>r.plan).length,acc=done.filter(r=>r.uid).length;return `<div class="grid kpis">
  ${kpi(YVI('sparkle',17,'#6B5BD6'),'#EEEBFC','نتائج الاختبار',fmt(done.length),'كل من أكمل الاختبار',1)}

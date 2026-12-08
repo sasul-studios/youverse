@@ -117,7 +117,7 @@ const lname=k=>LT[k]?(EN?LT[k].en:LT[k].ar):'';
   <h1 class="serif">${T.hi} ${esc(first)}</h1>
   ${L?`<div class="light"><i>${ic(light,18,L.c)}</i>${lname(light)} · ${esc(L.w[EN?1:0])}</div>`:`<div class="light"><i>${ic('sparkle',18,'#5CE1E6')}</i>${T.nolight}</div>`}</div>
   <div class="acts">${L?`<a class="b p" href="finder.html${LQ}">${ic('world',17,'#fff')}${T.explore}</a>`:''}<a class="b ${L?'':'p'}" href="test.html${LQ}">${T[L?'retake':'take']}</a></div></div>
- ${p.is_minor&&p.parent_consent!=='granted'?`<div class="note">${T.pend}</div>`:''}
+ ${p.is_minor&&p.parent_consent!=='approved'?`<div class="note">${T.pend}</div>`:''}
  <div class="grid kp">
   <div class="c k"><span>${T.mc}</span><b>${E.length}</b></div>
   <div class="c k"><span>${T.ss}</span><b>${sessN}</b></div>

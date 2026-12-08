@@ -165,7 +165,7 @@ const V={
  sent(x){return `<h1>${x.reset?L.fg:L.su}</h1><div class="ok">${x.reset?L.sentF:L.sent} <b dir="ltr">${esc(x.email)}</b>.<br>${x.reset?'':L.sentS}</div>${x.pe?KID(x.pe):''}<p class="foot"><a href="#" class="link" data-m="login">${L.back}</a></p>`;},
  msg(t){return `<div class="ok">${esc(t)}</div>`;}
 };
-const KID=pe=>`<div class="info" style="margin-top:14px"><b>${L.kidT}</b><span>${L.kidP} <b dir="ltr" style="font-size:14px;display:inline">${esc(pe)}</b>. ${L.kidP2}</span><a class="link" href="consent-t.html?demo=1${EN?'&lang=en':''}">${L.kidSee} ${EN?'→':'←'}</a><span class="note" style="margin-top:6px">${L.kidSoon}</span></div>`;
+const KID=pe=>`<div class="info" style="margin-top:14px"><b>${L.kidT}</b><span>${L.kidP} <b dir="ltr" style="font-size:14px;display:inline">${esc(pe)}</b>. ${L.kidP2}</span>${/-t\.html$/.test(location.pathname)?`<a class="link" href="consent-t.html?demo=1${EN?'&lang=en':''}">${L.kidSee} ${EN?'→':'←'}</a>`:''}<span class="note" style="margin-top:6px">${L.kidSoon}</span></div>`;
 let mode='signup';
 const GUEST=()=>['signup','login'].includes(mode)?`<p class="foot"><a class="link" href="home.html${EN?'?lang=en':''}">${L.guest} ${EN?'→':'←'}</a></p>`:'';
 function side(){const reg=mode==='signup',par=reg&&acct==='parent',res=reg&&!par&&HAS_RESULT;
@@ -186,7 +186,7 @@ const SUBMIT={
   const n=$('#n').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
   if(!n)return bad('n',L.eName);if(!okEmail(e))return bad('e',L.eMail);if(p.length<8)return bad('p',L.ePass);
   if(acct==='parent'){const ke=($('#ke')||{}).value||'';if(ke.trim()&&!okEmail(ke.trim()))return bad('ke',L.eMail);if(!$('#t').checked)return err(L.eTerms);
-   err('');$('#err').innerHTML=`<div class="note">${esc(L.parSoon)}<br><a class="link" href="parent-t.html${LQ}">${esc(L.parSee)} ${EN?'→':'←'}</a></div>`;return;}
+   err('');$('#err').innerHTML=`<div class="note">${esc(L.parSoon)}${/-t\.html$/.test(location.pathname)?`<br><a class="link" href="parent-t.html${LQ}">${esc(L.parSee)} ${EN?'→':'←'}</a>`:''}</div>`;return;}
   if(!age)return err(L.eAge);
   let pn='',pe='';if(age==='minor'){pn=$('#pn').value.trim();pe=$('#pe').value.trim().toLowerCase();if(!pn||!okEmail(pe)||pe===e)return bad(!pn?'pn':'pe',L.ePar);}
   if(!$('#t').checked)return err(L.eTerms);

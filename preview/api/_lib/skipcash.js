@@ -39,7 +39,11 @@ async function sb(path, { method = 'GET', body, prefer } = {}) {
   if (prefer) headers.Prefer = prefer;
   const r = await fetch(SB_URL + '/rest/v1/' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await r.text();
-  if (!r.ok) throw new HttpError(500, 'Database error ' + r.status + ': ' + text.slice(0, 300));
+  if (!r.ok) {
+    // Log the details for us; never send database internals to the browser.
+    console.error('[supabase]', method, path.split('?')[0], r.status, text.slice(0, 300));
+    throw new HttpError(500, 'Server error. Please try again.');
+  }
   return text ? JSON.parse(text) : null;
 }
 
@@ -107,7 +111,9 @@ async function applyPayment(p) {
     return { order: { ...order, status: statusId === 3 ? 'cancelled' : 'failed' }, statusId };
   }
   if (statusId === 6 && order.status === 'paid') {
-    await sb('orders?id=eq.' + order.id, { method: 'PATCH', body: { status: 'refunded' } });
+    // Only the first call that moves paid -> refunded takes the access back.
+    const moved = await sb('orders?id=eq.' + order.id + '&status=eq.paid', { method: 'PATCH', body: { status: 'refunded' }, prefer: 'return=representation' });
+    if (moved && moved.length) await revoke(moved[0]);
     return { order: { ...order, status: 'refunded' }, statusId };
   }
   return { order, statusId };
@@ -120,7 +126,7 @@ async function fulfil(order) {
     const bk = await sb('bookings?select=id,mentor_id,user_id&order_id=eq.' + order.id);
     for (const b of bk || []) {
       const prof = await sb('profiles?select=is_minor,parent_consent&id=eq.' + b.user_id);
-      const minor = prof && prof[0] && prof[0].is_minor && prof[0].parent_consent !== 'granted';
+      const minor = prof && prof[0] && prof[0].is_minor && prof[0].parent_consent !== 'approved';
       const link = await sb('mentor_private?select=meeting_url&mentor_id=eq.' + b.mentor_id);
       await sb('bookings?id=eq.' + b.id, { method: 'PATCH', body: { status: minor ? 'pending_consent' : 'confirmed', meeting_url: (link && link[0] && link[0].meeting_url) || null } });
     }
@@ -130,6 +136,23 @@ async function fulfil(order) {
     const cur = prof && prof[0] && prof[0].plan_until ? new Date(prof[0].plan_until) : null;
     const start = cur && cur > new Date() ? cur : new Date();
     await sb('profiles?id=eq.' + order.user_id, { method: 'PATCH', body: { plan: days === 365 ? 'yearly' : 'monthly', plan_until: new Date(start.getTime() + days * 864e5).toISOString() } });
+  }
+}
+
+// Undo what fulfil() gave when a payment is refunded.
+async function revoke(order) {
+  if (order.item_type === 'masterclass' && order.user_id) {
+    await sb('enrollments?order_id=eq.' + order.id, { method: 'DELETE' });
+  } else if (order.item_type === 'session') {
+    await sb('bookings?order_id=eq.' + order.id + '&status=in.(pending_payment,pending_consent,confirmed)', { method: 'PATCH', body: { status: 'cancelled' } });
+  } else if (order.item_type === 'subscription' && order.user_id) {
+    const days = /yearly/.test(order.item_label || '') ? 365 : 30;
+    const prof = await sb('profiles?select=plan_until&id=eq.' + order.user_id);
+    const cur = prof && prof[0] && prof[0].plan_until ? new Date(prof[0].plan_until) : null;
+    if (cur) {
+      const until = new Date(cur.getTime() - days * 864e5);
+      await sb('profiles?id=eq.' + order.user_id, { method: 'PATCH', body: until > new Date() ? { plan_until: until.toISOString() } : { plan: null, plan_until: null } });
+    }
   }
 }
 

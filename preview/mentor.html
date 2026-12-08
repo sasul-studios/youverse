@@ -571,15 +571,20 @@ const langTxt=m=>m.langs.length>1?T.both:(m.langs[0]==='ar'?T.ar:T.en);
 const SLOT_TZ='Asia/Qatar',QOFF=3;   /* availability is set in Qatar time */
 const myTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||SLOT_TZ;let showTZ=myTZ;
 const dayStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x;};
-function slots(m,dayOffset){const now=new Date(),base=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+dayOffset));
+/* the mentor's windows for a Qatar weekday, in hours: [[16,21],…]; samples use 16:00-21:00 on their days */
+const winsOf=(m,qDow)=>m.win?(m.win[qDow]||[]):(m.days.includes(qDow)?[[16,21]]:[]);
+/* the whole session (start .. start+len) must sit inside one window (Qatar time, UTC+3 all year) */
+function insideAvail(m,t,len){const q=new Date(t.getTime()+QOFF*36e5),h=q.getUTCHours()+q.getUTCMinutes()/60;
+ return winsOf(m,q.getUTCDay()).some(([s,e])=>s<=h+1e-9&&h+len/60<=e+1e-9);}
+function slots(m,dayOffset,len=30){const now=new Date(),base=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+dayOffset));
  const qDow=new Date(base.getTime()+QOFF*36e5).getUTCDay();const hrs=m.hd?m.hd[qDow]:(m.days.includes(qDow)?m.hours:null);if(!hrs)return [];
- return hrs.map(h=>new Date(base.getTime()+(h-QOFF)*36e5)).filter(t=>t-now>3*36e5);}
+ return hrs.map(h=>new Date(base.getTime()+(h-QOFF)*36e5)).filter(t=>t-now>3*36e5&&insideAvail(m,t,len));}
 function nextSlot(m){for(let d=0;d<14;d++){const s=slots(m,d);if(s.length)return s[0];}return null;}
 /* free intro: only on the days the mentor chose, and only while this week's places last (the week starts on Sunday, Qatar time) */
 function qDowOf(d){const now=new Date(),base=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+d));return new Date(base.getTime()+QOFF*36e5).getUTCDay();}
 const weekOf=d=>Math.floor((qDowOf(0)+d)/7);
-function freeSlots(m,d){if(!m.fr)return [];if(!m.fr.days.includes(qDowOf(d)))return [];if((weekOf(d)===0?m.fr.left:m.fr.cap)<=0)return [];return slots(m,d);}
-const slotsFor=(m,d,len)=>len===15?freeSlots(m,d):slots(m,d);
+function freeSlots(m,d){if(!m.fr)return [];if(!m.fr.days.includes(qDowOf(d)))return [];if((weekOf(d)===0?m.fr.left:m.fr.cap)<=0)return [];return slots(m,d,15);}
+const slotsFor=(m,d,len)=>len===15?freeSlots(m,d):slots(m,d,len);
 const dayList=a=>a.slice().sort((x,y)=>x-y).map(i=>T.days[i]).join(en?', ':'، ');
 const freeLine=m=>`${T.freeOn}${dayList(m.fr.days)} · ${m.fr.left?`<b>${T.freeLeft(m.fr.left)}</b>`:`<b class="full">${T.freeFull}</b>`}`;
 const fmtT=t=>t.toLocaleTimeString(en?'en-US':'ar-u-nu-latn',{hour:'numeric',minute:'2-digit',timeZone:showTZ});
@@ -834,13 +839,13 @@ function drawB(){const m=B.m,F15=B.len===15,days=[...Array(14)].map((_,d)=>d),q=
  $('#under').onchange=e=>{B.minor=e.target.checked;keep(drawB);};$('#agree').onchange=e=>{B.agree=e.target.checked;$('#pay').disabled=!readyB();};
  $('#pay').onclick=confirmB;}
 function keep(f){const y=$('#sheet').scrollTop;f();$('#sheet').scrollTop=y;}
-function confirmB(){const t=new Date(B.t),ic=n=>YVI(n,18),mn=B.minor,F15=B.len===15;
+function confirmB(){if(!B.t||!insideAvail(B.m,new Date(B.t),B.len)){toast(en?'This time is outside the mentor\'s hours. Please choose another time.':'هذا الوقت خارج ساعات المرشد. اختر وقتاً آخر.');return;}const t=new Date(B.t),ic=n=>YVI(n,18),mn=B.minor,F15=B.len===15;
  if(F15&&weekOf(B.day)===0&&B.m.fr.left>0)B.m.fr.left--;   /* one place of this week is taken */
  sheetOpen(`<div class="done"><div class="ok">${YVI(F15?'gift':mn?'mail':'sparkle',36,'#5FD3A0')}</div><h2>${F15?T.doneF:mn?T.doneMinor:T.done}</h2><p>${B.m.name} · ${B.len} ${T.min}${F15?' · '+T.freeOpt:''}<br><b>${fmtD(t)} · ${fmtT(t)}</b></p>
  <div class="steps">${F15?`<div>${ic('mail')}${T.d1}</div><div>${ic('calendar')}${T.d2}</div><div>${ic('clock')}${T.d3}</div>${mn?`<div>${ic('shield')}${T.dF4}</div>`:''}`
   :mn?`<div>${ic('mail')}${T.m1}</div><div>${ic('card')}${T.m2}</div><div>${ic('calendar')}${T.m3}</div><div style="color:#F2C06B">${YVI('clock',18,'#F2C06B')}${T.mSt}</div>`
   :`<div>${ic('mail')}${T.d1}</div><div>${ic('calendar')}${T.d2}</div><div>${ic('clock')}${T.d3}</div>`}</div>
- <p class="fine">${F15?(mn?T.doneFPM:T.doneFP):mn?T.doneMinorP:T.doneP}</p>${mn&&!F15?`<a class="btn" style="width:100%;margin-bottom:10px;background:transparent;border:1.5px solid rgba(255,255,255,.22);color:#fff" href="parent-t.html${en?'?lang=en':''}">${T.seePar}</a>`:''}<button type="button" class="btn" style="width:100%" id="fin">${T.fin}</button>
+ <p class="fine">${F15?(mn?T.doneFPM:T.doneFP):mn?T.doneMinorP:T.doneP}</p>${mn&&!F15&&/-t\.html$/.test(location.pathname)?`<a class="btn" style="width:100%;margin-bottom:10px;background:transparent;border:1.5px solid rgba(255,255,255,.22);color:#fff" href="parent-t.html${en?'?lang=en':''}">${T.seePar}</a>`:''}<button type="button" class="btn" style="width:100%" id="fin">${T.fin}</button>
  <p style="text-align:center;margin-top:16px"><button type="button" class="report" id="rep">${YVI('bolt',14)}${T.report}</button></p></div>`);
  YVLater($('#sb'),en);$('#fin').onclick=()=>{sheetClose();if(FM)closeFocus();};$('#rep').onclick=()=>toast(T.reportT);}
 
@@ -944,9 +949,9 @@ addEventListener('hashchange',()=>tab(location.hash==='#mentor'));
  const [mt,av]=await Promise.all([sb.from('mentors').select('id,name,field,bio,langs,light,price_30,price_60').eq('approved',true).eq('kind','mentor').order('created_at'),sb.from('mentor_availability').select('mentor_id,weekday,start_time,end_time')]);
  if(mt.error||av.error||!mt.data.length)return;
  const toH=t=>{const [h,m]=t.split(':');return +h+(+m)/60;};
- M=mt.data.map((r,i)=>{const hd={};av.data.filter(a=>a.mentor_id===r.id).forEach(a=>{const s=toH(a.start_time),e=toH(a.end_time),list=hd[a.weekday]=hd[a.weekday]||[];for(let h=s;h+0.5<=e;h+=1.5)list.push(h);});
+ M=mt.data.map((r,i)=>{const hd={},win={};av.data.filter(a=>a.mentor_id===r.id).forEach(a=>{const s=toH(a.start_time),e=toH(a.end_time),list=hd[a.weekday]=hd[a.weekday]||[];(win[a.weekday]=win[a.weekday]||[]).push([s,e]);for(let h=s;h+0.5<=e;h+=1.5)list.push(h);});
   const ini=(r.name||'?').replace(/^(د\.|أ\.|م\.|Dr\.|Mr\.|Ms\.)\s*/,'').trim()[0]||'?';const ft=r.field||'';
-  return {id:i,dbId:r.id,name:esc(r.name),ft,k:keysIn(ft+' '+(r.bio||''))[0]||null,bio:r.bio||'',l:COL[r.light]?r.light:'C',v:'',langs:r.langs&&r.langs.length?r.langs:['ar'],p30:r.price_30,p60:r.price_60,hd,days:Object.keys(hd).map(Number),hours:[],ini};});
+  return {id:i,dbId:r.id,name:esc(r.name),ft,k:keysIn(ft+' '+(r.bio||''))[0]||null,bio:r.bio||'',l:COL[r.light]?r.light:'C',v:'',langs:r.langs&&r.langs.length?r.langs:['ar'],p30:r.price_30,p60:r.price_60,hd,win,days:Object.keys(hd).map(Number),hours:[],ini};});
  PEL={};buildFilters();layoutCast(false);if(revealed)[...FRONT.children].forEach(el=>el.classList.add('lit'));}catch(e){console.warn(e);}})();
 </script>
 <script src="yv-auth.js"></script>

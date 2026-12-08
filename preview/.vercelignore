@@ -1,0 +1,4 @@
+# Not published: test copies of pages and the sandbox payment test page.
+# They stay in the repo for review rounds; Vercel never uploads them.
+pay-test.html
+*-t.html

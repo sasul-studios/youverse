@@ -5,6 +5,22 @@ const L = require('../_lib/skipcash');
 const clean = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
 const money = n => (Math.round(Number(n) * 100) / 100).toFixed(2);
 
+// Mentors set their weekly hours in Qatar time (Asia/Qatar, UTC+3, no daylight saving).
+const TZ = 'Asia/Qatar';
+const DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function qatarClock(d) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(d).map(x => [x.type, x.value]));
+  return { weekday: DAYS[p.weekday], minutes: (+p.hour % 24) * 60 + +p.minute };
+}
+const toMin = t => { const [h, m] = String(t).split(':'); return +h * 60 + +m; };
+// True when the whole session (start .. start+minutes) sits inside one of the mentor's windows that day.
+function insideAvailability(start, minutes, rows) {
+  const q = qatarClock(start), end = q.minutes + minutes;
+  return (rows || []).some(r => +r.weekday === q.weekday && toMin(r.start_time) <= q.minutes && end <= toMin(r.end_time));
+}
+const MAX_UNPAID_PER_HOUR = 5;
+
 module.exports = async (req, res) => {
   try {
     if (req.method !== 'POST') throw new L.HttpError(405, 'POST only');
@@ -15,6 +31,13 @@ module.exports = async (req, res) => {
     if (/^\d{8}$/.test(phone)) phone = '+974' + phone;
     if (!first) throw new L.HttpError(400, 'First name is required.');
     if (!/^\+\d{8,15}$/.test(phone)) throw new L.HttpError(400, 'Enter a valid phone number.');
+
+    // At most 5 unpaid orders per user per hour (the database enforces the same limit).
+    if (user.role !== 'admin') {
+      const since = encodeURIComponent(new Date(Date.now() - 3600e3).toISOString());
+      const recent = await L.sb('orders?select=id&user_id=eq.' + user.id + '&status=neq.paid&created_at=gt.' + since);
+      if ((recent || []).length >= MAX_UNPAID_PER_HOUR) throw new L.HttpError(429, 'Too many unfinished payments. Please wait a little and try again.');
+    }
 
     let amount, label, itemId = null, booking = null;
     const type = String(b.item_type || '');
@@ -34,6 +57,21 @@ module.exports = async (req, res) => {
       if (isNaN(start) || start < new Date(Date.now() + 3600e3)) throw new L.HttpError(400, 'Choose a time at least one hour from now.');
       const m = await L.sb('mentors?select=id,name,price_30,price_60&approved=eq.true&id=eq.' + encodeURIComponent(b.mentor_id || ''));
       if (!m || !m[0]) throw new L.HttpError(404, 'Mentor not found.');
+      // The time must be inside the mentor's weekly hours (Qatar time).
+      const av = await L.sb('mentor_availability?select=weekday,start_time,end_time&mentor_id=eq.' + m[0].id);
+      if (!insideAvailability(start, minutes, av)) throw new L.HttpError(400, 'This time is outside the mentor\'s available hours. Please choose another time.');
+      // The slot must be free: no confirmed/consent-pending booking, and no unpaid one started in the last 30 minutes.
+      const end = new Date(start.getTime() + minutes * 6e4);
+      const near = await L.sb('bookings?select=starts_at,minutes,status,created_at&mentor_id=eq.' + m[0].id
+        + '&status=in.(pending_payment,pending_consent,confirmed)'
+        + '&starts_at=gt.' + encodeURIComponent(new Date(start.getTime() - 60 * 6e4).toISOString())
+        + '&starts_at=lt.' + encodeURIComponent(end.toISOString()));
+      const busy = (near || []).some(x => {
+        if (x.status === 'pending_payment' && new Date(x.created_at) < new Date(Date.now() - 30 * 6e4)) return false;
+        const s = new Date(x.starts_at), e = new Date(s.getTime() + x.minutes * 6e4);
+        return s < end && e > start;
+      });
+      if (busy) throw new L.HttpError(409, 'This time is already booked. Please choose another time.');
       amount = Number(minutes === 60 ? m[0].price_60 : m[0].price_30);
       label = 'session ' + minutes + ' min with ' + m[0].name; itemId = m[0].id;
       booking = { mentor_id: m[0].id, user_id: user.id, starts_at: start.toISOString(), minutes, note: clean(b.note, 240) || null, status: 'pending_payment' };
@@ -65,3 +103,5 @@ module.exports = async (req, res) => {
     L.send(res, 200, { payUrl: pay.payUrl, orderId: order.id, env: L.ENV });
   } catch (e) { L.fail(res, e); }
 };
+
+module.exports.insideAvailability = insideAvailability;
