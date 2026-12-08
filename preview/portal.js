@@ -19,14 +19,14 @@ const PAIR={'Main.dc.html':'Main-EN.dc.html','YouFinder.dc.html':'YouFinder-EN.d
 function header(k){
  const en=/-EN\.dc\.html$/.test(k),base=en?k.replace('-EN',''):k,other=en?base:(PAIR[k]||'Main-EN.dc.html');
  const E=en?'-EN':'',on=f=>base===f?' style="color: #032E36"':'';
- const L=en?{home:'Home',you:'My Space',mentor:'YouMentor',login:'Log in',test:'Take the test',your:'Your Light: ',lang:'عربي',langFont:"'Almarai', sans-serif"}
-           :{home:'الرئيسية',you:'مساحتي',mentor:'يو مينتور',login:'تسجيل الدخول',test:'ابدأ الاختبار',your:'ضوؤك: ',lang:'EN',langFont:"'Lora', serif"};
+ const L=en?{home:'Home',you:'My Space',mentor:'YouMentor',login:'Log in',test:'Take the test',your:'Your Light: ',lang:'عربي',langFont:"'Almarai', sans-serif",help:'Help'}
+           :{home:'الرئيسية',you:'مساحتي',mentor:'يو مينتور',login:'تسجيل الدخول',test:'ابدأ الاختبار',your:'ضوؤك: ',lang:'EN',langFont:"'Lora', serif",help:'المساعدة'};
  const t=light&&LN.ar[light]?L.your+LN[en?'en':'ar'][light]:L.test;
  const tHref=light?(en?'YouFinder-EN.dc.html':'YouFinder.dc.html'):(en?TEST+'?lang=en':TEST);
  return `<header style="background: #FFFFFF; border-bottom: 1px solid #E6EEF0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="Main${E}.dc.html" aria-label="${en?'Youverse home':'Youverse الرئيسية'}"><img src="img/logo-h128.webp" alt="Youverse" style="height: 44px; display: block"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; font-weight: 700"><a href="Main${E}.dc.html"${on('Main.dc.html')}>${L.home}</a><a href="YouFinder${E}.dc.html"${on('YouFinder.dc.html')}>YouFinder</a><a href="partner.html${en?'?lang=en':''}">YouPartner</a><a href="mentor.html${en?'?lang=en':''}">${L.mentor}</a><a href="You${E}.dc.html"${on('You.dc.html')}>${L.you}</a></nav>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; font-weight: 700"><a href="Main${E}.dc.html"${on('Main.dc.html')}>${L.home}</a><a href="YouFinder${E}.dc.html"${on('YouFinder.dc.html')}>YouFinder</a><a href="partner.html${en?'?lang=en':''}">YouPartner</a><a href="mentor.html${en?'?lang=en':''}">${L.mentor}</a><a href="You${E}.dc.html"${on('You.dc.html')}>${L.you}</a><a href="help.html${en?'?lang=en':''}">${L.help}</a></nav>
 <div style="display: flex; gap: 12px; align-items: center">
 <a href="Register${E}.dc.html" style="font-weight: 700; padding: 12px 18px">${L.login}</a>
 <a href="${other}" style="font-family: ${L.langFont}; font-weight: 700; border: 1px solid #CFE3E6; padding: 10px 14px; border-radius: 12px">${L.lang}</a>

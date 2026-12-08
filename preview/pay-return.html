@@ -18,16 +18,16 @@ a.btn{display:inline-block;background:#127F87;color:#fff;text-decoration:none;pa
 </style>
 </head>
 <body>
-<div class="box"><div class="ic" id="ic"><div class="spin"></div></div><h1 id="h">جارٍ التحقق من الدفع…</h1><p id="p">لحظات من فضلك.</p><div class="sum" id="sum"></div><a class="btn" id="back" href="app.html">العودة إلى Youverse</a></div>
+<div class="box"><div class="ic" id="ic"><div class="spin"></div></div><h1 id="h">جارٍ التحقق من الدفع…</h1><p id="p">لحظات من فضلك.</p><div class="sum" id="sum"></div><a class="btn" id="back" href="app.html">العودة إلى Youverse</a><p id="hl" style="display:none;margin:18px 0 0"><a id="help" href="help.html?topic=pay#contact" style="color:#127F87;font-weight:700;text-decoration:none"></a></p></div>
 <script>
 const en=(navigator.language||'').startsWith('en')&&!/[?&]lang=ar/.test(location.search);
-const T=en?{wait:'Checking your payment…',ok:'Payment received',okP:'Thank you. Your purchase is now active.',pend:'Payment is being processed',pendP:'We will update your account as soon as SkipCash confirms it.',bad:'Payment not completed',badP:'No money was taken. You can try again.',err:'We could not check the payment',errP:'If money was taken, it will be confirmed automatically. You can also contact us.',back:'Back to Youverse',q:'QAR'}
-:{wait:'جارٍ التحقق من الدفع…',ok:'تم الدفع بنجاح',okP:'شكراً لك، تم تفعيل مشترياتك.',pend:'الدفع قيد المعالجة',pendP:'سيُحدَّث حسابك فور تأكيد SkipCash للدفع.',bad:'لم تكتمل عملية الدفع',badP:'لم يُخصم أي مبلغ، ويمكنك المحاولة مجدداً.',err:'تعذّر التحقق من الدفع',errP:'إذا خُصم المبلغ فسيُؤكَّد تلقائياً، ويمكنك التواصل معنا.',back:'العودة إلى Youverse',q:'ر.ق'};
+const T=en?{wait:'Checking your payment…',ok:'Payment received',okP:'Thank you. Your purchase is now active.',pend:'Payment is being processed',pendP:'We will update your account as soon as SkipCash confirms it.',bad:'Payment not completed',badP:'No money was taken. You can try again.',err:'We could not check the payment',errP:'If money was taken, it will be confirmed automatically. You can also contact us.',back:'Back to Youverse',q:'QAR',help:'Need help? Contact us'}
+:{wait:'جارٍ التحقق من الدفع…',ok:'تم الدفع بنجاح',okP:'شكراً لك، تم تفعيل مشترياتك.',pend:'الدفع قيد المعالجة',pendP:'سيُحدَّث حسابك فور تأكيد SkipCash للدفع.',bad:'لم تكتمل عملية الدفع',badP:'لم يُخصم أي مبلغ، ويمكنك المحاولة مجدداً.',err:'تعذّر التحقق من الدفع',errP:'إذا خُصم المبلغ فسيُؤكَّد تلقائياً، ويمكنك التواصل معنا.',back:'العودة إلى Youverse',q:'ر.ق',help:'تحتاج مساعدة؟ تواصل معنا'};
 if(en){document.documentElement.lang='en';document.documentElement.dir='ltr';}
-const $=s=>document.getElementById(s);$('h').textContent=T.wait;$('back').textContent=T.back;
+const $=s=>document.getElementById(s);$('h').textContent=T.wait;$('back').textContent=T.back;$('help').textContent=T.help;if(en)$('help').href='help.html?lang=en&topic=pay#contact';
 const id=new URLSearchParams(location.search).get('id');
 const ICON={ok:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17713A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',bad:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A3243A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',pend:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C98A12" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
-function show(k,j){$('ic').innerHTML=ICON[k==='err'?'pend':k];$('ic').style.background=k==='ok'?'#E3F6EA':k==='bad'?'#FDE7EA':'#FFF3DA';$('h').textContent=T[k];$('p').textContent=T[k+'P'];if(j&&j.amount)$('sum').textContent=(j.label||'')+' · '+j.amount+' '+T.q;}
+function show(k,j){$('ic').innerHTML=ICON[k==='err'?'pend':k];$('ic').style.background=k==='ok'?'#E3F6EA':k==='bad'?'#FDE7EA':'#FFF3DA';$('h').textContent=T[k];$('p').textContent=T[k+'P'];if(j&&j.amount)$('sum').textContent=(j.label||'')+' · '+j.amount+' '+T.q;$('hl').style.display=k==='ok'?'none':'block';}
 let tries=0;
 async function check(){
  if(!id)return show('err');

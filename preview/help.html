@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youverse · المساعدة والتواصل</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="img/logo-h128.webp">
+<script>window.YV_LOGO='img/logo-h128.webp';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2A33;--ink2:#244850;--mut:#5B7480;--line:#DCEBEE;--teal:#127F87;--green:#1E8A5C;--amb:#8A5A00;--red:#B3263E}
+*{box-sizing:border-box}html,body{margin:0;overscroll-behavior-y:none}
+body{font-family:Almarai,sans-serif;color:var(--ink);background:linear-gradient(135deg,#E6F8F9 0%,#EFECFB 50%,#FAEDF3 100%);min-height:100vh}
+.serif{font-family:Amiri,serif;font-weight:700}html[lang=en] .serif{font-family:Lora,serif}
+main{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.eb{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:14px;font-weight:800}
+h1{font-size:50px;margin:8px 0 0;line-height:1.3}
+.lead{color:var(--ink2);font-size:16.5px;line-height:1.85;margin:8px 0 0;max-width:680px}
+h2{font-size:30px;margin:0;line-height:1.4}
+.sec{margin-top:46px}.sec > p{color:var(--ink2);font-size:15px;line-height:1.85;margin:6px 0 0}
+.c{background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:22px;box-shadow:0 10px 40px rgba(11,42,51,.05);min-width:0}
+/* the two ways to reach the team */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.way{display:flex;flex-direction:column;gap:10px}
+.wi{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:#E6F6F7;color:var(--teal)}
+.way.wa .wi{background:#E3F6EA;color:var(--green)}
+.way h3{font-size:21px;margin:4px 0 0}.way p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.85}
+.way ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px;color:var(--mut)}
+.way li{display:flex;align-items:center;gap:8px}
+.way .b{margin-top:auto}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:8px;padding:4px 10px;background:#E3F6EA;color:#17713A}
+.tag.t{background:#E6F6F7;color:var(--teal)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:filter .15s}
+.b:hover{filter:brightness(.97)}
+.b.p{background:var(--teal);border-color:var(--teal);color:#fff}.b.g{background:var(--green);border-color:var(--green);color:#fff}
+.b.p:hover,.b.g:hover{filter:brightness(1.07)}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.safe{display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:14px 16px;border-radius:16px;background:#FFF8EA;border:1px solid #FBE3B8;color:#6B4700;font-size:14px;line-height:1.8}
+.safe svg{margin-top:2px;color:#B26B00}
+/* questions */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.8);font:inherit;font-size:14px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.faq{margin-top:16px;padding:6px 22px}
+.faq details{border-top:1px solid var(--line)}.faq details:first-child{border-top:0}
+.faq summary{list-style:none;display:flex;align-items:center;gap:12px;padding:17px 0;cursor:pointer;font-size:16px;font-weight:800;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{flex:1}
+.faq summary small{flex:none;font-size:11.5px;font-weight:800;color:var(--teal);background:#E6F6F7;border-radius:8px;padding:3px 9px}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:9px;background:#F0F7F8;position:relative}
+.faq summary i:before,.faq summary i:after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--teal);transition:transform .2s}
+.faq summary i:after{transform:rotate(90deg)}.faq details[open] summary i:after{transform:none}
+.faq .a{margin:-4px 0 18px;color:var(--ink2);font-size:15px;line-height:1.95}
+.faq .a a{color:var(--teal);font-weight:800}
+/* the form */
+.form{margin-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:7px;font-size:14px;font-weight:700;color:var(--ink2);margin-top:14px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none}
+input,select{height:50px}textarea{min-height:120px;padding:12px 14px;line-height:1.8;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,127,135,.12)}
+.minor{margin:14px 0 0;color:var(--mut);font-size:13.5px;line-height:1.8}
+.send{width:100%;margin-top:18px}
+.fine{font-size:12.5px;color:var(--mut);text-align:center;margin:12px 0 0;line-height:1.7}
+.done{text-align:center;padding:16px 0 6px}
+.done .ok{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:#E3F6EA;color:var(--green);box-shadow:0 0 0 10px rgba(30,158,106,.08)}
+.done h3{font-size:26px;margin:0}.done p{color:var(--ink2);line-height:1.9;margin:8px auto 0;max-width:460px;font-size:15px}
+.ticket{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 18px;border-radius:14px;background:#F0F7F8;font-size:15px}
+.ticket b{font-size:18px;letter-spacing:.04em;direction:ltr}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0B2A33;color:#fff;border-radius:14px;padding:12px 18px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ys-test{border-radius:12px!important}
+@media (max-width:760px){
+ main{padding:22px 16px 80px}h1{font-size:38px}.lead{font-size:15px}h2{font-size:26px}
+ .ways,.grid2{grid-template-columns:minmax(0,1fr)}.grid2{gap:0}
+ .c{padding:18px;border-radius:20px}.faq{padding:4px 18px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+ .faq summary{font-size:15px}.faq summary small{display:none}
+ .toast{top:calc(env(safe-area-inset-top) + 66px);bottom:auto;transform:translate(-50%,-14px)}.toast.on{transform:translate(-50%,0)}
+}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+</style>
+</head>
+<body>
+<div id="yv-shell" data-page="help"></div>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="yv-icons.js"></script>
+<script src="yv-shell.js"></script>
+<script>
+/* Help & contact (preview). The recommended setup:
+   - quick answers first, so most problems are solved without writing to the team;
+   - WhatsApp for a short question or an urgent problem during working hours;
+   - the contact form for anything that needs follow-up (sign-up, payment, sessions): it gives a request number,
+     lands in the admin dashboard and the support email, and the reply goes to the user's email.
+   Not live yet: the WhatsApp number, the support email and working hours come from the client. */
+const Q=new URLSearchParams(location.search),en=Q.get('lang')==='en';
+document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LQ=en?'?lang=en':'';
+const TOPICS=['signup','pay','sessions','parent'];
+const T=en?{
+ title:'Youverse · Help & contact',eb:'Help & contact',h1:'How can we help?',
+ lead:'Quick answers to the most common questions, and two ways to reach the Youverse team if you run into a problem with signing up, paying or a session.',
+ waT:'WhatsApp',waTag:'Fastest',waP:'For a short question or an urgent problem.',waNum:'[Support WhatsApp number]',waHrs:'[Working hours]',waB:'Message us on WhatsApp',waSoon:'Preview: the button works once the support WhatsApp number is added.',
+ fmT:'Contact form',fmTag:'With a request number',fmP:'For anything that needs follow-up. You get a request number, and we reply to your email within one working day.',fmMail:'Or email us: [Support email]',fmB:'Write to us',
+ safe:'The Youverse team will never ask you for your password, a verification code or your card details, by WhatsApp or by email.',
+ fqH:'Common questions',fqP:'Pick a topic to see its questions.',all:'All',
+ tp:{signup:'Sign-up and sign-in',pay:'Payment and refunds',sessions:'Sessions',parent:'Parent account',other:'Something else'},
+ faq:{
+  signup:[['I did not receive the email to confirm my account.','Check your spam folder and make sure you typed your email correctly. If it has not arrived within a few minutes, write to us and we will help you.'],
+   ['I forgot my password.',`On the <a href="account.html?mode=login${en?'&lang=en':''}">sign-in page</a>, choose «Forgot your password?» and we will send you a link to set a new one.`],
+   ['I am under 18. How do I sign up?','Choose «under 18» when you sign up and enter your parent\'s name and email. They receive one approval request, and after they approve you can book sessions.']],
+  pay:[['How do I pay?','Payment is made online through SkipCash. After it succeeds you get a confirmation email with your booking details.'],
+   ['I was charged but my booking was not confirmed.','Confirmation can take a few minutes. If it has not arrived within an hour, send us the payment number through the contact form and we will check it.'],
+   ['How do refunds work if I cancel?','Cancel 24 hours or more before: full refund. Less than 24 hours before: 50% refund. If the mentor cancels or does not show up: full refund, or rebook for free.']],
+  sessions:[['Where do I find the session link?','It is in your confirmation email and calendar invite, and you get two reminders: 24 hours and 1 hour before.'],
+   ['How do I change the time of my session?','Write to us through the contact form with your booking number, and we will arrange a new time with the mentor.'],
+   ['What is the free intro session?','A 15-minute session that some mentors offer, so you can get to know them before booking. It appears on the mentor\'s profile when they have turned it on.']],
+  parent:[['Why does an account under 18 need a parent\'s approval?','To protect students under 18, the parent approves the account once and pays for sessions from their parent space.'],
+   ['I did not receive the approval request.','Check your spam folder. If it is not there, write to us and we will send it again.'],
+   ['Can I withdraw my approval?','Yes, at any time from your parent space. The account goes back to browsing only, and sessions already paid for are kept.']]},
+ frmH:'Write to us',frmP:'Choose the topic and write your message, and we will reply to your email.',minor:'If you are under 18, your parent can also write to us.',
+ fTopic:'Topic',fName:'Your name',fMail:'Your email',fRef:'Booking or payment number',fRefH:'(optional)',fMsg:'Your message',fMsgP:'Tell us what happened, briefly.',
+ send:'Send message',fine:'Preview: sending is not live yet. In the live site the message reaches the admin dashboard and the support email, and the reply goes to your email.',
+ doneH:'We received your message',doneP:'We will reply to your email within one working day. Keep your request number in case you need to follow up.',reqN:'Request number',again:'Send another message'}
+:{
+ title:'Youverse · المساعدة والتواصل',eb:'المساعدة والتواصل',h1:'كيف نساعدك؟',
+ lead:'إجابات سريعة عن أكثر الأسئلة شيوعاً، وطريقتان للتواصل مع فريق Youverse إذا واجهتك مشكلة في التسجيل أو الدفع أو الجلسات.',
+ waT:'واتساب',waTag:'الأسرع',waP:'لسؤال قصير أو مشكلة عاجلة.',waNum:'[رقم واتساب الدعم]',waHrs:'[أوقات العمل]',waB:'راسلنا على واتساب',waSoon:'معاينة: يعمل الزر بعد إضافة رقم واتساب الدعم.',
+ fmT:'نموذج التواصل',fmTag:'برقم طلب',fmP:'لكل ما يحتاج إلى متابعة. يصلك رقم لطلبك، ونرد عليك على بريدك خلال يوم عمل.',fmMail:'أو راسلنا على: [بريد الدعم]',fmB:'اكتب لنا',
+ safe:'لن يطلب منك فريق Youverse أبداً كلمة المرور أو رمز التحقق أو بيانات بطاقتك، لا عبر واتساب ولا عبر البريد.',
+ fqH:'أسئلة شائعة',fqP:'اختر موضوعاً لتظهر أسئلته.',all:'الكل',
+ tp:{signup:'التسجيل والدخول',pay:'الدفع والاسترداد',sessions:'الجلسات',parent:'حساب وليّ الأمر',other:'أمر آخر'},
+ faq:{
+  signup:[['لم تصلني رسالة تأكيد الحساب على بريدي.','تحقّق من مجلد الرسائل غير المرغوب فيها، وتأكد من كتابة بريدك بشكل صحيح. وإن لم تصلك خلال دقائق، فاكتب لنا وسنساعدك.'],
+   ['نسيت كلمة المرور.','من <a href="account.html?mode=login">صفحة تسجيل الدخول</a> اختر «نسيت كلمة المرور؟»، وسنرسل إليك رابطاً لتعيين كلمة مرور جديدة.'],
+   ['عمري أقل من 18 سنة، فكيف أسجّل؟','اختر «أقل من 18 سنة» عند التسجيل، واكتب اسم وليّ أمرك وبريده. يصله طلب موافقة مرة واحدة، وبعد موافقته تستطيع حجز الجلسات.']],
+  pay:[['كيف أدفع؟','يتم الدفع إلكترونياً عبر SkipCash، وبعد نجاح الدفع يصلك بريد تأكيد بتفاصيل حجزك.'],
+   ['خُصم المبلغ ولم يتأكد حجزي.','قد يستغرق التأكيد بضع دقائق. وإن لم يصلك خلال ساعة، فأرسل إلينا رقم الدفع من نموذج التواصل وسنراجعه.'],
+   ['كيف أسترد المبلغ إذا ألغيت الجلسة؟','الإلغاء قبل 24 ساعة أو أكثر: استرداد كامل. والإلغاء خلال أقل من 24 ساعة: استرداد 50%. وإذا ألغى المرشد أو لم يحضر: استرداد كامل أو إعادة الحجز مجاناً.']],
+  sessions:[['أين أجد رابط الجلسة؟','تجده في بريد التأكيد ودعوة التقويم، ويصلك تذكيران: قبل 24 ساعة وقبل ساعة.'],
+   ['كيف أغيّر موعد جلستي؟','اكتب لنا من نموذج التواصل واذكر رقم الحجز، وسننسّق موعداً جديداً مع المرشد.'],
+   ['ما جلسة التعارف المجانية؟','جلسة مدتها 15 دقيقة يقدّمها بعض المرشدين، لتتعرّف على المرشد قبل أن تحجز. تظهر في ملف المرشد إذا كان قد فعّلها.']],
+  parent:[['لماذا يحتاج حساب من هو دون 18 سنة إلى موافقة وليّ الأمر؟','لحماية الطلاب دون 18 سنة، يوافق وليّ الأمر على الحساب مرة واحدة، ويدفع رسوم الجلسات من مساحته.'],
+   ['لم يصلني طلب الموافقة.','تحقّق من مجلد الرسائل غير المرغوب فيها. وإن لم تجده، فاكتب لنا وسنعيد إرساله.'],
+   ['هل أستطيع سحب موافقتي؟','نعم، في أي وقت من مساحة وليّ الأمر. يعود الحساب إلى التصفح فقط، وتبقى الجلسات المدفوعة كما هي.']]},
+ frmH:'اكتب لنا',frmP:'اختر الموضوع واكتب رسالتك، وسنرد عليك على بريدك.',minor:'إذا كان عمرك أقل من 18 سنة، يستطيع وليّ أمرك أن يكتب لنا أيضاً.',
+ fTopic:'الموضوع',fName:'اسمك',fMail:'بريدك الإلكتروني',fRef:'رقم الحجز أو الدفع',fRefH:'(اختياري)',fMsg:'رسالتك',fMsgP:'اكتب ما حدث باختصار.',
+ send:'أرسل الرسالة',fine:'معاينة: الإرسال غير مفعّل بعد. في الموقع الحقيقي تصل الرسالة إلى لوحة الإدارة وإلى بريد الدعم، ويصلك الرد على بريدك.',
+ doneH:'وصلتنا رسالتك',doneP:'نرد عليك على بريدك خلال يوم عمل. احتفظ برقم الطلب إن احتجت إلى المتابعة.',reqN:'رقم الطلب',again:'أرسل رسالة أخرى'};
+document.title=T.title;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800);};
+/* a signed-in visitor gets their name and email filled in */
+const ME=(()=>{try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');const u=s&&s.user;return u?{name:(u.user_metadata&&u.user_metadata.full_name)||'',mail:u.email||''}:null;}catch(e){return null;}})();
+let topic=TOPICS.includes(Q.get('topic'))?Q.get('topic'):'';   /* help-t.html?topic=pay#contact opens the payment questions and the form on that topic */
+
+$('#app').innerHTML=`
+ <span class="eb">${YVI('help',18)}${T.eb}</span>
+ <h1 class="serif">${T.h1}</h1>
+ <p class="lead">${T.lead}</p>
+ <div class="ways">
+  <div class="c way wa"><span class="wi">${YVI('chat',24)}</span><span class="tag">${T.waTag}</span><h3>${T.waT}</h3><p>${T.waP}</p>
+   <ul><li>${YVI('chat',15)}<span dir="auto">${T.waNum}</span></li><li>${YVI('clock',15)}${T.waHrs}</li></ul>
+   <button type="button" class="b g" id="wa">${YVI('chat',18)}${T.waB}</button></div>
+  <div class="c way"><span class="wi">${YVI('mail',24)}</span><span class="tag t">${T.fmTag}</span><h3>${T.fmT}</h3><p>${T.fmP}</p>
+   <ul><li>${YVI('mail',15)}<span>${T.fmMail}</span></li></ul>
+   <a class="b p" href="#contact" id="toForm">${YVI('mail',18)}${T.fmB}</a></div>
+ </div>
+ <div class="safe">${YVI('shield',18)}<span>${T.safe}</span></div>
+
+ <section class="sec" id="faq"><h2 class="serif">${T.fqH}</h2><p>${T.fqP}</p>
+  <div class="chips" role="group">${['',...TOPICS].map(k=>`<button type="button" class="chip" data-tp="${k}" aria-pressed="${topic===k}">${k?T.tp[k]:T.all}</button>`).join('')}</div>
+  <div class="c faq" id="faqL"></div></section>
+
+ <section class="sec" id="contact"><h2 class="serif">${T.frmH}</h2><p>${T.frmP}</p>
+  <div class="c form" id="formBox"></div></section>`;
+YVLater($('#app'),en);
+
+function drawFaq(){const ks=topic?[topic]:TOPICS;
+ $('#faqL').innerHTML=ks.map(k=>T.faq[k].map(([q,a])=>`<details><summary><span class="q">${q}</span>${topic?'':`<small>${T.tp[k]}</small>`}<i></i></summary><div class="a">${a}</div></details>`).join('')).join('');
+ $$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.tp===topic));}
+$('.chips').onclick=e=>{const c=e.target.closest('[data-tp]');if(!c)return;topic=c.dataset.tp;drawFaq();};
+
+function drawForm(){
+ $('#formBox').innerHTML=`<form id="cf" novalidate>
+  <label style="margin-top:0">${T.fTopic}<select id="fT">${[...TOPICS,'other'].map(k=>`<option value="${k}" ${k===(topic||'signup')?'selected':''}>${T.tp[k]}</option>`).join('')}</select></label>
+  <div class="grid2"><label>${T.fName}<input id="fN" maxlength="80" autocomplete="name" value="${esc(ME?ME.name:'')}"></label><label>${T.fMail}<input id="fM" type="email" maxlength="120" autocomplete="email" dir="ltr" value="${esc(ME?ME.mail:'')}"></label></div>
+  <label><span>${T.fRef} <small>${T.fRefH}</small></span><input id="fR" maxlength="40" dir="ltr"></label>
+  <label>${T.fMsg}<textarea id="fX" maxlength="1000" placeholder="${esc(T.fMsgP)}"></textarea></label>
+  <p class="minor">${T.minor}</p>
+  <button type="submit" class="b p send" id="fS" disabled>${YVI('mail',18)}${T.send}</button>
+  <p class="fine">${T.fine}</p></form>`;
+ const ok=()=>$('#fN').value.trim().length>1&&/^\S+@\S+\.\S+$/.test($('#fM').value.trim())&&$('#fX').value.trim().length>5;
+ $('#cf').oninput=$('#cf').onchange=()=>{$('#fS').disabled=!ok();};
+ $('#cf').onsubmit=e=>{e.preventDefault();if(!ok())return;
+  const n='YV-'+(1000+Math.floor(Math.random()*9000));
+  $('#formBox').innerHTML=`<div class="done"><div class="ok">${YVI('check',34,'currentColor',2.2)}</div><h3 class="serif">${T.doneH}</h3><p>${T.doneP}</p>
+   <div class="ticket"><span>${T.reqN}</span><b>${n}</b></div><p class="fine">${T.fine}</p>
+   <button type="button" class="b" id="again" style="margin-top:16px">${T.again}</button></div>`;
+  $('#again').onclick=drawForm;$('#formBox').scrollIntoView({behavior:'smooth',block:'center'});};}
+
+$('#wa').onclick=()=>toast(T.waSoon);
+drawFaq();drawForm();
+if(location.hash==='#contact')setTimeout(()=>$('#contact').scrollIntoView(),60);
+</script>
+<script src="yv-auth.js"></script>
+</body>
+</html>

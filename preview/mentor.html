@@ -285,6 +285,59 @@ textarea:focus{border-color:var(--cyan)}textarea::placeholder{color:rgba(234,244
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#0E1828;border:1px solid var(--line);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;z-index:150;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 body.mside #intro,body.mside #ask,body.mside #cast{display:none}
 
+/* the free 15-minute intro session */
+.pfr{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-size:11.5px;font-weight:800;color:#5FD3A0}
+.others .pfr{display:none}
+.ffree{margin-top:10px;border:1px solid rgba(95,211,160,.34);background:rgba(95,211,160,.07);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ffree .fft{display:flex;align-items:center;gap:8px;color:#5FD3A0}.ffree .fft b{font-size:16px;color:#fff}
+.ffree .fft em{font-style:normal;margin-inline-start:auto;font-size:11.5px;font-weight:800;border-radius:8px;padding:3px 9px;background:rgba(95,211,160,.16);color:#5FD3A0;white-space:nowrap}
+.ffree p{margin:0;font-size:13.5px;line-height:1.75;color:rgba(234,244,246,.75)}
+.ffree small{font-size:12.5px;color:rgba(234,244,246,.62);line-height:1.7}.ffree small b{color:#5FD3A0;font-weight:800}.ffree small b.full{color:#F2C06B}
+.ffree .btn{align-self:flex-start;margin-top:6px}
+.btn.gr{background:#5FD3A0;color:#03060E}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt[data-len="15"] small{color:#5FD3A0;font-weight:800}
+.frnote{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.7;color:#5FD3A0;margin-top:10px}.frnote svg{margin-top:2px}.frnote b{font-weight:800}.frnote b.full{color:#F2C06B}
+.sum b.gfree{color:#5FD3A0}
+/* mentor settings: the free intro */
+.frhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.frhead .hint{margin-bottom:0}
+.sw{position:relative;flex:none;width:50px;height:30px;border-radius:15px;border:0;background:rgba(234,244,246,.2);cursor:pointer;transition:background .2s;margin-top:4px}
+.sw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw[aria-checked=true]{background:#5FD3A0}.sw[aria-checked=true] i{transform:translateX(20px)}html[dir=rtl] .sw[aria-checked=true] i{transform:translateX(-20px)}
+.frbox .lbl{font-size:13px;font-weight:700;color:var(--mut);margin:16px 0 8px}.frbox .lbl small{font-weight:400}
+.wk button:disabled{opacity:.3;cursor:not-allowed}
+.wk.fr button[aria-pressed=true]{background:rgba(95,211,160,.12);border-color:#5FD3A0;color:#5FD3A0}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{width:46px;height:42px;border:0;background:var(--card);font-size:20px;font-weight:800;cursor:pointer;color:#fff}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+.stepper b{min-width:54px;text-align:center;font-size:18px}
+.frwk{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:rgba(234,244,246,.78)}.frwk svg{color:#5FD3A0}
+.frbox.off .frbody{display:none}.froff{display:none;margin-top:12px;font-size:13px;color:var(--mut)}.frbox.off .froff{display:block}
+.st.fr{background:rgba(95,211,160,.14);color:#5FD3A0}
+.saveall{width:100%}
+/* the mentor dashboard is locked for anyone who is not an approved mentor */
+.lockg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}.lockg .box{display:flex;flex-direction:column;align-items:flex-start}.lockg .box > .btn{margin-top:auto}
+.row > div:not(.acts){flex:1;min-width:0}
+.lki{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(92,225,230,.1);border:1px solid rgba(92,225,230,.3);color:var(--cyan);margin-bottom:16px}
+.lki.gold{background:rgba(242,169,59,.1);border-color:rgba(242,169,59,.32);color:#F2C06B}
+.lkp{margin:6px 0 0;color:rgba(234,244,246,.75);font-size:14.5px;line-height:1.85}
+.lkl{list-style:none;margin:16px 0 20px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(234,244,246,.85)}
+.lkl li{display:flex;align-items:center;gap:9px}.lkl svg{color:var(--cyan)}
+.aps{margin:14px 0 16px;padding:0;list-style:none;counter-reset:a;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(234,244,246,.85)}
+.aps li{display:flex;align-items:center;gap:10px;counter-increment:a;line-height:1.6}.aps li::before{content:counter(a);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(242,169,59,.16);color:#F2C06B;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lockb .btn,.applyb .btn{width:100%}
+.pend{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:800;color:#F2C06B;background:rgba(242,169,59,.12);border-radius:8px;padding:6px 12px}
+.helpl{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-weight:800;font-size:13.5px;text-decoration:none}
+.helpl:hover{text-decoration:underline}
+/* the mentor application form */
+.af h2{font-size:30px;color:#fff;margin-top:34px}
+.af .fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mut);margin-top:14px}
+.af input:not([type=checkbox]){width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;outline:none;background:var(--card);color:#fff}
+.af input:focus,.af textarea:focus{border-color:var(--cyan)}
+.lg{display:flex;gap:8px}.lg button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px;cursor:pointer;color:var(--txt)}
+.lg button[aria-pressed=true]{background:rgba(92,225,230,.12);border-color:var(--cyan);color:var(--cyan)}
+@media (max-width:760px){.lockg{grid-template-columns:minmax(0,1fr)}.ffree .btn{align-self:stretch}.frhead h3{font-size:22px}}
+
 @media (max-width:760px){
  .wrap{padding:0 18px}
  .lt .halo{width:170px;height:170px;margin:-85px 0 0 -85px}.lt .streak{width:210px;margin-left:-105px}
@@ -429,6 +482,18 @@ const T=en?{h1:'A private session with someone who gets your path.',sub:'Mentors
   sideH:'YouMentor',sideP:'Your sessions, your times and your prices, in one place.',
   kp1:'Upcoming sessions',kp2:'This month',kp3:'Rating',avT:'Weekly availability',avH:'Tap the days you take sessions; Qatar time.',hours:'Hours',prT:'Session prices',p30:'30 minutes (QAR)',p60:'60 minutes (QAR)',save:'Save',upT:'Upcoming sessions',upH:"With each youer's note",accept:'Accept',move:'Reschedule',cancel:'Cancel',accepted:'Accepted',pending:'New request',apply:'Want to become a mentor?',applyP:'Mentors are approved by the Youverse team first.',applyB:'Apply',
   saved:'Saved (preview)',preview:' (preview)',name:'[Mentor name]',bio:'[A short bio about the mentor: experience, what they help with, and who they like to work with.]',
+  freeT:'Free intro session',freeTag:'Free intro',freeP:'Get to know the mentor and ask your question before you book.',freeOn:'Available: ',freeLeft:n=>n===1?'1 spot left this week':n+' spots left this week',freeFull:'This week is full; new spots open next week.',freeBook:'Book the free intro',freeOpt:'Free',freeFilt:'Free intro session',
+  s3F:'Confirm',polF:'About the intro session',polFL:['15 minutes to get to know each other and ask your question, once with each mentor.','If you cannot make it, cancel before the time so someone else can take the spot.','It runs like every session, on Google Meet or Zoom.'],
+  agreeF:'I have read the code of conduct.',bookF:'Book the intro session',fineF:'Preview: booking is not live yet. After booking you get a confirmation email, a calendar invite and the session link, then reminders 24 hours and 1 hour before.',
+  minorF:'You are under 18: the intro session is free, so your parent pays nothing, and they get a notice with its time. If they have not approved your account yet, we first send them one approval request, and the session is confirmed after they approve.',fineFM:'Preview: booking is not live yet. Once the session is confirmed, you and your parent get an email with its time and link.',
+  doneF:'Your intro session is booked',doneFP:'Preview: in the live site the confirmation reaches your email right away.',doneFPM:'Preview: if your parent has not approved your account yet, the session is confirmed after they approve.',dF4:'Your parent gets a notice with the session time',
+  frT:'Free intro session',frH:'A 15-minute session where a youer gets to know you before booking. Turn it on if you like, then choose its days and how many people.',frOffP:'Off: it does not appear on your profile. You can turn it on at any time.',frDays:'Days',frDaysH:'(from your available days)',frCap:'People per week',frWeek:(b,c)=>b+' of '+c+' booked this week',frTag:'Free intro · 15 min',
+  lockSide:"The mentors' space in Youverse.",lockT:'Mentor dashboard',lockP:'This dashboard is for approved Youverse mentors. It opens only for its owner, after signing in.',lockU:'You are signed in with an account that is not a mentor account. If you are a mentor, sign in with your mentor account.',lockPd:'It opens for you once your application is approved.',
+  lockL:['Your days and hours','Your session prices',"Session requests with each youer's note",'The free intro session'],lockIn:'Mentor sign in',lockSw:'Sign in with another account',lockChk:'Checking your account…',
+  apS:['Apply and tell us about your experience','The Youverse team reviews it','Once approved, your mentor dashboard opens'],
+  pendT:'Your application is under review',pendP:'We received your application to join as a mentor. The Youverse team reviews it and replies by email. Once you are approved, this dashboard opens for you.',pendB:'Under review',
+  apT:'Apply to be a mentor',apP:'Tell us about yourself briefly. The Youverse team reviews every application before approving it.',apName:'Full name',apField:'Field',apLangs:'Session language',apBio:'A short bio about your experience',apLink:'A link to your work or professional profile (optional)',apAgree:'I agree to the code of conduct.',apSend:'Send application',apFine:'Preview: sending is not live yet. In the live site you sign in first, then your application reaches the admin dashboard.',apDone:'Application received',apDoneP:'The Youverse team reviews it and replies by email.',
+  hi:'Welcome, ',helpL:'Need help? Contact us',
   days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}
  :{h1:'جلسة خاصة، مع من يفهم طريقك.',sub:'مرشدون سبقوك إلى الطريق نفسه، وينتظرون سؤالك.',worldName:'عالم يو مينتور',
   me:'ضوؤك',meNo:'أنت',mt:'مرشدك',hint:'مرّر لتلتقي بمرشدك',youer:'ابحث عن مرشد',mentor:'أنا مرشد',
@@ -448,8 +513,23 @@ const T=en?{h1:'A private session with someone who gets your path.',sub:'Mentors
   sideH:'عالم يو مينتور',sideP:'جلساتك ومواعيدك وأسعارك في مكان واحد.',
   kp1:'الجلسات القادمة',kp2:'أرباح هذا الشهر',kp3:'التقييم',avT:'التوفر الأسبوعي',avH:'اختر الأيام التي تستقبل فيها جلسات، بتوقيت قطر.',hours:'الساعات',prT:'أسعار الجلسات',p30:'30 دقيقة (ر.ق)',p60:'60 دقيقة (ر.ق)',save:'حفظ',upT:'الجلسات القادمة',upH:'مع ملاحظة كل يوير',accept:'قبول',move:'إعادة جدولة',cancel:'إلغاء',accepted:'مقبولة',pending:'طلب جديد',apply:'تريد أن تصبح مرشداً؟',applyP:'نعتمد المرشدين من فريق Youverse أولاً.',applyB:'قدّم طلبك',
   saved:'تم الحفظ (معاينة)',preview:' (معاينة)',name:'[اسم المرشد]',bio:'[نبذة قصيرة عن المرشد: خبرته، وبماذا يساعد، ومع من يحب أن يعمل.]',
+  freeT:'جلسة تعارف مجانية',freeTag:'تعارف مجاني',freeP:'تعرّف على المرشد واطرح سؤالك قبل أن تحجز.',freeOn:'متاحة: ',freeLeft:n=>n===1?'بقي مكان واحد هذا الأسبوع':n===2?'بقي مكانان هذا الأسبوع':n<=10?'بقيت '+n+' أماكن هذا الأسبوع':'بقي '+n+' مكاناً هذا الأسبوع',freeFull:'اكتملت أماكن هذا الأسبوع، وتتجدد الأسبوع القادم.',freeBook:'احجز التعارف المجاني',freeOpt:'مجانية',freeFilt:'جلسة تعارف مجانية',
+  s3F:'التأكيد',polF:'عن جلسة التعارف',polFL:['مدتها 15 دقيقة للتعارف وطرح سؤالك، وتُتاح مرة واحدة مع كل مرشد.','إذا لم تستطع الحضور، ألغِ الحجز قبل موعده ليستفيد غيرك من المكان.','تُعقد مثل بقية الجلسات عبر Google Meet أو Zoom.'],
+  agreeF:'قرأت مدونة السلوك.',bookF:'احجز جلسة التعارف',fineF:'معاينة: الحجز غير مفعّل بعد. بعد الحجز يصلك بريد تأكيد مع دعوة تقويم ورابط الجلسة، ثم تذكيران قبل 24 ساعة وقبل ساعة.',
+  minorF:'عمرك أقل من 18 سنة: جلسة التعارف مجانية، فلا يدفع وليّ أمرك شيئاً، ويصله إشعار بموعدها. وإن لم يوافق على حسابك بعد، نرسل إليه طلب الموافقة أولاً، مرة واحدة فقط، وتُؤكَّد الجلسة بعد موافقته.',fineFM:'معاينة: الحجز غير مفعّل بعد. وبعد تأكيد الجلسة يصلك ويصل وليّ أمرك بريد بموعدها ورابطها.',
+  doneF:'تم حجز جلسة التعارف',doneFP:'معاينة: في الموقع الحقيقي يصلك التأكيد على بريدك فوراً.',doneFPM:'معاينة: إن لم يوافق وليّ أمرك على حسابك بعد، تُؤكَّد الجلسة بعد موافقته.',dF4:'يصل إلى وليّ أمرك إشعار بموعد الجلسة',
+  frT:'جلسة التعارف المجانية',frH:'جلسة مدتها 15 دقيقة يتعرّف فيها اليوير عليك قبل أن يحجز. فعّلها إن رغبت، ثم اختر أيامها وعدد الأشخاص.',frOffP:'غير مفعّلة: لا تظهر في ملفك، ويمكنك تفعيلها في أي وقت.',frDays:'الأيام',frDaysH:'(من أيام توفرك)',frCap:'عدد الأشخاص في الأسبوع',frWeek:(b,c)=>'هذا الأسبوع: حُجز '+b+' من '+c,frTag:'تعارف مجاني · 15 دقيقة',
+  lockSide:'مساحة المرشدين في Youverse.',lockT:'لوحة المرشد',lockP:'هذه اللوحة خاصة بالمرشدين المعتمدين في Youverse، ولا تُفتح إلا لصاحبها بعد تسجيل الدخول.',lockU:'أنت مسجّل بحساب ليس حساب مرشد. إن كنت مرشداً، فسجّل الدخول بحساب المرشد.',lockPd:'تُفتح لك هذه اللوحة بعد اعتماد طلبك.',
+  lockL:['أيام توفرك وساعاتها','أسعار جلساتك','طلبات الجلسات مع ملاحظة كل يوير','جلسة التعارف المجانية'],lockIn:'تسجيل دخول المرشد',lockSw:'الدخول بحساب آخر',lockChk:'نتحقق من حسابك…',
+  apS:['قدّم طلبك وأخبرنا عن خبرتك','يراجعه فريق Youverse','بعد الاعتماد تُفتح لك لوحة المرشد'],
+  pendT:'طلبك قيد المراجعة',pendP:'وصلنا طلبك للانضمام مرشداً، ويراجعه فريق Youverse ثم يرسل إليك الرد على بريدك. وبعد اعتمادك تُفتح لك هذه اللوحة.',pendB:'قيد المراجعة',
+  apT:'طلب الانضمام مرشداً',apP:'أخبرنا عنك باختصار. يراجع فريق Youverse كل طلب قبل اعتماده.',apName:'الاسم الكامل',apField:'التخصص',apLangs:'لغة الجلسات',apBio:'نبذة قصيرة عن خبرتك',apLink:'رابط أعمالك أو حسابك المهني (اختياري)',apAgree:'أوافق على مدونة السلوك.',apSend:'أرسل الطلب',apFine:'معاينة: الإرسال غير مفعّل بعد. في الموقع الحقيقي تسجّل الدخول بحسابك أولاً، ثم يصل طلبك إلى لوحة الإدارة.',apDone:'وصل طلبك',apDoneP:'يراجعه فريق Youverse ويرسل إليك الرد على بريدك.',
+  hi:'أهلاً بك، ',helpL:'تحتاج مساعدة؟ تواصل معنا',
   days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
 document.title='YouMentor - Youverse';
+const QS=new URLSearchParams(location.search),DEMO=QS.get('demo');
+const PAGE=(location.pathname.split('/').pop()||'mentor.html').replace(/^(?!.*\.html$)(.*)$/,'$1.html');
+const HELP=(/-t\.html$/.test(PAGE)?'help-t.html':'help.html')+(en?'?lang=en':'');
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);};
 const later=t=>'<span class="yv-later">('+t+(en?', later)':' لاحقاً)')+'</span>';
 const cur=()=>later(en?'Price':'السعر');   /* prices come from the client */
@@ -479,11 +559,13 @@ const GOALS=[
  {id:'code',icon:'bolt',keys:['code'],t:en?'Learn to code':'أتعلّم البرمجة',note:en?'I want to start learning to code.':'أريد أن أبدأ تعلّم البرمجة.'},
  {id:'market',icon:'flame',keys:['mkt','content'],t:en?'Market my idea or content':'أسوّق لفكرتي أو محتواي',note:en?'I want to market my idea or content.':'أريد أن أسوّق لفكرتي أو محتواي.'}];
 let G=null;   // the chosen goal
+/* the free 15-minute intro: days (Qatar weekday, 0 = Sunday), people per week, places left this week; null = the mentor has not turned it on */
+const FR=[{days:[0,3],cap:4,left:2},null,{days:[2],cap:3,left:3},{days:[0,1,2,3],cap:5,left:0},null,{days:[0,2],cap:2,left:1},{days:[6],cap:2,left:2},null];
 let M=[{f:'biz',l:'H',v:'m',langs:['ar','en'],p30:200,p60:350,days:[0,1,3],ini:'أ'},{f:'design',l:'S',v:'w',langs:['ar'],p30:120,p60:200,days:[1,2,4],ini:'ب'},
  {f:'content',l:'O',v:'m',langs:['ar','en'],p30:150,p60:260,days:[0,2,3],ini:'ج'},{f:'code',l:'F',v:'w',langs:['en'],p30:180,p60:300,days:[0,1,2,3],ini:'د'},
  {f:'mkt',l:'O',v:'w',langs:['ar'],p30:100,p60:180,days:[3,6],ini:'ه'},{f:'career',l:'C',v:'m',langs:['ar','en'],p30:130,p60:220,days:[0,1,2],ini:'و'},
  {f:'music',l:'S',v:'w',langs:['en'],p30:160,p60:280,days:[4,6],ini:'ز'},{f:'biz',l:'F',v:'m',langs:['ar'],p30:250,p60:420,days:[1,3],ini:'ح'}]
- .map((m,i)=>Object.assign(m,{id:i,k:m.f,name:T.name,ini:en?'ABCDEFGH'[i]:m.ini,hours:[16,17.5,19,20.5],sample:true}));
+ .map((m,i)=>Object.assign(m,{id:i,k:m.f,name:T.name,ini:en?'ABCDEFGH'[i]:m.ini,hours:[16,17.5,19,20.5],sample:true,fr:FR[i]}));
 const fieldOf=m=>m.ft||F[m.f]||'';
 const langTxt=m=>m.langs.length>1?T.both:(m.langs[0]==='ar'?T.ar:T.en);
 const SLOT_TZ='Asia/Qatar',QOFF=3;   /* availability is set in Qatar time */
@@ -493,6 +575,13 @@ function slots(m,dayOffset){const now=new Date(),base=new Date(Date.UTC(now.getU
  const qDow=new Date(base.getTime()+QOFF*36e5).getUTCDay();const hrs=m.hd?m.hd[qDow]:(m.days.includes(qDow)?m.hours:null);if(!hrs)return [];
  return hrs.map(h=>new Date(base.getTime()+(h-QOFF)*36e5)).filter(t=>t-now>3*36e5);}
 function nextSlot(m){for(let d=0;d<14;d++){const s=slots(m,d);if(s.length)return s[0];}return null;}
+/* free intro: only on the days the mentor chose, and only while this week's places last (the week starts on Sunday, Qatar time) */
+function qDowOf(d){const now=new Date(),base=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+d));return new Date(base.getTime()+QOFF*36e5).getUTCDay();}
+const weekOf=d=>Math.floor((qDowOf(0)+d)/7);
+function freeSlots(m,d){if(!m.fr)return [];if(!m.fr.days.includes(qDowOf(d)))return [];if((weekOf(d)===0?m.fr.left:m.fr.cap)<=0)return [];return slots(m,d);}
+const slotsFor=(m,d,len)=>len===15?freeSlots(m,d):slots(m,d);
+const dayList=a=>a.slice().sort((x,y)=>x-y).map(i=>T.days[i]).join(en?', ':'، ');
+const freeLine=m=>`${T.freeOn}${dayList(m.fr.days)} · ${m.fr.left?`<b>${T.freeLeft(m.fr.left)}</b>`:`<b class="full">${T.freeFull}</b>`}`;
 const fmtT=t=>t.toLocaleTimeString(en?'en-US':'ar-u-nu-latn',{hour:'numeric',minute:'2-digit',timeZone:showTZ});
 const fmtD=t=>t.toLocaleDateString(en?'en-US':'ar-u-nu-latn',{weekday:'short',day:'numeric',month:'short',timeZone:showTZ});
 const rel=t=>{if(!t)return '—';const d=Math.round((dayStart(t)-dayStart(new Date()))/864e5);return (d===0?(en?'Today':'اليوم'):d===1?(en?'Tomorrow':'غداً'):fmtD(t))+' · '+fmtT(t);};
@@ -601,18 +690,19 @@ function setGoal(g,go=true){G=g;
 const FRONT=$('#front'),OTHERS=$('#others'),BEAM=$('#beam');let PEL={},revealed=false;
 const FLT={spec:'',lang:'',price:'',avail:''};
 function buildFilters(){const specs=[...new Set(M.map(m=>m.sample?m.f:fieldOf(m)).filter(Boolean))].map(v=>[v,M.find(m=>(m.sample?m.f:fieldOf(m))===v).sample?F[v]:v]);
- $('#filters').innerHTML=[['spec',T.spec,specs],['lang',T.lang,[['ar',T.ar],['en',T.en]]],['price',T.price,[['1',T.p1],['2',T.p2],['3',T.p3]]],['avail',T.avail,[['today',T.today],['week',T.week]]]]
+ $('#filters').innerHTML=[['spec',T.spec,specs],['lang',T.lang,[['ar',T.ar],['en',T.en]]],['price',T.price,[['1',T.p1],['2',T.p2],['3',T.p3],['free',T.freeFilt]]],['avail',T.avail,[['today',T.today],['week',T.week]]]]
  .map(([k,t,o])=>`<select data-k="${k}" aria-label="${t}"><option value="">${t}: ${T.any}</option>${o.map(([v,l])=>`<option value="${esc(v)}" ${FLT[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`).join('');}
 $('#filters').onchange=e=>{FLT[e.target.dataset.k]=e.target.value;layoutCast(true);};
 $('#fbtn').onclick=()=>{const f=$('#filters'),open=f.classList.toggle('hide')===false;$('#fbtn').setAttribute('aria-expanded',open);};
 const okF=m=>{if(FLT.spec&&(m.sample?m.f:fieldOf(m))!==FLT.spec)return false;if(FLT.lang&&!m.langs.includes(FLT.lang))return false;
- if(FLT.price&&m.p30==null)return false;if(FLT.price==='1'&&m.p30>150)return false;if(FLT.price==='2'&&(m.p30<150||m.p30>250))return false;if(FLT.price==='3'&&m.p30<=250)return false;
+ if(FLT.price==='free'){if(!m.fr)return false;}
+ else{if(FLT.price&&m.p30==null)return false;if(FLT.price==='1'&&m.p30>150)return false;if(FLT.price==='2'&&(m.p30<150||m.p30>250))return false;if(FLT.price==='3'&&m.p30<=250)return false;}
  const n=nextSlot(m);if(FLT.avail==='today'&&!(n&&dayStart(n)-dayStart(new Date())===0))return false;if(FLT.avail==='week'&&!(n&&n-new Date()<7*864e5))return false;return true;};
 function poster(m){const b=document.createElement('button');b.type='button';b.className='pst';b.dataset.id=m.id;b.style.setProperty('--c',COL[m.l]);
  const mine=myLight&&m.l===myLight;
  b.innerHTML=`<span class="pin">${art(m,480)}<span class="shade"></span>
  <span class="ptop"><span class="vid">${YVI('play',10)}${T.vid}</span>${mine?`<em class="mine">${T.yours}</em>`:'<i></i>'}</span>
- <span class="pinfo"><small class="plt">${YVI(m.l,13)}${T.light} ${LT[m.l].name}</small><b class="pname">${m.name}</b><span class="pfield">${fieldOf(m)}</span><span class="pmeta">${langTxt(m)} · 30 ${T.min} · ${priceOf(m,'p30')}</span></span><span class="dimv"></span></span>`;
+ <span class="pinfo"><small class="plt">${YVI(m.l,13)}${T.light} ${LT[m.l].name}</small><b class="pname">${m.name}</b><span class="pfield">${fieldOf(m)}</span><span class="pmeta">${langTxt(m)} · 30 ${T.min} · ${priceOf(m,'p30')}</span>${m.fr?`<span class="pfr">${YVI('gift',13)}${T.freeTag} · 15 ${T.min}</span>`:''}</span><span class="dimv"></span></span>`;
  b.setAttribute('aria-label',(m.sample?(en?'Mentor':'مرشد'):m.name)+' — '+fieldOf(m));
  YVLater(b,en);PEL[m.id]=b;return b;}
 function groups(){const list=M.filter(okF),mine=(a,b)=>((b.l===myLight)-(a.l===myLight));
@@ -673,6 +763,7 @@ function fillFocus(m){const mine=myLight&&m.l===myLight;FX.style.setProperty('--
  ${G&&G.keys.includes(m.k)?`<div class="fwhy">${YVI('sparkle',18,'#5CE1E6')}<span>${T.helps} <b>${esc(G.label)}</b></span></div>`:''}
  <p class="fbio">${m.sample||!m.bio?T.bio:esc(m.bio)}</p>
  <div class="fses"><div><b>30 ${T.min}</b><small>${priceOf(m,'p30')}</small></div><div><b>60 ${T.min}</b><small>${priceOf(m,'p60')}</small></div></div>
+ ${m.fr?`<div class="ffree"><div class="fft">${YVI('gift',18)}<b>${T.freeT}</b><em>15 ${T.min}</em></div><p>${T.freeP}</p><small>${freeLine(m)}</small><button class="btn sm gr" type="button" data-free>${YVI('gift',15,'#03060E')}${T.freeBook}</button></div>`:''}
  <div class="fnext">${YVI('calendar',16)}${T.next}: ${nextTxt(m)}</div>
  <div class="fbtns"><button class="btn lc" type="button" data-book>${YVI('calendar',17,'#03060E')}${T.book}</button><button class="btn ghost" type="button" id="fBack">${T.back}</button></div>
  <p class="fine" style="text-align:start">${T.code}</p>`;
@@ -700,7 +791,8 @@ function closeFocus(fromPop){if(!FM)return;const el=FEL;FM=null;fxBusy=true;FX.c
 addEventListener('popstate',()=>{if(sheetOn())sheetClose();if(FM)closeFocus(true);});
 $('#fxX').onclick=()=>closeFocus();$('#fscroll').onclick=e=>{if(e.target===e.currentTarget||e.target.classList.contains('fbody'))closeFocus();};$('#fdim').onclick=()=>closeFocus();$('#lbt').onclick=()=>closeFocus();
 document.addEventListener('click',e=>{const p=e.target.closest('.pst');if(p&&!FM){openFocus(+p.dataset.id);return;}
- const bk=e.target.closest('[data-book]');if(bk&&FM)booking(FM.id);});
+ const bk=e.target.closest('[data-book]');if(bk&&FM){booking(FM.id);return;}
+ const fb=e.target.closest('[data-free]');if(fb&&FM)booking(FM.id,15);});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheetOn())sheetClose();else if(FM)closeFocus();});
 
 /* ===================== booking sheet ===================== */
@@ -710,26 +802,31 @@ function sheetOpen(h){$('#sb').innerHTML=h;YVLater($('#sb'),en);$('#sheet').clas
 function sheetClose(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on');}
 $('#ov').onclick=sheetClose;$('#sheetX').onclick=sheetClose;
 const head=m=>`<div class="ph"><span class="thumb" style="--c:${COL[m.l]}">${art(m,480)}</span><div><h2>${m.name}</h2><small>${fieldOf(m)} · ${langTxt(m)}</small></div></div>`;
-function booking(id){const m=M.find(x=>x.id===id);B={m,len:30,day:null,t:null,note:G?G.note:'',minor:false,agree:false,parent:''};
- for(let d=0;d<14;d++)if(slots(m,d).length){B.day=d;break;}drawB();}
+function booking(id,len){const m=M.find(x=>x.id===id);B={m,len:len||30,day:null,t:null,note:G?G.note:'',minor:false,agree:false,parent:''};
+ pickDay();drawB();}
+function pickDay(){B.day=null;for(let d=0;d<14;d++)if(slotsFor(B.m,d,B.len).length){B.day=d;break;}}
 const readyB=()=>B.t&&B.note.trim().length>2&&B.agree;
-function drawB(){const m=B.m,days=[...Array(14)].map((_,d)=>d),q=showTZ===SLOT_TZ;const s=B.day!=null?slots(m,B.day):[];
+function drawB(){const m=B.m,F15=B.len===15,days=[...Array(14)].map((_,d)=>d),q=showTZ===SLOT_TZ;const s=B.day!=null?slotsFor(m,B.day,B.len):[];
+ const lens=[...(m.fr?[15]:[]),30,60];
  sheetOpen(`${head(m)}
- <div class="h4">${T.session}</div><div class="opts">${[30,60].map(l=>`<button type="button" class="opt" data-len="${l}" aria-pressed="${B.len===l}"><b>${l} ${T.min}</b><small>${priceOf(m,l===30?'p30':'p60')}</small></button>`).join('')}</div>
+ <div class="h4">${T.session}</div><div class="opts${lens.length>2?' n3':''}">${lens.map(l=>`<button type="button" class="opt" data-len="${l}" aria-pressed="${B.len===l}"><b>${l} ${T.min}</b><small>${l===15?T.freeOpt:priceOf(m,l===30?'p30':'p60')}</small></button>`).join('')}</div>
+ ${F15?`<div class="frnote">${YVI('gift',15)}<span>${T.freeT} · ${freeLine(m)}</span></div>`:''}
  <div class="h4"><i>1</i>${T.s1}</div>
- <div class="days">${days.map(d=>{const dt=new Date(Date.now()+d*864e5),has=slots(m,d).length;return `<button type="button" class="day" data-day="${d}" aria-pressed="${B.day===d}" ${has?'':'disabled'}><small>${dt.toLocaleDateString(en?'en-US':'ar',{weekday:'short',timeZone:showTZ})}</small><b>${dt.toLocaleDateString(en?'en-US':'ar-u-nu-latn',{day:'numeric',timeZone:showTZ})}</b></button>`}).join('')}</div>
+ <div class="days">${days.map(d=>{const dt=new Date(Date.now()+d*864e5),has=slotsFor(m,d,B.len).length;return `<button type="button" class="day" data-day="${d}" aria-pressed="${B.day===d}" ${has?'':'disabled'}><small>${dt.toLocaleDateString(en?'en-US':'ar',{weekday:'short',timeZone:showTZ})}</small><b>${dt.toLocaleDateString(en?'en-US':'ar-u-nu-latn',{day:'numeric',timeZone:showTZ})}</b></button>`}).join('')}</div>
  <div class="slots">${s.map(t=>`<button type="button" class="slot" data-t="${t.getTime()}" aria-pressed="${B.t===t.getTime()}">${fmtT(t)}</button>`).join('')}</div>
  ${m.sample?`<div class="tz">${later(en?'Times are examples':'الأوقات أمثلة')}</div>`:''}<div class="tz">${YVI('world',14)}${q?T.tzQ:T.tzMine+' ('+myTZ+')'}${myTZ!==SLOT_TZ?` · <button type="button" id="tzb">${q?T.showMine:T.showQ}</button>`:''}</div>
  <div class="h4"><i>2</i>${T.s2}</div><textarea id="note" maxlength="240" placeholder="${esc(T.help)}">${esc(B.note)}</textarea><div class="count"><span id="cnt">${B.note.length}</span>/240</div>
- <div class="h4"><i>3</i>${T.s3}</div>
- <div class="policy"><b>${T.pol}</b><ul>${T.polL.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="h4"><i>3</i>${F15?T.s3F:T.s3}</div>
+ <div class="policy"><b>${F15?T.polF:T.pol}</b><ul>${(F15?T.polFL:T.polL).map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <label class="chk"><input type="checkbox" id="under" ${B.minor?'checked':''}>${T.under}</label>
- ${B.minor?`<div class="minor">${T.minor}</div>`:''}
- <label class="chk"><input type="checkbox" id="agree" ${B.agree?'checked':''}>${T.agree}</label>
- <div class="sum"><span>${B.minor?T.totalMinor:T.total}</span><b>${priceOf(m,B.len===30?'p30':'p60')}</b></div>
- <button type="button" class="btn dark pay" id="pay" ${readyB()?'':'disabled'}>${B.minor?T.payMinor:T.pay}</button><p class="fine">${B.minor?T.fineMinor:T.fine}</p>`);
+ ${B.minor?`<div class="minor">${F15?T.minorF:T.minor}</div>`:''}
+ <label class="chk"><input type="checkbox" id="agree" ${B.agree?'checked':''}>${F15?T.agreeF:T.agree}</label>
+ <div class="sum"><span>${B.minor&&!F15?T.totalMinor:T.total}</span><b${F15?' class="gfree"':''}>${F15?T.freeOpt:priceOf(m,B.len===30?'p30':'p60')}</b></div>
+ <button type="button" class="btn ${F15?'gr':'dark'} pay" id="pay" ${readyB()?'':'disabled'}>${F15?T.bookF:B.minor?T.payMinor:T.pay}</button><p class="fine">${F15?(B.minor?T.fineFM:T.fineF):B.minor?T.fineMinor:T.fine}</p>
+ <p style="text-align:center;margin-top:14px"><a class="helpl" href="${HELP}">${YVI('chat',15)}${T.helpL}</a></p>`);
  const sb=$('#sb');
- sb.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{B.len=+b.dataset.len;keep(drawB);});
+ sb.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{B.len=+b.dataset.len;
+  if(B.day==null||!slotsFor(m,B.day,B.len).length){pickDay();B.t=null;}else if(B.t&&!slotsFor(m,B.day,B.len).some(t=>t.getTime()===B.t))B.t=null;keep(drawB);});
  sb.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{B.day=+b.dataset.day;B.t=null;keep(drawB);});
  sb.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{B.t=+b.dataset.t;keep(drawB);});
  const tzb=$('#tzb');if(tzb)tzb.onclick=()=>{showTZ=showTZ===SLOT_TZ?myTZ:SLOT_TZ;keep(drawB);};
@@ -737,33 +834,89 @@ function drawB(){const m=B.m,days=[...Array(14)].map((_,d)=>d),q=showTZ===SLOT_T
  $('#under').onchange=e=>{B.minor=e.target.checked;keep(drawB);};$('#agree').onchange=e=>{B.agree=e.target.checked;$('#pay').disabled=!readyB();};
  $('#pay').onclick=confirmB;}
 function keep(f){const y=$('#sheet').scrollTop;f();$('#sheet').scrollTop=y;}
-function confirmB(){const t=new Date(B.t),ic=n=>YVI(n,18),mn=B.minor;
- sheetOpen(`<div class="done"><div class="ok">${YVI(mn?'mail':'sparkle',36,'#5FD3A0')}</div><h2>${mn?T.doneMinor:T.done}</h2><p>${B.m.name} · ${B.len} ${T.min}<br><b>${fmtD(t)} · ${fmtT(t)}</b></p>
- <div class="steps">${mn?`<div>${ic('mail')}${T.m1}</div><div>${ic('card')}${T.m2}</div><div>${ic('calendar')}${T.m3}</div><div style="color:#F2C06B">${YVI('clock',18,'#F2C06B')}${T.mSt}</div>`
+function confirmB(){const t=new Date(B.t),ic=n=>YVI(n,18),mn=B.minor,F15=B.len===15;
+ if(F15&&weekOf(B.day)===0&&B.m.fr.left>0)B.m.fr.left--;   /* one place of this week is taken */
+ sheetOpen(`<div class="done"><div class="ok">${YVI(F15?'gift':mn?'mail':'sparkle',36,'#5FD3A0')}</div><h2>${F15?T.doneF:mn?T.doneMinor:T.done}</h2><p>${B.m.name} · ${B.len} ${T.min}${F15?' · '+T.freeOpt:''}<br><b>${fmtD(t)} · ${fmtT(t)}</b></p>
+ <div class="steps">${F15?`<div>${ic('mail')}${T.d1}</div><div>${ic('calendar')}${T.d2}</div><div>${ic('clock')}${T.d3}</div>${mn?`<div>${ic('shield')}${T.dF4}</div>`:''}`
+  :mn?`<div>${ic('mail')}${T.m1}</div><div>${ic('card')}${T.m2}</div><div>${ic('calendar')}${T.m3}</div><div style="color:#F2C06B">${YVI('clock',18,'#F2C06B')}${T.mSt}</div>`
   :`<div>${ic('mail')}${T.d1}</div><div>${ic('calendar')}${T.d2}</div><div>${ic('clock')}${T.d3}</div>`}</div>
- <p class="fine">${mn?T.doneMinorP:T.doneP}</p>${mn?`<a class="btn" style="width:100%;margin-bottom:10px;background:transparent;border:1.5px solid rgba(255,255,255,.22);color:#fff" href="parent-t.html${en?'?lang=en':''}">${T.seePar}</a>`:''}<button type="button" class="btn" style="width:100%" id="fin">${T.fin}</button>
+ <p class="fine">${F15?(mn?T.doneFPM:T.doneFP):mn?T.doneMinorP:T.doneP}</p>${mn&&!F15?`<a class="btn" style="width:100%;margin-bottom:10px;background:transparent;border:1.5px solid rgba(255,255,255,.22);color:#fff" href="parent-t.html${en?'?lang=en':''}">${T.seePar}</a>`:''}<button type="button" class="btn" style="width:100%" id="fin">${T.fin}</button>
  <p style="text-align:center;margin-top:16px"><button type="button" class="report" id="rep">${YVI('bolt',14)}${T.report}</button></p></div>`);
  YVLater($('#sb'),en);$('#fin').onclick=()=>{sheetClose();if(FM)closeFocus();};$('#rep').onclick=()=>toast(T.reportT);}
 
 /* ===================== mentor side ===================== */
-const WK={days:[0,1,3],from:'16:00',to:'21:00',p30:150,p60:260};
-function renderSide(){const ups=[{n:en?'[Youer name]':'[اسم اليوير]',ini:en?'S':'س',note:en?'I want feedback on my first design portfolio.':'أريد رأياً في أول ملف أعمال صممته.',d:1,h:'5:30',st:'pending'},
+/* The dashboard opens only for an approved mentor, signed in with their own account.
+   Everyone else sees it locked, with the mentor sign-in and «Want to become a mentor?».
+   Preview links: ?demo=mentor (an approved mentor), ?demo=pending (an application under review). */
+const SBURL='https://bhcvhdyutwanorlpesnu.supabase.co',SBKEY='sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm';
+const storedUser=()=>{try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');return s&&s.user?s.user:null;}catch(e){return null;}};
+let ME={st:DEMO==='mentor'?'mentor':DEMO==='pending'?'pending':null};   /* mentor | pending | user | guest; null until checked */
+async function checkMe(){if(ME.st)return;const u=storedUser();if(!u||!window.supabase){ME.st='guest';return;}
+ try{const sb=window.supabase.createClient(SBURL,SBKEY);const {data}=await sb.auth.getSession();const ses=data&&data.session;if(!ses){ME.st='guest';return;}
+  const r=await sb.from('mentors').select('id,name,approved').eq('user_id',ses.user.id).limit(1);const row=r.data&&r.data[0];
+  ME={st:row?(row.approved?'mentor':'pending'):'user',name:row?row.name:''};}catch(e){ME.st='user';}}
+const WK={days:[0,1,3],from:'16:00',to:'21:00',p30:150,p60:260,fr:{on:true,days:[0],cap:4,used:2}};
+async function renderSide(){
+ if(!ME.st){$('#sideB').innerHTML=`<p class="lkp" style="margin-top:26px">${T.lockChk}</p>`;await checkMe();if(!document.body.classList.contains('mside'))return;}
+ if(ME.st!=='mentor'){renderLocked();return;}
+ $('#sideP').innerHTML=`${T.hi}${ME.name?esc(ME.name):T.name}. ${T.sideP}`;YVLater($('#sideP'),en);
+ const ups=[{n:en?'[Youer name]':'[اسم اليوير]',ini:en?'S':'س',note:en?'I want feedback on my first design portfolio.':'أريد رأياً في أول ملف أعمال صممته.',d:1,h:'5:30',st:'pending'},
  {n:en?'[Youer name]':'[اسم اليوير]',ini:en?'M':'م',note:en?'How do I price my first freelance project?':'كيف أسعّر أول مشروع حر لي؟',d:2,h:'7:00',st:'ok'},
+ {n:en?'[Youer name]':'[اسم اليوير]',ini:en?'N':'ن',note:en?'I want to know whether the design path suits me.':'أريد أن أعرف إن كان مسار التصميم يناسبني.',d:3,h:'6:00',st:'ok',free:true},
  {n:en?'[Youer name]':'[اسم اليوير]',ini:en?'R':'ر',note:en?'Choosing between two university majors.':'أحتار بين تخصصين في الجامعة.',d:4,h:'4:00',st:'ok'}];
  const when=u=>{const x=new Date(Date.now()+u.d*864e5);const [a,b]=u.h.split(':');x.setHours(12+ +a,+b,0,0);return x;};
- $('#sideB').innerHTML=`<div class="kp"><div class="box"><small>${T.kp1}</small><b>3</b></div><div class="box"><small>${T.kp2}</small><b>${cur()}</b></div><div class="box"><small>${T.kp3}</small><b>4.9</b></div></div>
+ const fr=WK.fr;
+ $('#sideB').innerHTML=`<div class="kp"><div class="box"><small>${T.kp1}</small><b>${ups.length}</b></div><div class="box"><small>${T.kp2}</small><b>${cur()}</b></div><div class="box"><small>${T.kp3}</small><b>4.9</b></div></div>
  <div class="panel"><div class="box"><h3>${T.upT}</h3><div class="hint">${T.upH}</div>
-  ${ups.map(u=>`<div class="row"><span class="av">${u.ini}</span><div><b>${u.n}</b> <span class="st ${u.st==='ok'?'ok':'wait'}">${u.st==='ok'?T.accepted:T.pending}</span><small class="udate">${rel(when(u))}</small><small class="unote">«${u.note}»</small></div>
+  ${ups.map(u=>`<div class="row"><span class="av">${u.ini}</span><div><b>${u.n}</b> <span class="st ${u.st==='ok'?'ok':'wait'}">${u.st==='ok'?T.accepted:T.pending}</span>${u.free?` <span class="st fr">${T.frTag}</span>`:''}<small class="udate">${rel(when(u))}</small><small class="unote">«${u.note}»</small></div>
    <div class="acts">${u.st==='ok'?'':`<button type="button" class="btn sm" data-a="${T.accepted}">${T.accept}</button>`}<button type="button" class="btn sm ghost" data-a="${T.move}">${T.move}</button><button type="button" class="btn sm ghost" style="color:#F08BA0" data-a="${T.cancel}">${T.cancel}</button></div></div>`).join('')}</div>
  <div style="display:flex;flex-direction:column;gap:18px"><div class="box"><h3>${T.avT}</h3><div class="hint">${T.avH}</div>
   <div class="wk">${T.days.map((d,i)=>`<button type="button" data-wd="${i}" aria-pressed="${WK.days.includes(i)}">${en?d.slice(0,3):d}</button>`).join('')}</div>
-  <div class="price" style="margin-top:14px"><label>${T.hours}<input type="time" value="${WK.from}"></label><label>&nbsp;<input type="time" value="${WK.to}"></label></div></div>
-  <div class="box"><h3>${T.prT}</h3><div class="price" style="margin-top:10px"><label>${T.p30}<input type="number" value="${WK.p30}"></label><label>${T.p60}<input type="number" value="${WK.p60}"></label></div>
-  <button type="button" class="btn" style="margin-top:14px;width:100%" data-a="${T.saved}">${T.save}</button></div>
-  <div class="box applyb"><h3>${T.apply}</h3><div class="hint">${T.applyP}</div><p class="fine" style="text-align:start;margin:0 0 12px">${T.code}</p><button type="button" class="btn dark" data-a="${T.saved}">${T.applyB}</button></div></div></div>`;
+  <div class="price" style="margin-top:14px"><label>${T.hours}<input type="time" data-w="from" value="${WK.from}"></label><label>&nbsp;<input type="time" data-w="to" value="${WK.to}"></label></div></div>
+  <div class="box frbox${fr.on?'':' off'}"><div class="frhead"><div><h3>${T.frT}</h3><div class="hint">${T.frH}</div></div><button type="button" class="sw" role="switch" aria-checked="${fr.on}" aria-label="${T.frT}" data-fr><i></i></button></div>
+   <div class="frbody"><div class="lbl">${T.frDays} <small>${T.frDaysH}</small></div>
+    <div class="wk fr">${T.days.map((d,i)=>`<button type="button" data-fd="${i}" aria-pressed="${fr.days.includes(i)}" ${WK.days.includes(i)?'':'disabled'}>${en?d.slice(0,3):d}</button>`).join('')}</div>
+    <div class="lbl">${T.frCap}</div><div class="stepper"><button type="button" data-cap="-1" aria-label="-" ${fr.cap<=1?'disabled':''}>−</button><b id="capN">${fr.cap}</b><button type="button" data-cap="1" aria-label="+" ${fr.cap>=20?'disabled':''}>+</button></div>
+    <div class="frwk">${YVI('gift',15)}<span id="frWk">${T.frWeek(Math.min(fr.used,fr.cap),fr.cap)}</span></div></div>
+   <div class="froff">${T.frOffP}</div></div>
+  <div class="box"><h3>${T.prT}</h3><div class="price" style="margin-top:10px"><label>${T.p30}<input type="number" data-w="p30" value="${WK.p30}"></label><label>${T.p60}<input type="number" data-w="p60" value="${WK.p60}"></label></div></div>
+  <button type="button" class="btn saveall" data-a="${T.saved}">${T.save}</button></div></div>`;
  YVLater($('#sideB'),en);}
-$('#sideB').onclick=e=>{const w=e.target.closest('[data-wd]');if(w){const i=+w.dataset.wd;WK.days=WK.days.includes(i)?WK.days.filter(x=>x!==i):[...WK.days,i];w.setAttribute('aria-pressed',WK.days.includes(i));return;}
+function renderLocked(){const st=ME.st,next=encodeURIComponent(PAGE+'?'+(en?'lang=en&':'')+'tab=mentor'),login=`account.html?${en?'lang=en&':''}mode=login&next=${next}`;
+ $('#sideP').textContent=T.lockSide;
+ $('#sideB').innerHTML=`<div class="lockg">
+  <div class="box lockb"><span class="lki">${YVI('lock',26)}</span><h3>${T.lockT}</h3><p class="lkp">${st==='user'?T.lockU:st==='pending'?T.lockP+' '+T.lockPd:T.lockP}</p>
+   <ul class="lkl">${T.lockL.map(x=>`<li>${YVI('check',16)}${x}</li>`).join('')}</ul>
+   ${st==='pending'?'':`<a class="btn" href="${login}">${YVI('you',17)}${st==='user'?T.lockSw:T.lockIn}</a>`}</div>
+  <div class="box applyb">${st==='pending'?`<span class="lki gold">${YVI('clock',24)}</span><h3>${T.pendT}</h3><p class="lkp">${T.pendP}</p><span class="pend">${YVI('clock',15)}${T.pendB}</span>`
+   :`<span class="lki gold">${YVI('sparkle',24)}</span><h3>${T.apply}</h3><div class="hint">${T.applyP}</div><ol class="aps">${T.apS.map(x=>`<li>${x}</li>`).join('')}</ol><p class="fine" style="text-align:start;margin:0 0 14px">${T.code}</p><button type="button" class="btn dark" data-apply>${T.applyB}</button>`}</div></div>
+  <p style="text-align:center;margin-top:24px"><a class="helpl" href="${HELP}">${YVI('chat',16)}${T.helpL}</a></p>`;}
+/* the application form (preview: not sent yet) */
+function applyForm(){const L={ar:true,en:false};
+ sheetOpen(`<div class="af"><h2>${T.apT}</h2><p class="lkp">${T.apP}</p>
+  <label class="fl">${T.apName}<input id="apN" maxlength="80" autocomplete="name"></label>
+  <label class="fl">${T.apField}<input id="apF" maxlength="60"></label>
+  <div class="fl">${T.apLangs}<div class="lg">${[['ar',T.ar],['en',T.en]].map(([k,l])=>`<button type="button" data-lg="${k}" aria-pressed="${L[k]}">${l}</button>`).join('')}</div></div>
+  <label class="fl">${T.apBio}<textarea id="apB" maxlength="400"></textarea></label>
+  <label class="fl">${T.apLink}<input id="apL" maxlength="200" inputmode="url" dir="ltr" autocomplete="url"></label>
+  <label class="chk"><input type="checkbox" id="apA">${T.apAgree}</label>
+  <button type="button" class="btn dark" id="apS" style="width:100%;margin-top:18px" disabled>${T.apSend}</button><p class="fine">${T.apFine}</p></div>`);
+ const af=$('#sb .af'),ok=()=>$('#apN').value.trim().length>2&&$('#apF').value.trim().length>1&&$('#apB').value.trim().length>9&&$('#apA').checked;
+ af.oninput=af.onchange=()=>{$('#apS').disabled=!ok();};
+ af.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{const k=b.dataset.lg;if(L[k]&&Object.values(L).filter(Boolean).length<2)return;L[k]=!L[k];b.setAttribute('aria-pressed',L[k]);});
+ $('#apS').onclick=()=>{ME.st='pending';
+  sheetOpen(`<div class="done"><div class="ok">${YVI('mail',36,'#5FD3A0')}</div><h2>${T.apDone}</h2><p>${T.apDoneP}</p><p class="fine">${T.apFine}</p><button type="button" class="btn" style="width:100%;margin-top:14px" id="fin">${T.fin}</button></div>`);
+  $('#fin').onclick=()=>{sheetClose();renderSide();};};}
+$('#sideB').onclick=e=>{
+ if(e.target.closest('[data-apply]')){applyForm();return;}
+ const w=e.target.closest('[data-wd]');if(w){const i=+w.dataset.wd;WK.days=WK.days.includes(i)?WK.days.filter(x=>x!==i):[...WK.days,i];w.setAttribute('aria-pressed',WK.days.includes(i));
+  const f=$(`[data-fd="${i}"]`);if(f){f.disabled=!WK.days.includes(i);if(f.disabled){WK.fr.days=WK.fr.days.filter(x=>x!==i);f.setAttribute('aria-pressed','false');}}return;}
+ const fd=e.target.closest('[data-fd]');if(fd){const i=+fd.dataset.fd,F=WK.fr;F.days=F.days.includes(i)?F.days.filter(x=>x!==i):[...F.days,i];fd.setAttribute('aria-pressed',F.days.includes(i));return;}
+ const cp=e.target.closest('[data-cap]');if(cp){const F=WK.fr;F.cap=clamp(F.cap+ +cp.dataset.cap,1,20);$('#capN').textContent=F.cap;$('#frWk').textContent=T.frWeek(Math.min(F.used,F.cap),F.cap);
+  $$('[data-cap]').forEach(b=>b.disabled=(+b.dataset.cap<0&&F.cap<=1)||(+b.dataset.cap>0&&F.cap>=20));return;}
+ const sw=e.target.closest('[data-fr]');if(sw){WK.fr.on=!WK.fr.on;sw.setAttribute('aria-checked',WK.fr.on);sw.closest('.frbox').classList.toggle('off',!WK.fr.on);return;}
  const a=e.target.closest('[data-a]');if(a)toast(a.dataset.a===T.saved?T.saved:a.dataset.a+T.preview);};
+$('#sideB').oninput=e=>{const k=e.target.dataset.w;if(k)WK[k]=e.target.value;};
 function tab(mentor){document.body.classList.toggle('mside',mentor);$('#side').classList.toggle('hide',!mentor);
  $$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tab==='mentor')===mentor));
  if(mentor)renderSide();history.replaceState(history.state,'',location.pathname+location.search+(mentor?'#mentor':''));scrollTo(0,0);if(!mentor){ilayout();}}
@@ -778,7 +931,7 @@ ilayout();
 /* reveal the question and the cast when they come into view */
 const io=new IntersectionObserver(es=>es.forEach(en_=>{if(!en_.isIntersecting)return;if(en_.target.id==='cast'){revealCast();io.unobserve(en_.target);}else{en_.target.classList.add('in');io.unobserve(en_.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));io.observe($('#cast'));
-if(location.hash==='#mentor')tab(true);
+if(location.hash==='#mentor'||QS.get('tab')==='mentor')tab(true);
 addEventListener('hashchange',()=>tab(location.hash==='#mentor'));
 /* a short cold open, once per visit */
 (function(){let seen=false;try{seen=sessionStorage.getItem('yvMentorOpen')==='1';sessionStorage.setItem('yvMentorOpen','1');}catch(e){}
