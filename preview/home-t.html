@@ -25,8 +25,9 @@ a{color:inherit}
 .worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 @supports (grid-template-rows:subgrid){.worlds{grid-template-rows:repeat(9,auto)}.w{grid-row:span 9;display:grid!important;grid-template-rows:subgrid;row-gap:0}.w .go{align-self:end}}   /* 9 rows: scene, name, idea, line, three rows, fit, button */
 .w{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--bg);color:var(--fg);box-shadow:0 26px 54px -34px rgba(3,46,54,.5);border:1px solid rgba(3,46,54,.06)}
-.w .win{position:relative;height:150px;margin:10px 10px 0;border-radius:20px;overflow:hidden;background:#060C1C}
-.w .win svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.w .win{position:relative;aspect-ratio:12/5;margin:10px 10px 0;border-radius:20px;overflow:hidden;background:#060C1C}
+.w .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.w .win .lb{position:absolute;top:66%;transform:translateX(-50%);font-size:12px;font-weight:700;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap}
 .w .hd{display:flex;align-items:center;gap:12px;padding:22px 26px 0}
 .w .ic{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--ib)}
 .w h2{font-size:28px;line-height:1.35;margin:0}
@@ -42,10 +43,6 @@ a{color:inherit}
 .w .go svg{transition:transform .2s}html[dir=rtl] .w .go:hover svg{transform:translateX(-3px)}html[dir=ltr] .w .go:hover svg{transform:translateX(3px)}
 .one{margin:26px 0 0;text-align:center;color:var(--ink2);font-size:15px}
 .one b{color:var(--teal)}
-/* twinkle and glow in the small scenes (opacity only, so it stays light on phones) */
-.tw1{animation:tw 3.2s ease-in-out infinite}.tw2{animation:tw 4.4s ease-in-out -1.5s infinite}.tw3{animation:tw 5.6s ease-in-out -3s infinite}
-@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.tw1,.tw2,.tw3{animation:none}}
 /* sections */
 .sec{padding:96px 0}
 .sh{max-width:760px}
@@ -106,7 +103,7 @@ footer small{font-size:13px;color:#9FC3C8}
 @media (max-width:640px){
  .wrap{padding:0 18px}
  .hero{padding:40px 0 52px}.hero .sub{font-size:16.5px;margin-bottom:28px}
- .w{border-radius:24px}.w .win{height:124px;border-radius:17px}
+ .w{border-radius:24px}.w .win{border-radius:17px}
  .w .hd{padding:18px 20px 0}.w .es,.w .ln{padding-inline:20px}.w .r,.w .fit{margin-inline:20px}.w .go{margin:16px 20px 20px}
  .w h2{font-size:25px}
  .sec{padding:68px 0}.sh p{font-size:16px}
@@ -135,34 +132,13 @@ const IC={finder:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'};
 
-/* the small scene at the top of each card, like the world's own page */
-const SC={
- finder:()=>{let st='';const P=[[18,22],[44,64],[80,18],[120,40],[160,12],[205,58],[246,26],[290,70],[330,16],[372,48],[30,118],[96,132],[184,126],[262,138],[352,120],[140,92],[312,96]];
-  P.forEach((p,i)=>st+=`<circle class="tw${i%3+1}" cx="${p[0]}" cy="${p[1]}" r="${i%4?0.9:1.4}" fill="#fff"/>`);
-  const L=[[78,96,11,'#7FB2FF'],[150,52,8,'#F2A93B'],[212,92,15,'#5CE1E6'],[284,46,8,'#F08BB4'],[330,104,10,'#A99BFF']];
-  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="fs" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#14254A"/><stop offset="1" stop-color="#050B1A"/></radialGradient>
-  <filter id="fb" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="400" height="150" fill="url(#fs)"/>
-  <ellipse cx="205" cy="80" rx="150" ry="42" fill="none" stroke="rgba(92,225,230,.18)" stroke-width="1"/>${st}
-  ${L.map(l=>`<g><circle cx="${l[0]}" cy="${l[1]}" r="${l[2]*1.7}" fill="${l[3]}" opacity=".45" filter="url(#fb)"/><circle cx="${l[0]}" cy="${l[1]}" r="${l[2]}" fill="${l[3]}"/><circle cx="${l[0]-l[2]*.3}" cy="${l[1]-l[2]*.35}" r="${l[2]*.38}" fill="#fff" opacity=".55"/></g>`).join('')}</svg>`;},
- partner:()=>{const D=[[52,'#F2A93B',1],[128,'#7FB2FF',.74],[200,'#5CE1E6',.56],[272,'#F08BB4',.74],[348,'#A99BFF',1]];
-  const arch=(x,c,k)=>{const w=44*k,h=92*k,b=130,y=b-h,r=w/2;return `<path d="M${x-r} ${b} V${y+r} A${r} ${r} 0 0 1 ${x+r} ${y+r} V${b}" fill="rgba(255,255,255,.03)" stroke="${c}" stroke-width="${2.2*k}"/>`;};
-  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090F22"/><stop offset="1" stop-color="#03060E"/></linearGradient>
-  <filter id="pg" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="400" height="150" fill="url(#pf)"/>
-  <path d="M0 130H400" stroke="rgba(92,225,230,.25)"/><path d="M200 130 L40 150 M200 130 L120 150 M200 130 L280 150 M200 130 L360 150" stroke="rgba(92,225,230,.10)"/>
-  <g filter="url(#pg)" opacity=".9">${D.map(d=>arch(d[0],d[1],d[2])).join('')}</g>${D.map(d=>arch(d[0],d[1],d[2])).join('')}</svg>`;},
- mentor:()=>{let st='';[[30,30],[90,120],[150,24],[250,128],[320,30],[370,96],[60,80],[340,62]].forEach((p,i)=>st+=`<circle class="tw${i%3+1}" cx="${p[0]}" cy="${p[1]}" r="1" fill="#fff"/>`);
-  const a=EN?['Mentor','You']:['مرشدك','أنت'];
-  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#5CE1E6" stop-opacity="0"/><stop offset=".35" stop-color="#5CE1E6" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset=".65" stop-color="#F2C06B" stop-opacity=".55"/><stop offset="1" stop-color="#F2C06B" stop-opacity="0"/></linearGradient>
-  <filter id="mg" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="400" height="150" fill="#050B1A"/>${st}
-  <rect x="0" y="73" width="400" height="4" fill="url(#mb)" filter="url(#mg)"/><rect x="40" y="74.4" width="320" height="1.2" fill="url(#mb)"/>
-  <g><circle cx="150" cy="75" r="14" fill="#F2C06B" opacity=".5" filter="url(#mg)"/><circle cx="150" cy="75" r="6" fill="#FFF3D9"/>
-  <circle cx="250" cy="75" r="14" fill="#5CE1E6" opacity=".5" filter="url(#mg)"/><circle cx="250" cy="75" r="6" fill="#E9FDFE"/></g>
-  <text x="150" y="110" text-anchor="middle" font-family="Almarai,sans-serif" font-size="12" fill="rgba(255,243,217,.85)">${a[EN?0:1]}</text>
-  <text x="250" y="110" text-anchor="middle" font-family="Almarai,sans-serif" font-size="12" fill="rgba(233,253,254,.85)">${a[EN?1:0]}</text></svg>`;}};
-
+/* the picture at the top of each card (from the client): planets for YouFinder, lit doors for YouPartner, two lights meeting for YouMentor */
+const PIC={finder:EN?'The five worlds as planets':'العوالم الخمسة كواكب',partner:EN?'Lit doors':'أبواب مضيئة',mentor:EN?'Two lights meeting: you and your mentor':'ضوءان يلتقيان: أنت ومرشدك'};
+const pic=k=>`<img src="img/home/${k}-720.webp" srcset="img/home/${k}-720.webp 720w, img/home/${k}-1440.webp 1440w" sizes="(max-width:980px) min(580px,92vw), 360px" width="720" height="300" alt="${PIC[k]}" decoding="async"${k==='finder'?' fetchpriority="high"':''}>`+
+ (k==='mentor'?`<span class="lb" style="left:34.8%">${EN?'Mentor':'مرشدك'}</span><span class="lb" style="left:65.8%">${EN?'You':'أنت'}</span>`:'');
 const T=EN?{
  eb:'A platform to discover yourself and your skills',h1:'Discover your world,<br>begin your journey',sub:'Three worlds, each built around a different idea. Choose what suits you and step in.',
- rows:['What you find','How you take part','What you take away'],fitL:'It suits you if',
+ rows:['What you find','How you take part','What you will get'],fitL:'It suits you if',
  W:[{k:'finder',h:'finder.html',t:'YouFinder World',es:'Learn from inspiring people',ln:'People who built something real, each with a world of their own.',
    r:['Masterclasses in short chapters: video, podcast and worksheets.','At your own pace, from anywhere, picking up where you stopped.','A knowledge quiz and a certificate for every masterclass.'],fit:'you want to learn and find inspiration at your own pace.',go:'Enter YouFinder'},
   {k:'partner',h:'partner.html',t:'YouPartner World',es:'Opportunities from real organizations',ln:'Organizations that open doors for you: training, masterclasses and certificates.',
@@ -184,7 +160,7 @@ const T=EN?{
  F:[['About us','#about'],['Terms','#'],['Privacy','#'],['Contact us','#']],cr:'© 2026 Youverse · [CR number]'}
 :{
  eb:'منصة لاكتشاف الذات والمهارات',h1:'اكتشف عالمك،<br>وابدأ رحلتك',sub:'ثلاثة عوالم، لكل منها فكرة مختلفة. اختر ما يناسبك وادخل.',
- rows:['ماذا تجد؟','كيف تشارك؟','ماذا تأخذ؟'],fitL:'يناسبك إذا كنت',
+ rows:['ماذا تجد؟','كيف تشارك؟','على ماذا ستحصل؟'],fitL:'يناسبك إذا كنت',
  W:[{k:'finder',h:'finder.html',t:'عالم يو فايندر',es:'تعلّم من شخصيات ملهمة',ln:'شخصيات بنت شيئاً حقيقياً، ولكل منها عالمها.',
    r:['ماستركلاس مقسّمة إلى فصول قصيرة: فيديو وبودكاست وملفات عمل.','بوقتك ومن أي مكان، وتعود من حيث توقفت.','اختبار معرفة وشهادة إتمام لكل ماستركلاس.'],fit:'تريد أن تتعلّم وتستلهم بوقتك.',go:'ادخل عالم يو فايندر'},
   {k:'partner',h:'partner.html',t:'عالم يو بارتنر',es:'فرص من جهات حقيقية',ln:'جهات تفتح لك الأبواب: تدريب وماستركلاس وشهادات.',
@@ -210,7 +186,7 @@ const LOOK={finder:{bg:'#0C1E25',fg:'#FFFFFF',sub:'rgba(232,244,246,.74)',ac:'#5
  mentor:{bg:'#FBF1DE',fg:'#032E36',sub:'#5B5446',ac:'#9A6A12',ib:'#FFFFFF',ic:'#9A6A12',rl:'rgba(91,84,70,.16)',fb:'rgba(255,255,255,.7)',bb:'#032E36',bc:'#FFFFFF'}};
 const v=(o)=>Object.entries(o).map(([k,x])=>`--${k}:${x}`).join(';');
 const card=w=>{const L=LOOK[w.k];return `<article class="w" style="${v(L)}">
- <div class="win">${SC[w.k]()}</div>
+ <div class="win">${pic(w.k)}</div>
  <div class="hd"><span class="ic">${svg(IC[w.k],22,L.ic)}</span><h2 class="serif">${w.t}</h2></div>
  <div class="es">${w.es}</div><div class="ln">${w.ln}</div>
  ${w.r.map((x,i)=>`<div class="r"><b>${T.rows[i]}</b><span>${x}</span></div>`).join('')}
