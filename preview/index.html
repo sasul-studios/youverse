@@ -156,7 +156,7 @@ html.vb #scene,html.vb .top{display:none}
  function parts(){var L=st.light&&LN[st.light]?st.light:null,first=String((st.user&&st.user.name)||st.name||'').trim().split(/\s+/)[0]||'',lt=L?'ضوؤك: <b style="color:'+LC[L]+'">'+LN[L]+'</b>':'';
   if(st.st==='new')return {h1:'اكتشف عالمك!',sub:'وابدأ رحلتك ..',b:[['cta',TEST,'ابدأ الاختبار'],['cta3',ACC+'?mode=login&next=space.html','تسجيل الدخول']],l:[[ACC+'?mode=signup&next=space.html','إنشاء حساب جديد']],p:'منصة تساعدك على فهم نفسك، واكتشاف شغفك، ورسم طريقك بثقة، خطوة بخطوة.'};
   if(st.st==='back')return {L:L,h1:first?'مرحباً بعودتك، '+first+'!':'مرحباً بعودتك!',sub:lt,b:[['cta','finder.html','ادخل عالمك'],['cta3',ACC+'?mode=signup&next=space.html','احفظ نتيجتك في حساب']],l:[[TEST+'?again=1','أعد الاختبار'],[ACC+'?mode=login&next=space.html','لديك حساب؟ سجّل الدخول']]};
-  return {L:L,h1:first?'أهلاً بك، '+first+'!':'أهلاً بك!',sub:lt||'هل أنت مستعدّ لاكتشاف ضوئك؟',b:[['cta','space.html','ادخل إلى مساحتي'],L?['cta3','finder.html','ادخل عالمك']:['cta3',TEST,'ابدأ الاختبار']],l:[['app.html#home','تصفّح المنصّة'],[ACC+'?mode=logout','تسجيل الخروج']]};}
+  return {L:L,h1:first?'أهلاً بك، '+first+'!':'أهلاً بك!',sub:lt||'هل أنت مستعدّ لاكتشاف ضوئك؟',b:[['cta','space.html','ادخل إلى مساحتي'],L?['cta3','finder.html','ادخل عالمك']:['cta3',TEST,'ابدأ الاختبار']],l:[['home.html','تصفّح المنصّة'],[ACC+'?mode=logout','تسجيل الخروج']]};}
  window.yvHero=function(bk){var x=parts();
   return (x.L?'<div class="lo" style="--c:'+LC[x.L]+'">'+(window.YVI?YVI(x.L,44,'#032E36',1.6):'')+'</div>':'')+
    '<h1>'+esc(x.h1)+'</h1>'+(x.sub?'<div class="sub">'+x.sub+'</div>':'')+

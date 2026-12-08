@@ -107,7 +107,9 @@ function adapt(w,desk,box){
      const logo=kids[0];if(logo)logo.style.padding='0';});}
  if(w<900&&window.yvPhoneHeader)window.yvPhoneHeader(box);   /* phones and tablets: logo, language and a menu button (the full header does not fit under 900px) */
 }
-function route(){const h=location.hash.slice(1);if(!h||FILES[h]){if(!cur||cur.route!==(h||'home'))load(h||'home');}
+function route(){const h=location.hash.slice(1);
+ if(!h||h==='home'||h==='en'){location.replace('home.html'+(h==='en'||new URLSearchParams(location.search).get('lang')==='en'?'?lang=en':''));return;}   /* the platform home is home.html now */
+ if(FILES[h]){if(!cur||cur.route!==(h||'home'))load(h||'home');}
  else{const t=document.getElementById(h);if(t)t.scrollIntoView({behavior:'smooth'});}}
 window.addEventListener('hashchange',route);
 let rt,lastW=window.innerWidth;window.addEventListener('resize',()=>{if(Math.abs(window.innerWidth-lastW)<2)return;lastW=window.innerWidth;clearTimeout(rt);rt=setTimeout(rerender,150);});

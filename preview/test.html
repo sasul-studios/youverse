@@ -138,8 +138,8 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 <div class="bg"></div>
 <div class="spot" id="spot"></div>
 <header class="top">
-  <a href="app.html#home" aria-label="Youverse"><img src="img/logo-light.webp" alt="Youverse"></a>
-  <div class="r"><button class="chip" id="lang" type="button">EN</button><a class="chip" id="exit" href="app.html#home"></a></div>
+  <a href="home.html" aria-label="Youverse"><img src="img/logo-light.webp" alt="Youverse"></a>
+  <div class="r"><button class="chip" id="lang" type="button">EN</button><a class="chip" id="exit" href="home.html"></a></div>
 </header>
 <main id="app"></main>
 <script src="test-data.js"></script>
@@ -164,7 +164,7 @@ const HALO=cls=>`<div class="halo ${cls}" id="halo">${['#7FB2FF','#F2A93B','#5CE
 const T=()=>D[lang],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function setLang(l){lang=l;const t=T();document.documentElement.lang=l;document.documentElement.dir=t.dir;
  document.title=l==='en'?'Youverse - Discover Your Universe!':'Youverse - اكتشف عالمك!‏';
- $('#lang').textContent=l==='en'?'عربي':'EN';$('#exit').textContent=t.close;$('#exit').href='app.html#'+(l==='en'?'en':'home');
+ $('#lang').textContent=l==='en'?'عربي':'EN';$('#exit').textContent=t.close;$('#exit').href='home.html'+(l==='en'?'?lang=en':'');
  history.replaceState(null,'',l==='en'?'?lang=en':location.pathname);render(false);}
 $('#lang').onclick=()=>setLang(lang==='en'?'ar':'en');
 function go(screen,extra){Object.assign(S,{screen},extra||{});render(true);}
