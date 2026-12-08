@@ -30,7 +30,12 @@ const P={
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  shield:'<path d="M12 3 19.5 6v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
  bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 21h4"/>',
- play:'<path d="M8 5.5v13l10-6.5Z"/>'};
+ play:'<path d="M8 5.5v13l10-6.5Z"/>',
+ /* mentors and support */
+ gift:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.4 5.2 7.2 4.6 6.7 6.4S8.8 8.5 12 8.5ZM12 8.5c1.6-3.3 4.8-3.9 5.3-2.1S15.2 8.5 12 8.5Z"/>',
+ lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>',
+ chat:'<path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.4A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.6 11.6h.01M12 11.6h.01M15.4 11.6h.01" stroke-width="2.4"/>',
+ help:'<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/>'};
 window.YVI=function(n,s,c,w){return '<svg class="yvi" viewBox="0 0 24 24" width="'+(s||20)+'" height="'+(s||20)+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||1.7)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;vertical-align:-0.18em">'+(P[n]||'')+'</svg>';};
 window.YVI.paths=P;
 /* placeholders waiting for the client: «[X]» shows as red «(X لاحقاً)» so we can tell them apart */
