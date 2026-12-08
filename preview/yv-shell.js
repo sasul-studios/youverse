@@ -40,7 +40,7 @@ const css=`.ys{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.72)
 .ys-drawer{display:none}
 @media (max-width:899px){.ys-row{padding:10px 14px;gap:8px}.ys-nav,.ys-acts .ys-sec{display:none}.ys-acts{margin-inline-start:auto;gap:7px}.ys-burger{display:flex}
  .ys-lang{border:1px solid #D5E6E9;height:38px;padding:0 11px;border-radius:12px;background:rgba(255,255,255,.7)}.ys-lang svg{display:none}
- .ys-test{font-size:13px;padding:0 13px;height:38px;display:flex;align-items:center;border-radius:20px}
+ .ys-test{font-size:13px;padding:0 13px;height:38px;display:flex;align-items:center;border-radius:12px}
  .ys-drawer{display:block;position:absolute;top:calc(100% + 8px);left:12px;right:12px;background:#fff;border:1px solid #E3EEF0;border-radius:22px;box-shadow:0 28px 60px -24px rgba(3,46,54,.38);padding:8px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s,transform .22s}
  .ys.open .ys-drawer{opacity:1;transform:none;pointer-events:auto}.ys-drawer nav{display:flex;flex-direction:column;gap:2px}
  .ys-drawer nav a{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;font-size:17px;font-weight:700;color:#2E4A50}.ys-drawer nav a svg{width:18px;height:18px;color:#127F87}

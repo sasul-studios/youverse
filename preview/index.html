@@ -29,14 +29,14 @@
 .load{position:absolute;bottom:52px;left:50%;width:150px;height:2px;margin-left:-75px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;display:none;transition:opacity .5s}
 .load span{display:block;height:100%;width:0;background:linear-gradient(90deg,#5CE1E6,#D9D5F5);transition:width .2s}
 .top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:22px 36px;z-index:5}
-.skip{transition:opacity .2s;color:#fff;text-decoration:none;font-size:14px;padding:9px 18px;border-radius:30px;background:linear-gradient(180deg,rgba(150,170,200,.20),rgba(90,110,145,.16));-webkit-backdrop-filter:blur(26px) saturate(140%) brightness(1.05);backdrop-filter:blur(26px) saturate(140%) brightness(1.05);border:1px solid rgba(150,180,240,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.22);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.skip{transition:opacity .2s;color:#fff;text-decoration:none;font-size:14px;padding:9px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(150,170,200,.20),rgba(90,110,145,.16));-webkit-backdrop-filter:blur(26px) saturate(140%) brightness(1.05);backdrop-filter:blur(26px) saturate(140%) brightness(1.05);border:1px solid rgba(150,180,240,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.22);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .dim{position:absolute;inset:0;background:#02050d;opacity:0;pointer-events:none;transition:opacity .3s ease-out}   /* laptop: extra scroll on the title screen darkens the sky */
 .hero{position:absolute;inset:0;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 60px}
 .hero h1{font-family:Amiri,serif;font-size:clamp(46px,6.4vw,92px);color:#fff;margin:0 0 4px;line-height:1.3;text-shadow:0 0 34px rgba(92,225,230,.35),0 4px 30px rgba(0,0,0,.55)}
 .hero .sub{font-family:Amiri,serif;font-size:clamp(26px,3vw,40px);color:#DDF7F8;margin:0 0 34px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
 .hero p{font-size:clamp(15px,1.4vw,19px);color:rgba(236,243,250,.82);max-width:560px;line-height:1.9;margin:30px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.55)}
-.cta{display:inline-block;background:#5CE1E6;color:#032E36;text-decoration:none;font-weight:800;padding:17px 44px;border-radius:40px;font-size:18px;box-shadow:0 14px 40px rgba(92,225,230,.35)}
-.cta3{display:inline-block;margin:14px 8px 0;color:#EAFBFC;text-decoration:none;font-weight:700;padding:14px 38px;border-radius:40px;font-size:16px;border:1.5px solid rgba(92,225,230,.7);background:rgba(92,225,230,.08);transition:background .3s,transform .3s}.cta3:hover{background:rgba(92,225,230,.18);transform:translateY(-2px)}.cta3[hidden]{display:none}
+.cta{display:inline-block;background:#5CE1E6;color:#032E36;text-decoration:none;font-weight:800;padding:17px 44px;border-radius:14px;font-size:18px;box-shadow:0 14px 40px rgba(92,225,230,.35)}
+.cta3{display:inline-block;margin:14px 8px 0;color:#EAFBFC;text-decoration:none;font-weight:700;padding:14px 38px;border-radius:14px;font-size:16px;border:1.5px solid rgba(92,225,230,.7);background:rgba(92,225,230,.08);transition:background .3s,transform .3s}.cta3:hover{background:rgba(92,225,230,.18);transform:translateY(-2px)}.cta3[hidden]{display:none}
 .cta2{display:block;margin-top:16px;color:#BFF3F5;text-decoration:none;font-size:15px}
 /* laptop hover: the main button lifts, glows and a light sweeps across it; the second link lights up with an underline */
 .cta{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s}
@@ -52,7 +52,7 @@
 }
 @keyframes ctaShine{to{left:120%}}
 .worlds{display:flex;gap:14px;margin-top:46px;flex-wrap:wrap;justify-content:center}
-.worlds span{padding:10px 20px;border-radius:30px;font-size:14px;color:#F2FAFC;background:linear-gradient(180deg,rgba(150,170,200,.20),rgba(90,110,145,.16));-webkit-backdrop-filter:blur(26px) saturate(140%) brightness(1.05);backdrop-filter:blur(26px) saturate(140%) brightness(1.05);border:1px solid rgba(150,180,240,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.22);text-shadow:0 1px 6px rgba(0,0,0,.35)}   /* liquid glass pills */
+.worlds span{padding:10px 20px;border-radius:12px;font-size:14px;color:#F2FAFC;background:linear-gradient(180deg,rgba(150,170,200,.20),rgba(90,110,145,.16));-webkit-backdrop-filter:blur(26px) saturate(140%) brightness(1.05);backdrop-filter:blur(26px) saturate(140%) brightness(1.05);border:1px solid rgba(150,180,240,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.22);text-shadow:0 1px 6px rgba(0,0,0,.35)}   /* liquid glass pills */
 @media (prefers-reduced-motion:reduce){#scene{height:100vh}.line,.hint{display:none}}
 @media (max-width:640px){.top{padding:16px 18px}}
 .poem{top:8%;font-size:clamp(28px,3.8vw,56px);line-height:1.55;letter-spacing:.2px;filter:drop-shadow(0 0 22px rgba(92,225,230,.28)) drop-shadow(0 6px 24px rgba(0,0,0,.55))}
@@ -105,8 +105,69 @@
 .bloom{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 62% at 50% 44%,rgba(255,246,226,.97) 0%,rgba(255,216,154,.78) 36%,rgba(255,180,100,.30) 66%,rgba(255,160,80,0) 100%)}
 .bloom.wo{background:radial-gradient(ellipse 90% 80% at 50% 48%,#fffaf2 0%,#fff1dc 55%,#ffe7cb 100%)}   /* full white-out: walking into the light */
 </style>
+<style>
+/* returning visitors: a short welcome instead of the long door scene */
+#back{display:none;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#04070f}
+html.vb #back{display:flex;align-items:center;justify-content:center}
+html.vb #scene,html.vb .top{display:none}
+.bkbg{position:absolute;inset:-3%;background:#04070f url(v5d/cosmos-2x.webp) center/cover no-repeat;animation:bkz 26s ease-in-out infinite alternate;will-change:transform}
+@media (max-aspect-ratio:1/1){.bkbg{background-image:url(v5/cosmos-2x.webp)}}
+@keyframes bkz{from{transform:scale(1)}to{transform:scale(1.06)}}
+.bkv{position:absolute;inset:0;background:radial-gradient(ellipse 78% 66% at 50% 52%,rgba(2,6,18,.74) 0%,rgba(2,6,18,.6) 55%,rgba(2,6,18,.46) 100%)}   /* a little darker */
+.bklogo{position:absolute;top:20px;inset-inline-start:22px;z-index:2}.bklogo img{height:30px;width:auto;display:block}
+.hero.bk{position:relative;inset:auto;opacity:1;pointer-events:auto;min-height:100vh;min-height:100svh;z-index:1;padding:96px 24px 70px}
+.lo{--c:#5CE1E6;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 44px;flex:none;
+ background:radial-gradient(circle at 36% 30%,#fff 0%,color-mix(in srgb,var(--c) 70%,#fff) 30%,var(--c) 62%,color-mix(in srgb,var(--c) 70%,#03060E) 100%);
+ box-shadow:0 0 34px 4px color-mix(in srgb,var(--c) 60%,transparent),0 0 90px 18px color-mix(in srgb,var(--c) 22%,transparent);   /* a soft glow that fades out: no hard edge */
+ animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.07);opacity:1}}
+.hero.bk h1{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.lo{animation:none}}
+.btns{display:flex;flex-direction:column;align-items:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;font-size:15px}
+.links a{color:#BFF3F5;text-decoration:none;border-bottom:1px solid rgba(191,243,245,.35);padding-bottom:2px;transition:color .3s,border-color .3s}
+.links a:hover{color:#fff;border-color:#5CE1E6}
+.replay{display:inline-block;margin-top:28px;font-size:13px;color:rgba(236,243,250,.62);text-decoration:none}
+@media (prefers-reduced-motion:reduce){.bkbg{animation:none}}
+</style>
+<script>/* who is visiting: first time, back after the test, or signed in (read from this browser only, before anything is drawn) */
+(function(){var q=new URLSearchParams(location.search),st={st:'new',light:null,name:'',user:null};
+ try{st.light=localStorage.getItem('yvLight');st.name=localStorage.getItem('yvName')||'';
+  var s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');
+  if(s&&s.user){var m=s.user.user_metadata||{};st.user={id:s.user.id,token:s.access_token||'',name:m.full_name||''};if(!st.light&&m.light)st.light=m.light;}}catch(e){}
+ if(st.light&&!/^[HFOSC]$/.test(st.light))st.light=null;
+ /* preview links for the client: ?demo=new | back | user shows that state with sample data, whatever this browser holds */
+ var dm=q.get('demo'),en=q.get('lang')==='en';
+ if(dm==='new')st={st:'new',light:null,name:'',user:null};
+ else if(dm==='back'){st.user=null;st.light='H';st.name=en?'Sara':'سارة';}
+ else if(dm==='user'){st.light='H';st.name=en?'Sara':'سارة';st.user={id:'demo',token:'',name:en?'Sara Khalid':'سارة خالد'};}
+ st.st=st.user?'user':st.light?'back':'new';
+ window.YV_ST=st;
+ if(st.st!=='new'&&!q.has('intro'))document.documentElement.classList.add('vb');})();</script>
 </head>
 <body>
+<section id="back" aria-label="Youverse"><div class="bkbg"></div><div class="bkv"></div>
+ <div class="hero bk" id="bk"></div></section>
+<script src="yv-icons.js"></script>
+<script>/* the welcome text and buttons for each kind of visitor (formal Arabic, like the rest of the site) */
+(function(){var TP=/-t\.html$/.test(location.pathname)?'-t':'',TEST='test'+TP+'.html',ACC='account'+TP+'.html';   /* the test copy links to the other test pages */
+ var st=window.YV_ST,LN={H:'الأفق',F:'الصانع',O:'المدار',S:'الشرارة',C:'البوصلة'},LC={H:'#7FB2FF',F:'#F2A93B',O:'#5CE1E6',S:'#F08BB4',C:'#A99BFF'};
+ var esc=function(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ function parts(){var L=st.light&&LN[st.light]?st.light:null,first=String((st.user&&st.user.name)||st.name||'').trim().split(/\s+/)[0]||'',lt=L?'ضوؤك: <b style="color:'+LC[L]+'">'+LN[L]+'</b>':'';
+  if(st.st==='new')return {h1:'اكتشف عالمك!',sub:'وابدأ رحلتك ..',b:[['cta',TEST,'ابدأ الاختبار'],['cta3',ACC+'?mode=login&next=space.html','تسجيل الدخول']],l:[[ACC+'?mode=signup&next=space.html','إنشاء حساب جديد']],p:'منصة تساعدك على فهم نفسك، واكتشاف شغفك، ورسم طريقك بثقة، خطوة بخطوة.'};
+  if(st.st==='back')return {L:L,h1:first?'مرحباً بعودتك، '+first+'!':'مرحباً بعودتك!',sub:lt,b:[['cta','finder.html','ادخل عالمك'],['cta3',ACC+'?mode=signup&next=space.html','احفظ نتيجتك في حساب']],l:[[TEST+'?again=1','أعد الاختبار'],[ACC+'?mode=login&next=space.html','لديك حساب؟ سجّل الدخول']]};
+  return {L:L,h1:first?'أهلاً بك، '+first+'!':'أهلاً بك!',sub:lt||'هل أنت مستعدّ لاكتشاف ضوئك؟',b:[['cta','space.html','ادخل إلى مساحتي'],L?['cta3','finder.html','ادخل عالمك']:['cta3',TEST,'ابدأ الاختبار']],l:[['app.html#home','تصفّح المنصّة'],[ACC+'?mode=logout','تسجيل الخروج']]};}
+ window.yvHero=function(bk){var x=parts();
+  return (x.L?'<div class="lo" style="--c:'+LC[x.L]+'">'+(window.YVI?YVI(x.L,44,'#032E36',1.6):'')+'</div>':'')+
+   '<h1>'+esc(x.h1)+'</h1>'+(x.sub?'<div class="sub">'+x.sub+'</div>':'')+
+   '<div class="btns">'+x.b.map(function(b){return '<a class="'+b[0]+'" href="'+b[1]+'">'+esc(b[2])+'</a>';}).join('')+'</div>'+
+   '<div class="links">'+x.l.map(function(a){return '<a href="'+a[0]+'">'+esc(a[1])+'</a>';}).join('')+'</div>'+
+   (x.p?'<p>'+esc(x.p)+'</p>':'')+(bk&&st.st!=='new'?'<a class="replay" href="?intro=1">شاهد المقدّمة من جديد</a>':'');};
+ window.yvHeroFill=function(){var a=document.getElementById('bk'),b=document.getElementById('hero');if(a)a.innerHTML=yvHero(true);if(b)b.innerHTML=yvHero(false);};
+ yvHeroFill();
+ /* signed in on a new device: the Light comes from the account */
+ if(st.user&&!st.light&&st.user.token)fetch('https://bhcvhdyutwanorlpesnu.supabase.co/rest/v1/profiles?select=light&id=eq.'+encodeURIComponent(st.user.id),{headers:{apikey:'sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm',Authorization:'Bearer '+st.user.token}})
+  .then(function(r){return r.ok?r.json():[];}).then(function(a){var l=a&&a[0]&&a[0].light;if(l&&LN[l]){st.light=l;try{localStorage.setItem('yvLight',l);}catch(e){}yvHeroFill();}}).catch(function(){});})();</script>
 <header class="top" id="top">
   <a class="skip" href="#" id="skip">تخطَّ إلى المنصة ←</a>
 </header>
@@ -125,17 +186,17 @@
   <div class="hero" id="hero">
     <h1>اكتشف عالمك!</h1>
     <div class="sub">وابدأ رحلتك ..</div>
-    <a class="cta" href="account.html?mode=login&amp;next=app.html">ادخل إلى Youverse</a>
-    <a class="cta3" id="ctaTest" href="test.html" hidden>ابدأ الاختبار</a>
-    <a class="cta2" href="account.html?mode=signup&amp;next=app.html">إنشاء حساب جديد</a>
+    <div class="btns"><a class="cta" href="test.html">ابدأ الاختبار</a><a class="cta3" href="account.html?mode=login&amp;next=space.html">تسجيل الدخول</a></div>
+    <div class="links"><a href="account.html?mode=signup&amp;next=space.html">إنشاء حساب جديد</a></div>
     <p>منصة تساعدك على فهم نفسك، واكتشاف شغفك، ورسم طريقك بثقة، خطوة بخطوة.</p>
-  </div>
+  </div><script>window.yvHeroFill&&yvHeroFill();</script>
   <div class="hint" id="hint">اسحب للأسفل<i></i></div>
   <div class="load" id="load"><span id="bar"></span></div>
 </div></section>
 
 <script>
 const $=id=>document.getElementById(id);
+const VB=document.documentElement.classList.contains('vb');   /* returning visitor: the short welcome is shown, the scene is not loaded */
 const sv=$('sv'),hero=$('hero'),scrim=$('scrim'),vig=$('vig'),hint=$('hint'),scene=$('scene'),load=$('load'),bar=$('bar'),stick=$('stick');
 const lines=[...document.querySelectorAll('.line')];
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),sstep=(a,b,x)=>ease(cl((x-a)/(b-a)));
@@ -176,7 +237,7 @@ const lock=on=>{de.style.overflow=on?'hidden':'';document.body.style.overflow=on
  if(on)addEventListener('touchmove',noTouch,{passive:false});else removeEventListener('touchmove',noTouch);};
 let released=false;
 const release=()=>{if(released)return;released=true;load.style.opacity=0;setTimeout(()=>load.style.display='none',500);hint.style.visibility='visible';lock(false);f();kick();};
-lock(true);load.style.display='block';hint.style.visibility='hidden';
+if(!VB){lock(true);load.style.display='block';hint.style.visibility='hidden';}
 async function getBlob(url,onp){const r=await fetch(url);if(!r.ok)throw new Error(url);const tot=+r.headers.get('content-length')||0;
  if(!r.body){const b=await r.blob();onp(b.size,b.size);return b;}
  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp(got,tot);}return new Blob(parts);}
@@ -320,14 +381,12 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
 
 /* layer sets per screen shape; '' = use the video. Fill DESK when the landscape images are built. */
 const PHONE_SET='v5/',DESK_SET='v5d/';
-if(mob)startLayers(PHONE_SET);else if(DESK_SET)startLayers(DESK_SET);else startVideo();
+if(!VB){if(mob)startLayers(PHONE_SET);else if(DESK_SET)startLayers(DESK_SET);else startVideo();}
 addEventListener('resize',f);
 $('skip').addEventListener('click',()=>lock(false));
 $('skip').addEventListener('click',e=>{e.preventDefault();scrollTo({top:scene.offsetHeight-innerHeight,behavior:'smooth'});});
 f();setTimeout(()=>lines.forEach(l=>l.classList.add('on')),350);
 </script>
-<script>/* "Start the test" shows only to visitors who have not taken it yet (this device, or the signed-in account) */
-(function(){var done=false;try{done=!!localStorage.getItem('yvLight');var s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');if(s&&s.user&&s.user.user_metadata&&s.user.user_metadata.light)done=true;}catch(e){}
-if(!done){var b=document.getElementById('ctaTest');if(b)b.hidden=false;}})();</script>
+
 </body>
 </html>

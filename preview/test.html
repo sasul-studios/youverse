@@ -47,7 +47,7 @@ h1{font-size:clamp(40px,7vw,64px);line-height:1.25;margin:0;font-weight:700;colo
 .note{font-size:14px;color:rgba(234,244,246,.55);margin-top:14px}
 /* question */
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:rgba(234,244,246,.7)}
-.round{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.3px;color:#9EEFF2;background:rgba(92,225,230,.1);border:1px solid rgba(92,225,230,.25);padding:6px 13px;border-radius:30px}
+.round{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.3px;color:#9EEFF2;background:rgba(92,225,230,.1);border:1px solid rgba(92,225,230,.25);padding:6px 13px;border-radius:8px}
 .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin:14px 0 26px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#5CE1E6,#A99BFF);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 [dir=rtl] .bar i{background:linear-gradient(270deg,#5CE1E6,#A99BFF)}
@@ -91,7 +91,7 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 .day{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
 .day small{display:block;font-size:12px;font-weight:800;color:var(--c);margin-bottom:6px}
 .day span{font-size:15px;line-height:1.7;color:#fff}
-.draft{font-size:12px;font-weight:700;color:#FFD98A;background:rgba(255,217,138,.12);padding:3px 9px;border-radius:20px}
+.draft{font-size:12px;font-weight:700;color:#FFD98A;background:rgba(255,217,138,.12);padding:3px 9px;border-radius:8px}
 .sent{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.8}
 .sharebox{margin-top:10px;padding:14px;border-radius:14px;background:rgba(255,255,255,.06);font-size:15px;line-height:1.8;color:rgba(234,244,246,.9)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -128,7 +128,11 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="preload" as="image" href="img/logo-light.webp">
-<style>html,body{overscroll-behavior-y:none}</style>
+<style>html,body{overscroll-behavior-y:none}a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.bkh{font-size:clamp(30px,4.4vw,44px);line-height:1.35;color:#fff;margin:0 0 8px;text-align:center}
+.bkl{font-size:clamp(16px,2vw,18px);color:rgba(234,244,246,.72);margin:0 auto 6px;text-align:center}
+/* one button shape across the site: a rounded rectangle like «أعد الاختبار» (radius 14px) */
+.btn{border-radius:14px!important}.field{border-radius:14px}</style>
 </head>
 <body class="dark">
 <div class="bg"></div>
@@ -146,6 +150,16 @@ const D=window.YV_TEST,$=s=>document.querySelector(s),app=$('#app');
 const KEYS={ar:['أ','ب','ج','د'],en:['A','B','C','D']};
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar';
 const S={screen:'welcome',q:0,ans:Array(10).fill(null),name:'',email:'',light:null,worldOpen:false};
+/* a returning visitor sees their Light instead of the welcome (this device, or the signed-in account); ?again=1 starts a fresh test */
+const AUTH_KEY='sb-bhcvhdyutwanorlpesnu-auth-token',AGAIN=new URLSearchParams(location.search).has('again');
+const BK={ar:{hello:n=>n?'مرحباً بعودتك، '+n+'!':'مرحباً بعودتك!',lead:'سبق أن اكتشفت ضوءك:',see:'اعرض نتيجتي كاملة',world:'ادخل عالمك',again:'أعد الاختبار'},
+ en:{hello:n=>n?'Welcome back, '+n+'!':'Welcome back!',lead:'You have already discovered your Light:',see:'See my full result',world:'Enter your World',again:'Retake the test'}};
+const DEMO=new URLSearchParams(location.search).get('demo');   /* preview links: ?demo=back shows the returning-visitor screen, ?demo=new the first visit */
+const ME=(()=>{if(DEMO==='back')return {l:'H',n:new URLSearchParams(location.search).get('lang')==='en'?'Sara':'سارة',uid:null};if(DEMO==='new')return {l:null,n:'',uid:null};let l=null,n='',uid=null;try{l=localStorage.getItem('yvLight');n=localStorage.getItem('yvName')||'';const s=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');
+ if(s&&s.user){uid=s.user.id;const m=s.user.user_metadata||{};if(!n)n=String(m.full_name||'').trim().split(/\s+/)[0]||'';if(!l&&m.light)l=m.light;}}catch(e){}
+ return {l:/^[HFOSC]$/.test(l||'')?l:null,n,uid};})();
+S.name=ME.n;
+if(ME.l&&!AGAIN)Object.assign(S,{screen:'back',light:ME.l,saved:true});
 const HALO=cls=>`<div class="halo ${cls}" id="halo">${['#7FB2FF','#F2A93B','#5CE1E6','#F08BB4','#A99BFF'].map((c,i)=>`<div class="ring r${i+1}"><i style="--c:${c}"></i></div>`).join('')}<div class="coreW"><div class="orb"></div></div></div>`;
 const T=()=>D[lang],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function setLang(l){lang=l;const t=T();document.documentElement.lang=l;document.documentElement.dir=t.dir;
@@ -158,7 +172,7 @@ function score(){const n={H:0,F:0,O:0,S:0,C:0};   /* client's table: one point p
  S.ans.forEach((a,i)=>{if(a==null)return;n[D.SCORE[i][a]]++;});
  const top=Math.max(...Object.values(n));
  return ['H','F','O','S','C'].find(k=>n[k]===top);}   /* tie: first in this order wins - Horizon, Forge, Orbit, Spark, Compass */
-function render(anim){const t=T();let h='';document.body.className=S.screen==='result'?'lit':'dark';
+function render(anim){const t=T();let h='';document.body.className=(S.screen==='result'||S.screen==='back')?'lit':'dark';
  if(S.screen==='welcome'){
   h=`<section class="screen c">${HALO('')}<h1 class="serif st" style="--d:.1s">${esc(t.headline)}</h1>${t.underline?`<p class="under st" style="--d:.6s">${esc(t.underline)}</p>`:''}
   <p class="lead st" style="--d:.95s">${esc(t.intro)}</p>
@@ -178,6 +192,12 @@ function render(anim){const t=T();let h='';document.body.className=S.screen==='r
   <p class="tag serif" style="color:${c}">${esc(L.tagline)}</p><p class="lead">${esc(t.emailText)}</p>
   <input class="field" id="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="${esc(t.emailField)}" value="${esc(S.email)}">
   <p class="err" id="err"></p><button class="btn" id="reveal" type="button" style="margin-top:4px">${esc(t.emailBtn)}</button><p class="note">${esc(t.emailNote)}</p></section>`;}
+ else if(S.screen==='back'){const L=t.lights[S.light],c=D.COLORS[S.light],b=BK[lang];
+  h=`<section class="screen c" style="--c:${c}"><div class="orb" style="--c:${c}">${YVI(S.light,40,"#032E36",1.6)}</div>
+  <h2 class="bkh serif st" style="--d:.1s">${esc(b.hello(S.name.trim()))}</h2><p class="bkl st" style="--d:.2s">${esc(b.lead)}</p>
+  <h1 class="title serif st" style="--d:.3s">${esc(t.lightTitle(L.name))}</h1><p class="tag serif st" style="--d:.45s">${esc(L.tagline)}</p>
+  <div class="st" style="--d:.6s;margin-top:30px"><a class="btn" href="finder.html${lang==='en'?'?lang=en':''}">${esc(b.world)}</a></div>
+  <div class="row st" style="--d:.7s;justify-content:center;max-width:440px;margin:14px auto 0"><button class="btn2" id="see" type="button">${esc(b.see)}</button><button class="btn2" id="again" type="button">↻ ${esc(b.again)}</button></div></section>`;}
  else if(S.screen==='result'){const L=t.lights[S.light],c=D.COLORS[S.light],name=S.name.trim()||t.you,share=t.shareText(L.name,L.tagline);
   h=`<section class="screen" style="--c:${c}"><div class="c"><div class="orb" style="--c:${c}">${YVI(S.light,40,"#032E36",1.6)}</div>
   <p class="hello">${esc(t.greeting(name))}</p><h1 class="title serif">${esc(t.lightTitle(L.name))}</h1>
@@ -189,7 +209,7 @@ function render(anim){const t=T();let h='';document.body.className=S.screen==='r
   <div class="card sec"><h3>${YVI("cap",19)} ${esc(t.sections.matches)}</h3><div class="mlist">${L.matches.map(m=>`<div class="mi"><i>${YVI("play",12,"currentColor",2)}</i><span>${esc(m)}</span></div>`).join('')}</div></div>
   <div class="card sec"><h3 style="justify-content:space-between"><span>${YVI("calendar",19)} ${esc(t.sections.days)}</span><span class="draft">${lang==='ar'?'مسودة':'Draft'}</span></h3>
    <div class="days">${L.days.map((d,k)=>`<div class="day"><small>${esc(t.dayLabel(k+1))}</small><span>${esc(d)}</span></div>`).join('')}</div></div>
-  <div class="card sec sent"><span style="display:flex">${YVI("mail",24)}</span><span>${esc(t.planSent(S.email))}</span></div>
+  ${S.email?`<div class="card sec sent"><span style="display:flex">${YVI("mail",24)}</span><span>${esc(t.planSent(S.email))}</span></div>`:''}
   <div class="card sec"><h3>${YVI("sparkle",19)} ${esc(t.shareTitle)}</h3><div class="sharebox" id="stext">${esc(share)}</div>
    <div class="row"><button class="btn2 main" id="copy" type="button">${esc(t.copy)}</button><button class="btn2" id="share" type="button">${esc(t.share)}</button></div></div>
   <div class="c"><button class="link" id="retake" type="button" style="margin-top:18px">↻ ${esc(t.retake)}</button></div></section>`;}
@@ -199,7 +219,8 @@ function bind(){const t=T(),on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
  if(S.screen==='welcome'){const n=$('#name'),hal=$('#halo'),cw=hal.querySelector('.coreW'),setP=()=>hal.style.setProperty('--p',Math.min(n.value.trim().length/5,1));setP();
   n.oninput=()=>{S.name=n.value;setP();cw.classList.remove('tick');void cw.offsetWidth;cw.classList.add('tick');};
   n.onkeydown=e=>{if(e.key==='Enter')$('#start').click();};
-  on('#start',()=>burst(()=>go('q',{q:0})));}
+  on('#start',()=>{try{if(S.name.trim())localStorage.setItem('yvName',S.name.trim());}catch(x){}burst(()=>go('q',{q:0}));});}
+ if(S.screen==='back'){on('#see',()=>go('result'));on('#again',()=>{Object.assign(S,{ans:Array(10).fill(null),light:null,worldOpen:false,saved:false,email:''});go('welcome');});}
  if(S.screen==='q'){app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.ans[S.q]=+b.dataset.k;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('#next').disabled=false;});
   on('#back',()=>{if(S.q===0)return;go('q',{q:S.q-1});});
   on('#next',()=>{if(S.ans[S.q]==null)return;const n=S.q+1;if(n===10){S.light=score();go('loading');return;}
@@ -219,12 +240,15 @@ function bind(){const t=T(),on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('#peek',e=>{e.preventDefault();try{sessionStorage.setItem('yvWorld',S.light);}catch(x){}location.href='app.html#youfinder'+(lang==='en'?'-en':'');});
   on('#copy',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(txt);b.textContent=T().copied;}catch(e){b.textContent=T().copyFailed;}setTimeout(()=>{if($('#copy'))$('#copy').textContent=T().copy;},1800);});
   on('#share',async()=>{if(navigator.share){try{await navigator.share({text:txt});}catch(e){}}else $('#copy').click();});
-  on('#retake',()=>{Object.assign(S,{ans:Array(10).fill(null),light:null,worldOpen:false});go('welcome');});}}
+  on('#retake',()=>{Object.assign(S,{ans:Array(10).fill(null),light:null,worldOpen:false,saved:false});go('welcome');});   /* saved:false: a retaken test is saved too */}}
 function burst(cb){const h=$('#halo');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return cb();
  const r=h.getBoundingClientRect(),b=document.createElement('div');b.className='burst';b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';
  document.body.appendChild(b);setTimeout(cb,520);setTimeout(()=>b.remove(),1000);}
 {const sp=$('#spot');let q=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||q)return;q=requestAnimationFrame(()=>{q=0;sp.style.setProperty('--x',e.clientX+'px');sp.style.setProperty('--y',e.clientY+'px');});},{passive:true});}
 setLang(lang);
+/* signed in on a new device: the Light comes from the account */
+if(ME.uid&&!ME.l&&!AGAIN&&window.supabase){try{window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm')
+ .from('profiles').select('light').eq('id',ME.uid).single().then(({data})=>{const l=data&&data.light;if(/^[HFOSC]$/.test(l||'')&&S.screen==='welcome'){try{localStorage.setItem('yvLight',l);}catch(x){}Object.assign(S,{light:l,saved:true});go('back');}}).catch(()=>{});}catch(x){}}
 </script>
 <script src="yv-auth.js"></script>
 </body>

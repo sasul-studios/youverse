@@ -10,6 +10,7 @@
 <style>
 :root{--ink:#0B2A33;--ink2:#244850;--mut:#5B7480;--line:#D7E7EA;--teal:#127F87;--cy:#5CE1E6;--pink:#FBE9EF}
 *{box-sizing:border-box}html,body{margin:0;overscroll-behavior-y:none}
+[hidden]{display:none!important}   /* the parent box showed for everyone: .minor{display:grid} beat the hidden attribute */
 body{font-family:Almarai,sans-serif;color:var(--ink);background:#F7FAFB;min-height:100vh}
 html[lang=en] body{font-family:Almarai,Lora,sans-serif}
 .wrap{display:grid;grid-template-columns:1fr 1.1fr;min-height:100vh}
@@ -39,11 +40,19 @@ input.bad{border-color:#D0465A}
 .minor input{border-color:#F1CFDB}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink2);font-size:14px;line-height:1.7}
 .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
-.btn{height:54px;border:0;border-radius:16px;background:var(--teal);color:#fff;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;transition:filter .15s}
+.btn{height:54px;border:0;border-radius:14px;background:var(--teal);color:#fff;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;transition:filter .15s}
 .btn:hover{filter:brightness(1.07)}.btn[disabled]{opacity:.55;cursor:default}
 .err{min-height:20px;color:#B3263E;font-size:14px;line-height:1.6}
 .ok{background:#E3F6EA;color:#17713A;border-radius:14px;padding:14px 16px;line-height:1.8;font-size:15px}
 .pw{position:relative}.pw button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:13px;right:12px}html[dir=rtl] .pw button{right:auto;left:12px}.pw input{padding-right:72px}html[dir=rtl] .pw input{padding-right:16px;padding-left:72px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:16px;background:#E8F1F3;margin:0 0 24px}
+.tabs button{height:48px;border:0;border-radius:12px;background:none;font:inherit;font-size:16px;font-weight:800;color:var(--mut);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(11,42,51,.10)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.flbl{font-size:14px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.info{background:#EEF7F8;border:1px solid #D2ECEF;border-radius:18px;padding:16px 18px;display:grid;gap:6px;color:var(--ink2);font-size:14px;line-height:1.8}
+.info b{color:var(--ink);font-size:15px}
+.note{background:#FFF4E5;border:1px solid #F6DDB5;color:#7A4B0C;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
 .foot{margin-top:18px;text-align:center;color:var(--mut);font-size:14px}
 .lang{position:fixed;top:16px;inset-inline-end:18px;font-family:Lora,serif;font-weight:600;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px}
 @media (max-width:860px){
@@ -73,9 +82,12 @@ const L=EN?{
  sh2:'Welcome back',sp2:'Sign in to reach My Space: your Light, your masterclasses and your sessions.',
  sh:'Your result is ready. Keep it.',sp:'Create your account to keep your full result and start your journey with the masterclasses picked for you.',
  li:['Your detailed result by email','Your results history in My Space','Masterclasses picked for your personality'],
- guest:'Browse the platform without an account',
+ guest:'Browse the platform without an account',tabIn:'Sign in',tabUp:'New account',typeL:'Account type',tStudent:'Student',tParent:'Parent',
+ shNew:'Create your account and begin',spNew:'Discover your Light, keep your results and book sessions with mentors, all in one place.',liNew:['Your test result kept in My Space','Masterclasses picked for your personality','Sessions with trusted mentors'],
+ shPar:"Follow your children's journey",spPar:'A parent account lets you approve your children\'s accounts, pay for their sessions and follow their journey.',liPar:['One approval for your son\'s or daughter\'s account','Pay for sessions from your space','Follow sessions and certificates'],
+ parT:'Parent account',parP:'After you create your account you can link your son\'s or daughter\'s account from your space, or accept the request that reaches your email.',kidMail:"Your child's email (optional)",parSoon:'Preview: parent accounts go live once the linking method is approved. Meanwhile you can see the parent space with sample data.',parSee:'See the parent space',kidT:'Next: your parent\'s approval',kidP:'After you confirm your email, we send the approval request to',kidP2:'Your parent approves once; then you book your sessions and they pay for them from their parent space.',kidSee:'See what your parent receives',kidSoon:'Preview: the request to the parent goes out once the platform email is connected.',
  su:'Create an account',haveAcc:'Already have an account?',signin:'Sign in',name:'Full name',namePh:'e.g. Sara Ahmed',email:'Email',pass:'Password',passPh:'At least 8 characters',show:'Show',hide:'Hide',
- age:'Age',adult:'18 or older',minor:'Under 18',minT:'Parent or guardian consent is required',minP:'We will ask your parent or guardian to approve your account. Until then you can browse, but booking sessions needs their approval.',pname:"Parent's name",pmail:"Parent's email",
+ age:'Age',adult:'18 or older',minor:'Under 18',minT:'Your parent or guardian approves once',minP:'We will send your parent or guardian one approval request for your account. Until they approve, you can browse and take the test; after that you book your sessions and your parent pays for them from their parent space.',pname:"Parent's name",pmail:"Parent's email",
  terms:'I agree to the <a class="link" href="#" onclick="return false">Terms</a> and <a class="link" href="#" onclick="return false">Privacy Policy</a>',create:'Create my account',
  li2:'Sign in',noAcc:"Don't have an account?",reg:'Create one',forgot:'Forgot your password?',go:'Sign in',
  fg:'Reset your password',fgP:'Enter your email and we will send you a link to choose a new password.',send:'Send the link',back:'Back to sign in',
@@ -87,26 +99,31 @@ const L=EN?{
  sh2:'أهلاً بعودتك',sp2:'سجّل دخولك للوصول إلى مساحتك: ضوؤك، والماستركلاس، وجلساتك.',
  sh:'نتيجتك جاهزة، احفظها الآن',sp:'أنشئ حسابك لتصلك نتيجتك الكاملة على بريدك، وتبدأ رحلتك مع الماستركلاس المقترحة لك.',
  li:['النتيجة المفصّلة على بريدك','سجل نتائجك في مساحتي','ماستركلاس مقترحة لشخصيتك'],
- guest:'تصفّح المنصة دون تسجيل',
+ guest:'تصفّح المنصة دون تسجيل',tabIn:'تسجيل الدخول',tabUp:'حساب جديد',typeL:'نوع الحساب',tStudent:'طالب',tParent:'وليّ أمر',
+ shNew:'أنشئ حسابك وابدأ رحلتك',spNew:'اكتشف ضوءك، واحفظ نتائجك، واحجز جلساتك مع المرشدين، في مكان واحد.',liNew:['نتيجة اختبارك محفوظة في مساحتك','ماستركلاس مقترحة لشخصيتك','جلسات مع مرشدين موثوقين'],
+ shPar:'تابِع رحلة أبنائك',spPar:'يتيح لك حساب وليّ الأمر الموافقة على حسابات أبنائك، ودفع رسوم جلساتهم، ومتابعة رحلتهم.',liPar:['موافقة واحدة على حساب ابنك أو ابنتك','دفع رسوم الجلسات من مساحتك','متابعة الجلسات والشهادات'],
+ parT:'حساب وليّ الأمر',parP:'بعد إنشاء حسابك يمكنك ربط حساب ابنك أو ابنتك من مساحتك، أو قبول طلب الربط الذي يصل إلى بريدك.',kidMail:'البريد الإلكتروني لابنك أو ابنتك (اختياري)',parSoon:'معاينة: تُفعَّل حسابات أولياء الأمور بعد اعتماد طريقة الربط، ويمكنك الآن مشاهدة مساحة وليّ الأمر ببيانات تجريبية.',parSee:'شاهد مساحة وليّ الأمر',kidT:'الخطوة التالية: موافقة وليّ أمرك',kidP:'بعد تأكيد بريدك نرسل طلب الموافقة إلى',kidP2:'يوافق وليّ أمرك مرة واحدة، وبعدها تحجز جلساتك ويدفع رسومها من مساحته.',kidSee:'شاهد ما يصل إلى وليّ أمرك',kidSoon:'معاينة: يُرسل الطلب إلى وليّ الأمر بعد ربط بريد المنصة.',
  su:'إنشاء حساب',haveAcc:'لديك حساب؟',signin:'تسجيل الدخول',name:'الاسم الكامل',namePh:'مثال: سارة أحمد',email:'البريد الإلكتروني',pass:'كلمة المرور',passPh:'8 أحرف على الأقل',show:'إظهار',hide:'إخفاء',
- age:'العمر',adult:'18 سنة أو أكثر',minor:'أقل من 18 سنة',minT:'موافقة ولي الأمر مطلوبة',minP:'سنطلب من ولي أمرك الموافقة على حسابك. ويمكنك تصفّح المنصة إلى حين موافقته، أما حجز الجلسات فيتطلّب موافقته.',pname:'اسم ولي الأمر',pmail:'بريد ولي الأمر',
+ age:'العمر',adult:'18 سنة أو أكثر',minor:'أقل من 18 سنة',minT:'موافقة وليّ الأمر مرة واحدة',minP:'نرسل إلى وليّ أمرك طلب موافقة واحداً على حسابك. وإلى حين موافقته يمكنك تصفّح المنصة وإجراء الاختبار، وبعدها تحجز جلساتك ويدفع وليّ أمرك رسومها من مساحته.',pname:'اسم وليّ الأمر',pmail:'بريد وليّ الأمر',
  terms:'أوافق على <a class="link" href="#" onclick="return false">الشروط والأحكام</a> و<a class="link" href="#" onclick="return false">سياسة الخصوصية</a>',create:'إنشاء حسابي',
  li2:'تسجيل الدخول',noAcc:'ليس لديك حساب؟',reg:'أنشئ حساباً',forgot:'نسيت كلمة المرور؟',go:'دخول',
  fg:'استعادة كلمة المرور',fgP:'أدخل بريدك الإلكتروني وسنرسل إليك رابطاً لاختيار كلمة مرور جديدة.',send:'إرسال الرابط',back:'العودة إلى تسجيل الدخول',
  rs:'كلمة مرور جديدة',rsP:'أدخل كلمة المرور الجديدة مرتين.',pass2:'تأكيد كلمة المرور',save:'حفظ كلمة المرور',
  sent:'تفقّد بريدك الإلكتروني، فقد أرسلنا رابطاً إلى',sentS:'افتحه لتأكيد بريدك وسيتم تسجيل دخولك مباشرة. يُرجى التحقق من مجلد الرسائل غير المرغوب فيها أيضاً.',sentF:'إذا كان هذا البريد مسجّلاً لدينا، فسيصل رابط الاستعادة إلى',
- eName:'يُرجى إدخال اسمك.',eMail:'يُرجى إدخال بريد إلكتروني صحيح.',ePass:'يجب ألا تقل كلمة المرور عن 8 أحرف.',eAge:'يُرجى اختيار فئتك العمرية.',ePar:'يُرجى إدخال اسم ولي الأمر وبريده الإلكتروني الصحيح.',eTerms:'يُرجى الموافقة على الشروط والأحكام.',eSame:'كلمتا المرور غير متطابقتين.',
+ eName:'يُرجى إدخال اسمك.',eMail:'يُرجى إدخال بريد إلكتروني صحيح.',ePass:'يجب ألا تقل كلمة المرور عن 8 أحرف.',eAge:'يُرجى اختيار فئتك العمرية.',ePar:'يُرجى إدخال اسم وليّ الأمر وبريده الإلكتروني الصحيح.',eTerms:'يُرجى الموافقة على الشروط والأحكام.',eSame:'كلمتا المرور غير متطابقتين.',
  eLogin:'البريد أو كلمة المرور غير صحيحة.',eConfirm:'يُرجى تأكيد بريدك الإلكتروني أولاً عبر الرابط المرسل إليك.',eExists:'هذا البريد مسجّل مسبقاً. يُرجى تسجيل الدخول.',eRate:'محاولات كثيرة. يُرجى الانتظار دقيقة ثم المحاولة مجدداً.',eNet:'تعذّر الاتصال بالخادم. يُرجى التحقق من اتصالك بالإنترنت.',
  done:'تم تغيير كلمة المرور. جارٍ نقلك إلى مساحتك…',welcome:'تم تسجيل الدخول. جارٍ نقلك إلى مساحتك…',out:'تم تسجيل الخروج.'};
 const LQ=EN?'?lang=en':'',NEXT=(()=>{const n=Q.get('next')||'';return /^[a-z\-]+\.html(\?[\w=&%\-]*)?$/i.test(n)?n:'space.html'+LQ;})();
-$('#lang').textContent=EN?'ع':'EN';$('#lang').href='account.html'+(EN?'':'?lang=en')+(Q.get('mode')?(EN?'?':'&')+'mode='+Q.get('mode'):'');
+$('#lang').textContent=EN?'ع':'EN';{const u=new URLSearchParams();if(!EN)u.set('lang','en');['mode','demo'].forEach(k=>{if(Q.get(k))u.set(k,Q.get(k));});$('#lang').href=location.pathname.split('/').pop()+(u.toString()?'?'+u:'');}   /* stays on this page (the test copy too) */
 $('#logo').href='app.html'+(EN?'#en':'');
 $('#sh').textContent=L.sh;$('#sp').textContent=L.sp;
 const tick='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#127F87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 $('#sl').innerHTML=L.li.map(x=>`<li>${tick}${esc(x)}</li>`).join('');
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const pwField=(id,ph,ac)=>`<div class="pw"><input type="password" id="${id}" placeholder="${ph||''}" autocomplete="${ac}" dir="ltr"><button type="button" data-eye="${id}">${L.show}</button></div>`;
-let age='';
+let age='',acct='student';
+const HAS_RESULT=(()=>{try{return !!(localStorage.getItem('yvLight')||localStorage.getItem('yvResultId'));}catch(x){return false;}})();
+const TABS=m=>`<div class="tabs" role="tablist"><button type="button" role="tab" data-m="login" aria-selected="${m==='login'}">${L.tabIn}</button><button type="button" role="tab" data-m="signup" aria-selected="${m==='signup'}">${L.tabUp}</button></div>`;
 function err(t){const e=$('#err');if(e)e.textContent=t||'';}
 function busy(on){const b=$('form .btn');if(b)b.disabled=on;}
 function mapErr(e){const m=String(e&&e.message||e||'');if(/invalid login/i.test(m))return L.eLogin;if(/not confirmed/i.test(m))return L.eConfirm;if(/already registered|already exists/i.test(m))return L.eExists;if(/rate|too many|seconds/i.test(m))return L.eRate;if(/fetch|network/i.test(m))return L.eNet;return m;}
@@ -118,18 +135,20 @@ async function afterSignIn(){
 }
 
 const V={
- signup(){return `<h1>${L.su}</h1><p class="sub">${L.haveAcc} <a href="#" data-m="login">${L.signin}</a></p>
+ signup(){const par=acct==='parent';return `${TABS('signup')}<h1 class="sr">${L.su}</h1>
  <form id="f" novalidate>
+ <div><div class="flbl">${L.typeL}</div><div class="seg"><button type="button" data-type="student" class="${par?'':'on'}">${L.tStudent}</button><button type="button" data-type="parent" class="${par?'on':''}">${L.tParent}</button></div></div>
+ ${par?`<div class="info"><b>${L.parT}</b><span>${L.parP}</span></div>`:''}
  <label>${L.name}<input type="text" id="n" placeholder="${L.namePh}" autocomplete="name" maxlength="80"></label>
  <label>${L.email}<input type="email" id="e" placeholder="name@email.com" autocomplete="email" dir="ltr"></label>
  <label>${L.pass}${pwField('p',L.passPh,'new-password')}</label>
- <div><div style="font-size:14px;font-weight:700;color:var(--ink2);margin-bottom:7px">${L.age}</div><div class="seg"><button type="button" data-age="adult" class="${age==='adult'?'on':''}">${L.adult}</button><button type="button" data-age="minor" class="${age==='minor'?'on':''}">${L.minor}</button></div></div>
+ ${par?`<label>${L.kidMail}<input type="email" id="ke" placeholder="name@email.com" dir="ltr"></label>`:`<div><div class="flbl">${L.age}</div><div class="seg"><button type="button" data-age="adult" class="${age==='adult'?'on':''}">${L.adult}</button><button type="button" data-age="minor" class="${age==='minor'?'on':''}">${L.minor}</button></div></div>
  <div class="minor" id="mn" ${age==='minor'?'':'hidden'}><b>${L.minT}</b><small>${L.minP}</small>
-  <label>${L.pname}<input type="text" id="pn" maxlength="80"></label><label>${L.pmail}<input type="email" id="pe" placeholder="parent@email.com" dir="ltr"></label></div>
+  <label>${L.pname}<input type="text" id="pn" maxlength="80"></label><label>${L.pmail}<input type="email" id="pe" placeholder="parent@email.com" dir="ltr"></label></div>`}
  <label class="chk"><input type="checkbox" id="t"><span>${L.terms}</span></label>
  <div class="err" id="err" role="alert"></div>
  <button class="btn" type="submit">${L.create}</button></form>`;},
- login(){return `<h1>${L.li2}</h1><p class="sub">${L.noAcc} <a href="#" data-m="signup">${L.reg}</a></p>
+ login(){return `${TABS('login')}<h1 class="sr">${L.li2}</h1>
  <form id="f" novalidate>
  <label>${L.email}<input type="email" id="e" placeholder="name@email.com" autocomplete="email" dir="ltr"></label>
  <label>${L.pass}${pwField('p','','current-password')}</label>
@@ -143,15 +162,20 @@ const V={
  reset(){return `<h1>${L.rs}</h1><p class="sub">${L.rsP}</p>
  <form id="f" novalidate><label>${L.pass}${pwField('p',L.passPh,'new-password')}</label><label>${L.pass2}${pwField('p2','','new-password')}</label>
  <div class="err" id="err" role="alert"></div><button class="btn" type="submit">${L.save}</button></form>`;},
- sent(x){return `<h1>${x.reset?L.fg:L.su}</h1><div class="ok">${x.reset?L.sentF:L.sent} <b dir="ltr">${esc(x.email)}</b>.<br>${x.reset?'':L.sentS}</div><p class="foot"><a href="#" class="link" data-m="login">${L.back}</a></p>`;},
+ sent(x){return `<h1>${x.reset?L.fg:L.su}</h1><div class="ok">${x.reset?L.sentF:L.sent} <b dir="ltr">${esc(x.email)}</b>.<br>${x.reset?'':L.sentS}</div>${x.pe?KID(x.pe):''}<p class="foot"><a href="#" class="link" data-m="login">${L.back}</a></p>`;},
  msg(t){return `<div class="ok">${esc(t)}</div>`;}
 };
+const KID=pe=>`<div class="info" style="margin-top:14px"><b>${L.kidT}</b><span>${L.kidP} <b dir="ltr" style="font-size:14px;display:inline">${esc(pe)}</b>. ${L.kidP2}</span><a class="link" href="consent-t.html?demo=1${EN?'&lang=en':''}">${L.kidSee} ${EN?'→':'←'}</a><span class="note" style="margin-top:6px">${L.kidSoon}</span></div>`;
 let mode='signup';
 const GUEST=()=>['signup','login'].includes(mode)?`<p class="foot"><a class="link" href="app.html${EN?'#en':''}">${L.guest} ${EN?'→':'←'}</a></p>`:'';
-function show(m,x){mode=m;const reg=m==='signup';$('#sh').textContent=reg?L.sh:L.sh2;$('#sp').textContent=reg?L.sp:L.sp2;$('#sl').hidden=!reg;$('#box').innerHTML=V[m](x||{})+GUEST();bind();const f=$('#box input');if(f&&matchMedia('(min-width:861px)').matches)f.focus();}
+function side(){const reg=mode==='signup',par=reg&&acct==='parent',res=reg&&!par&&HAS_RESULT;
+ $('#sh').textContent=!reg?L.sh2:par?L.shPar:res?L.sh:L.shNew;$('#sp').textContent=!reg?L.sp2:par?L.spPar:res?L.sp:L.spNew;
+ $('#sl').innerHTML=(par?L.liPar:res?L.li:L.liNew).map(x=>`<li>${tick}${esc(x)}</li>`).join('');$('#sl').hidden=!reg;}
+function show(m,x){mode=m;side();$('#box').innerHTML=V[m](x||{})+GUEST();bind();const f=$('#box input');if(f&&matchMedia('(min-width:861px)').matches)f.focus();}
 function bind(){
  document.querySelectorAll('[data-m]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.m);});
  document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye);const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?L.hide:L.show;});
+ document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{if(acct===b.dataset.type)return;const keep={n:($('#n')||{}).value||'',e:($('#e')||{}).value||''};acct=b.dataset.type;show('signup');$('#n').value=keep.n;$('#e').value=keep.e;});
  document.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{age=b.dataset.age;document.querySelectorAll('[data-age]').forEach(x=>x.classList.toggle('on',x===b));$('#mn').hidden=age!=='minor';});
  document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{i.classList.remove('bad');err('');}));
  const f=$('#f');if(f)f.onsubmit=e=>{e.preventDefault();SUBMIT[mode]();};
@@ -160,7 +184,10 @@ function bad(id,t){const i=$('#'+id);if(i){i.classList.add('bad');i.focus();}err
 const SUBMIT={
  async signup(){
   const n=$('#n').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
-  if(!n)return bad('n',L.eName);if(!okEmail(e))return bad('e',L.eMail);if(p.length<8)return bad('p',L.ePass);if(!age)return err(L.eAge);
+  if(!n)return bad('n',L.eName);if(!okEmail(e))return bad('e',L.eMail);if(p.length<8)return bad('p',L.ePass);
+  if(acct==='parent'){const ke=($('#ke')||{}).value||'';if(ke.trim()&&!okEmail(ke.trim()))return bad('ke',L.eMail);if(!$('#t').checked)return err(L.eTerms);
+   err('');$('#err').innerHTML=`<div class="note">${esc(L.parSoon)}<br><a class="link" href="parent-t.html${LQ}">${esc(L.parSee)} ${EN?'→':'←'}</a></div>`;return;}
+  if(!age)return err(L.eAge);
   let pn='',pe='';if(age==='minor'){pn=$('#pn').value.trim();pe=$('#pe').value.trim().toLowerCase();if(!pn||!okEmail(pe)||pe===e)return bad(!pn?'pn':'pe',L.ePar);}
   if(!$('#t').checked)return err(L.eTerms);
   busy(true);
@@ -170,7 +197,7 @@ const SUBMIT={
   if(error)return err(mapErr(error));
   if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return err(L.eExists);
   if(data.session){show('msg',L.welcome);$('#box').innerHTML=V.msg(L.welcome);return afterSignIn();}
-  $('#box').innerHTML=V.sent({email:e});bind();
+  $('#box').innerHTML=V.sent({email:e,pe});bind();
  },
  async login(){
   const e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
@@ -195,6 +222,7 @@ const SUBMIT={
 
 (async()=>{
  const m=Q.get('mode');
+ if(Q.get('demo')==='minor'){mode='signup';side();$('#box').innerHTML=V.sent({email:'sara@email.com',pe:'parent@email.com'});bind();return;}
  if(m==='logout'){await SB.auth.signOut();try{localStorage.removeItem('yvLight');}catch(x){}show('login');err('');$('#box').insertAdjacentHTML('afterbegin',`<div class="ok" style="margin-bottom:16px">${L.out}</div>`);return;}
  let recovery=m==='reset'||/type=recovery/.test(location.hash);
  SB.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;show('reset');}});

@@ -63,7 +63,7 @@ body.cold #sky{opacity:0}
 .plq{position:absolute;left:50%;top:-78px;width:58px;height:58px;margin-left:-29px;border-radius:50%;display:flex;align-items:center;justify-content:center;
  background:radial-gradient(circle at 50% 35%,#1A2C42,#070D18 75%);border:2px solid var(--fc);box-shadow:0 0 20px -3px var(--fc);transition:border-color .6s}
 .door:not(.lit) .plq{border-color:rgba(234,244,246,.18);box-shadow:none}
-.mbadge{position:absolute;left:50%;top:-118px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;background:var(--fc);color:#03060E;border-radius:20px;padding:4px 12px}
+.mbadge{position:absolute;left:50%;top:-118px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;background:var(--fc);color:#03060E;border-radius:8px;padding:4px 12px}
 .mbadge{transition:opacity .4s}.door:not(.lit) .mbadge,.door.far .mbadge{opacity:0}
 /* title cards */
 .tc{position:absolute;z-index:30;pointer-events:none;top:50%;transform:translateY(-50%);width:min(34%,460px)}
@@ -79,10 +79,10 @@ body.cold .tc > *{opacity:0!important}
 .tc p{font-size:16.5px;line-height:1.9;color:rgba(234,244,246,.78);margin:12px 0 0}
 .tc.ovw p{max-width:620px;margin-inline:auto}
 .types{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.types span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:800}
+.types span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:800}
 .tc .cnt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px;font-size:14px;color:rgba(234,244,246,.66)}
 .tc .cnt i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.fitp{font-style:normal;font-size:12px;font-weight:800;background:var(--fc,var(--c));color:#03060E;border-radius:20px;padding:4px 11px;white-space:nowrap}
+.fitp{font-style:normal;font-size:12px;font-weight:800;background:var(--fc,var(--c));color:#03060E;border-radius:8px;padding:4px 11px;white-space:nowrap}
 .tcb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
 .tc.on .btn,.tc.on a{pointer-events:auto}
 .tc .lnk{pointer-events:auto}
@@ -139,7 +139,7 @@ body.listing #listMain{display:block}body.listing #journey,body.listing #outro{d
 .och{display:flex;align-items:center;gap:12px}
 .oplq{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#1A2C42,#070D18 75%);border:1.5px solid var(--c)}
 .och b{display:block;font-size:15px}.och small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
-.otype{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 11px;border-radius:20px;background:rgba(255,255,255,.07);font-size:12.5px;font-weight:800}
+.otype{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 11px;border-radius:8px;background:rgba(255,255,255,.07);font-size:12.5px;font-weight:800}
 .oc h3{font-size:22px;color:#fff;line-height:1.4}
 html[lang=en] .oc h3{font-size:19px}
 .ometa{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:rgba(234,244,246,.72)}
@@ -237,6 +237,9 @@ textarea:focus{border-color:var(--cyan)}textarea::placeholder{color:rgba(234,244
 
 /* phones: form fields at 16px so iPhone does not zoom the page in when a field is tapped */
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+
+/* one button shape across the site: a rounded rectangle like «أعد الاختبار» (radius 14px) */
+.btn{border-radius:14px!important}.view,.tabs{border-radius:14px!important}.view button,.tabs button{border-radius:10px!important}.chip,.fbtn,.gpill,.fplay{border-radius:12px!important}.free{border-radius:18px!important}.free .btn{border-radius:12px!important}.ys-test{border-radius:12px!important}@media (max-width:760px){#rail{border-radius:18px!important}}
 </style>
 </head>
 <body class="cold">

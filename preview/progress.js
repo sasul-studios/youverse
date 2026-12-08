@@ -19,7 +19,7 @@ const css=`#yvp-b{position:fixed;right:0;top:42%;z-index:200;background:#032E36;
 #yvp li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F0F5F6}#yvp ul{margin:0;padding:0}
 #yvp .cb{width:22px;height:22px;border-radius:7px;border:2px solid #CFE3E6;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
 #yvp .cb.on{background:#127F87;border-color:#127F87}#yvp .cb.half{border-color:#127F87;background:#E1F5F6}
-#yvp b{font-size:14.5px;display:block}#yvp small{color:#6B8389;font-size:12.5px}#yvp .st{margin-inline-start:auto;font-size:11.5px;font-weight:800;border-radius:20px;padding:3px 9px;white-space:nowrap}
+#yvp b{font-size:14.5px;display:block}#yvp small{color:#6B8389;font-size:12.5px}#yvp .st{margin-inline-start:auto;font-size:11.5px;font-weight:800;border-radius:8px;padding:3px 9px;white-space:nowrap}
 #yvp .x{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F0F5F6;font-size:18px;cursor:pointer}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const tick='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

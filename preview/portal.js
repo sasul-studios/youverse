@@ -69,18 +69,18 @@ function portal(en){
 <span style="width: 54px; height: 54px; border-radius: 50%; background: ${d.ib}; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(127,178,190,0.25)">${ico(d.i,26,d.ic)}</span>
 <span style="font-family: 'Amiri', serif; font-weight: 700; font-size: 34px; line-height: 1.3; margin-top: 6px">${d.t}</span>
 <span style="font-size: 16px; line-height: 1.8; color: ${d.sub}">${d.d}</span>
-<span style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: ${d.bb}; color: ${d.bc}; font-weight: 800; font-size: 16px; padding: 12px 24px; border-radius: 30px">${T.go} ${ico('arrow',16,d.bc).replace(en?'M15 6l-6 6 6 6':'@@','M9 6l6 6-6 6')}</span></a>`).join('\n');
+<span style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: ${d.bb}; color: ${d.bc}; font-weight: 800; font-size: 16px; padding: 12px 24px; border-radius: 14px">${T.go} ${ico('arrow',16,d.bc).replace(en?'M15 6l-6 6 6 6':'@@','M9 6l6 6-6 6')}</span></a>`).join('\n');
  return `<section style="background: linear-gradient(120deg, #DDF7F8 0%, #ECEAFB 55%, #FAEAF0 100%)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px 90px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
-<span style="align-self: flex-start; background: #FFFFFF; color: #127F87; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 30px">${T.badge}</span>
+<span style="align-self: flex-start; background: #FFFFFF; color: #127F87; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 12px">${T.badge}</span>
 <h1 class="yv-hh" style="margin: 0; font-family: 'Amiri', serif; font-size: 68px; line-height: 1.25; font-weight: 700">${T.h1}</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.9; color: #2E4A50">${T.sub}</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px">
 ${doors}
 </div>
-<a class="yv-lightcard" href="${en?TEST+'?lang=en':TEST}" style="position: relative; overflow: hidden; border-radius: 28px; padding: 44px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 30px; color: #FFFFFF; background: #04070f url(v5d/cosmos-2x.webp) center/cover; box-shadow: 0 30px 60px -28px rgba(3,20,40,0.6)"><span style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 90% at 50% 50%, rgba(3,6,14,0.35), rgba(3,6,14,0.85))"></span><span class="yv-orb" style="position: relative; width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFFFFF 0%, #9EEFF2 25%, #3FB9C0 60%, #0E5A61 100%); box-shadow: 0 0 50px #5CE1E6"></span><span style="position: relative; display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px"><span style="font-family: 'Amiri', serif; font-weight: 700; font-size: 36px; line-height: 1.3">${T.dark} <span style="color: #9EEFF2">${T.find}</span></span><span style="font-size: 16px; color: rgba(234,244,246,0.8); line-height: 1.8">${T.orb}</span></span><span style="position: relative; background: #5CE1E6; color: #032E36; font-weight: 800; font-size: 16px; padding: 14px 30px; border-radius: 30px; box-shadow: 0 10px 30px rgba(92,225,230,0.35)">${T.cta}</span></a>
+<a class="yv-lightcard" href="${en?TEST+'?lang=en':TEST}" style="position: relative; overflow: hidden; border-radius: 28px; padding: 44px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 30px; color: #FFFFFF; background: #04070f url(v5d/cosmos-2x.webp) center/cover; box-shadow: 0 30px 60px -28px rgba(3,20,40,0.6)"><span style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 90% at 50% 50%, rgba(3,6,14,0.35), rgba(3,6,14,0.85))"></span><span class="yv-orb" style="position: relative; width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #FFFFFF 0%, #9EEFF2 25%, #3FB9C0 60%, #0E5A61 100%); box-shadow: 0 0 50px #5CE1E6"></span><span style="position: relative; display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px"><span style="font-family: 'Amiri', serif; font-weight: 700; font-size: 36px; line-height: 1.3">${T.dark} <span style="color: #9EEFF2">${T.find}</span></span><span style="font-size: 16px; color: rgba(234,244,246,0.8); line-height: 1.8">${T.orb}</span></span><span style="position: relative; background: #5CE1E6; color: #032E36; font-weight: 800; font-size: 16px; padding: 14px 30px; border-radius: 14px; box-shadow: 0 10px 30px rgba(92,225,230,0.35)">${T.cta}</span></a>
 </div>
 </section>`;}
 for(const [k,en] of [['Main.dc.html',false],['Main-EN.dc.html',true]]){const s=P[k],a=s.indexOf('<section',s.indexOf('</header>')),b=s.indexOf('</section>',a);
@@ -107,7 +107,7 @@ if(window.YVI){const Y=window.YVI,M={'📖':'book','⏱️':'clock','⏱':'clock
 
 /* styles for this round */
 const st=document.createElement('style');st.textContent=`
-.yv-tpill{display:flex;align-items:center;height:38px;padding:0 13px;border-radius:20px;background:#127F87;color:#fff!important;font-weight:800;font-size:13px;white-space:nowrap;text-decoration:none}
+.yv-tpill{display:flex;align-items:center;height:38px;padding:0 13px;border-radius:12px;background:#127F87;color:#fff!important;font-weight:800;font-size:13px;white-space:nowrap;text-decoration:none}
 .yv-door{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
 @media (hover:hover) and (pointer:fine){#root a.yv-door:hover{transform:translateY(-6px)!important;box-shadow:0 34px 60px -30px rgba(3,46,54,.55)!important;filter:none!important}}
 @media (max-width:699px){#root a.yv-door{min-height:0!important;padding:24px!important;border-radius:24px!important}#root .yv-lightcard{padding:30px 24px!important;gap:18px!important}#root h1.yv-hh{font-size:44px!important;line-height:1.3!important}#root .yv-lightcard .yv-orb{width:58px!important;height:58px!important}}`;
