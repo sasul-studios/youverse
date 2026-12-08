@@ -154,7 +154,8 @@ const S={screen:'welcome',q:0,ans:Array(10).fill(null),name:'',email:'',light:nu
 const AUTH_KEY='sb-bhcvhdyutwanorlpesnu-auth-token',AGAIN=new URLSearchParams(location.search).has('again');
 const BK={ar:{hello:n=>n?'مرحباً بعودتك، '+n+'!':'مرحباً بعودتك!',lead:'سبق أن اكتشفت ضوءك:',see:'اعرض نتيجتي كاملة',world:'ادخل عالمك',again:'أعد الاختبار'},
  en:{hello:n=>n?'Welcome back, '+n+'!':'Welcome back!',lead:'You have already discovered your Light:',see:'See my full result',world:'Enter your World',again:'Retake the test'}};
-const ME=(()=>{let l=null,n='',uid=null;try{l=localStorage.getItem('yvLight');n=localStorage.getItem('yvName')||'';const s=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');
+const DEMO=new URLSearchParams(location.search).get('demo');   /* preview links: ?demo=back shows the returning-visitor screen, ?demo=new the first visit */
+const ME=(()=>{if(DEMO==='back')return {l:'H',n:new URLSearchParams(location.search).get('lang')==='en'?'Sara':'سارة',uid:null};if(DEMO==='new')return {l:null,n:'',uid:null};let l=null,n='',uid=null;try{l=localStorage.getItem('yvLight');n=localStorage.getItem('yvName')||'';const s=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');
  if(s&&s.user){uid=s.user.id;const m=s.user.user_metadata||{};if(!n)n=String(m.full_name||'').trim().split(/\s+/)[0]||'';if(!l&&m.light)l=m.light;}}catch(e){}
  return {l:/^[HFOSC]$/.test(l||'')?l:null,n,uid};})();
 S.name=ME.n;

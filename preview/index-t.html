@@ -136,6 +136,11 @@ html.vb #scene,html.vb .top{display:none}
   var s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');
   if(s&&s.user){var m=s.user.user_metadata||{};st.user={id:s.user.id,token:s.access_token||'',name:m.full_name||''};if(!st.light&&m.light)st.light=m.light;}}catch(e){}
  if(st.light&&!/^[HFOSC]$/.test(st.light))st.light=null;
+ /* preview links for the client: ?demo=new | back | user shows that state with sample data, whatever this browser holds */
+ var dm=q.get('demo'),en=q.get('lang')==='en';
+ if(dm==='new')st={st:'new',light:null,name:'',user:null};
+ else if(dm==='back'){st.user=null;st.light='H';st.name=en?'Sara':'سارة';}
+ else if(dm==='user'){st.light='H';st.name=en?'Sara':'سارة';st.user={id:'demo',token:'',name:en?'Sara Khalid':'سارة خالد'};}
  st.st=st.user?'user':st.light?'back':'new';
  window.YV_ST=st;
  if(st.st!=='new'&&!q.has('intro'))document.documentElement.classList.add('vb');})();</script>
