@@ -146,6 +146,10 @@ html[lang=en] #cap .nm{font-family:Lora,serif;font-size:30px}
 #outro h3{font-size:clamp(32px,3.8vw,54px);margin:0;color:#fff;line-height:1.3}
 #outro p{margin:14px auto 0;max-width:560px;color:rgba(234,244,246,.72);font-size:16.5px;line-height:1.9}
 #outro .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+/* «أنا يوفايندر» (client, Dec 2026): the way in to the YouFinder's own dashboard */
+.fme{display:inline-block;margin-top:30px;color:rgba(234,244,246,.72);font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(234,244,246,.35)}
+.fme:hover{color:#fff}
+#listMain .fme{display:table;margin:34px auto 0}
 .btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:30px;border:1px solid rgba(234,244,246,.22);background:rgba(255,255,255,.04);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;color:#EAF4F6}
 .btn.p{background:#5CE1E6;border-color:#5CE1E6;color:#032E36}
 
@@ -247,13 +251,14 @@ body.listing #listMain{animation:lin .45s ease both}
   <div id="cap" role="dialog" aria-modal="false"><button class="x" id="capX" type="button">×</button><div class="tx"><div class="lt" id="capL"></div><div class="nm" id="capN"></div><small id="capS"></small></div><a id="capGo" href="#"></a></div>
  </div>
 </div>
-<section id="outro"><h3 id="oH"></h3><p id="oP"></p><div class="btns" id="oB"></div></section>
+<section id="outro"><h3 id="oH"></h3><p id="oP"></p><div class="btns" id="oB"></div><a class="fme" id="fme1" href="finder-me.html"></a></section>
 
 <main id="listMain">
  <div class="top" id="top"><h1 id="h1"></h1><p id="sub"></p></div>
  <div class="ctrl"><div class="view" role="group"><button data-v="space" aria-pressed="false"></button><button data-v="list" aria-pressed="true"></button></div></div>
  <div class="wchips" id="wchips" role="group"></div>
  <div class="list" id="list"></div>
+ <a class="fme" id="fme2" href="finder-me.html"></a>
 </main>
 
 <script src="test-data.js"></script>
@@ -267,11 +272,11 @@ const RTL=!en,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=en?{h1:'Find your world',sub:'Every Light has its own sky, and every character has a story waiting for you. Pick a star and step into their world.',light:'Light',space:'Space view',list:'List view',go:'Enter their world',none:'No characters yet.',name:'[Name]',line:'[One line about this character]',title:'YouFinder - Youverse',
   hint:'Scroll to start the journey',map:'Map',yours:'Your world',soon:'The characters of this world are coming soon.',pick:'Pick a star to come closer',close:'Close',
   count:n=>n===1?'1 character':n+' characters',ovCount:(w,n)=>w+' worlds · '+n+' characters',
-  oH:'Five worlds, and one Light that is yours.',oP:'If you do not know your Light yet, take the test and we will take you to your world.',oPm:'Your world is waiting for you. You can return to it at any time.',test:'Take the test',back:'Back to your world',toList:'List view',all:'All worlds'}
+  oH:'Five worlds, and one Light that is yours.',oP:'If you do not know your Light yet, take the test and we will take you to your world.',oPm:'Your world is waiting for you. You can return to it at any time.',test:'Take the test',back:'Back to your world',toList:'List view',all:'All worlds',fme:'Are you a YouFinder? Open your dashboard'}
  :{h1:'اعثر على عالمك',sub:'لكل ضوء سماؤه، ولكل شخصية قصة تنتظرك. اختر نجمة وادخل عالمها.',light:'ضوء',space:'عرض الفضاء',list:'عرض القائمة',go:'ادخل عالمه',none:'لا توجد شخصيات بعد.',name:'[الاسم]',line:'[سطر واحد عن الشخصية]',title:'YouFinder - Youverse',
   hint:'مرّر لتبدأ الرحلة',map:'الخريطة',yours:'عالمك',soon:'شخصيات هذا العالم قريباً.',pick:'اختر نجمة لتقترب منها',close:'إغلاق',
   count:n=>n===0?'لا توجد شخصيات بعد':n===1?'شخصية واحدة':n===2?'شخصيتان':n<=10?n+' شخصيات':n+' شخصية',ovCount:(w,n)=>'خمسة عوالم · '+(n<=10?n+' شخصيات':n+' شخصية'),
-  oH:'خمسة عوالم، وضوء واحد هو ضوؤك.',oP:'إن لم تعرف ضوءك بعد، فابدأ الاختبار، وسنأخذك إلى عالمك.',oPm:'عالمك بانتظارك، ويمكنك العودة إليه في أي وقت.',test:'ابدأ الاختبار',back:'عُد إلى عالمك',toList:'عرض القائمة',all:'كل العوالم'};
+  oH:'خمسة عوالم، وضوء واحد هو ضوؤك.',oP:'إن لم تعرف ضوءك بعد، فابدأ الاختبار، وسنأخذك إلى عالمك.',oPm:'عالمك بانتظارك، ويمكنك العودة إليه في أي وقت.',test:'ابدأ الاختبار',back:'عُد إلى عالمك',toList:'عرض القائمة',all:'كل العوالم',fme:'هل أنت يوفايندر؟ ادخل إلى لوحتك'};
 document.title=T.title;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
 
@@ -311,6 +316,7 @@ $('#capX').setAttribute('aria-label',T.close);
 /* shooting stars */
 if(!RM)$('#shoots').innerHTML=[0,1,2,3].map(i=>`<i class="shoot" style="left:${[12,64,38,82][i]}%;top:${[18,10,62,40][i]}%;--r:${[24,152,18,160][i]}deg;--l:${[420,380,360,440][i]}px;--d:${[11,14,17,13][i]}s;--w:${[2,6.5,9,13][i]}s"></i>`).join('');
 /* outro */
+['#fme1','#fme2'].forEach(s=>{const a=$(s);a.textContent=T.fme;a.href='finder-me.html'+(en?'?lang=en':'');});
 $('#oH').textContent=T.oH;$('#oP').textContent=mine?T.oPm:T.oP;
 $('#oB').innerHTML=(mine?`<button class="btn p" type="button" id="oBack">${T.back}</button>`:`<a class="btn p" href="${SH.TEST}${en?'?lang=en':''}">${T.test}</a>`)+`<button class="btn" type="button" data-v="list">${T.toList}</button>`;
 setTimeout(()=>YVLater(stage,en));

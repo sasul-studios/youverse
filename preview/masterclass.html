@@ -159,6 +159,41 @@ html[lang=en] .mini h3{font-size:18px}
 .mini h3 svg{color:var(--c)}
 .mini p{margin:8px 0 0;font-size:14px;line-height:1.8;color:var(--mut)}
 .stars5{color:#F2C86B;letter-spacing:3px;font-size:18px;margin-top:6px}
+/* questions and ratings (client, Dec 2026): live from the database for this YouFinder's masterclass */
+.mini{align-items:start}
+.mini .qa-in{display:inline-block;margin-top:12px;color:var(--c);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.mini .qa-adm{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:#F6C77A;background:rgba(242,169,59,.12);border:1px solid rgba(242,169,59,.3);border-radius:999px;padding:3px 10px}
+.mini textarea{display:block;width:100%;min-height:92px;resize:vertical;border-radius:14px;border:1px solid rgba(234,244,246,.16);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:15px;line-height:1.8;padding:11px 13px}
+.mini textarea:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.mini .qa-f{margin-top:14px}
+.mini .qa-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mini .qa-n{flex:1 1 170px;font-size:12.5px;line-height:1.7;color:var(--mut)}
+.mini .qa-r .btn{height:42px;padding:0 18px;font-size:14.5px}
+.mini .qa-e{margin:8px 0 0;color:#FF9A9A;font-weight:700;font-size:13px}
+.mini .qa-ok{margin:8px 0 0;color:#8EF3C2;font-weight:700;font-size:13px}
+.mini .qa-l{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.mini h4{margin:0;font-size:15px;color:#fff}
+.mini .qa-q{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:8px}
+.mini .qa-q>p{margin:0;color:var(--txt);font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mini .qa-a{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 26%,transparent)}
+.mini .qa-a small{display:block;font-size:12px;font-weight:800;color:var(--c)}
+.mini .qa-a p{margin:4px 0 0;color:var(--txt);white-space:pre-wrap;overflow-wrap:anywhere}
+.mini .qa-w{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.mini .qa-avg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mini .qa-avg b{font:700 34px/1 Lora,serif;color:#fff}
+.mini .qa-avg .qa-c{font-size:13px;color:var(--mut)}
+.qs{display:inline-flex;gap:2px;color:#F2C86B}.qs svg{width:16px;height:16px}.qs .off{color:rgba(255,255,255,.2)}
+.mini .qa-cm{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mini .qa-cm li{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.mini .qa-cm .qs svg{width:13px;height:13px}
+.mini .qa-cm p{margin:4px 0 0;font-size:13.5px;color:var(--txt);overflow-wrap:anywhere}
+.mini .qa-rf{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.mini .qa-st{display:flex;gap:4px;margin:10px 0 12px}
+.mini .qa-st button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:rgba(255,255,255,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mini .qa-st button svg{width:22px;height:22px}
+.mini .qa-st button.on{color:#F2C86B;border-color:rgba(242,200,107,.45);background:rgba(242,200,107,.1)}
+.mini .qa-me{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--txt)}
+.mini .qa-lnk{border:0;background:none;color:var(--c);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
 
 /* others in the same world */
 .faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:26px 16px}
@@ -249,7 +284,15 @@ const T=en?{title:'YouFinder - Youverse',root:'YouFinder',light:'Light',name:'[N
   lH:'What will you learn?',learn:['[First point]','[Second point]','[Third point]','[Fourth point]'],
   sH:'My story',sP:'[Their story: where they started and how they found their path]',steps:[['The start','[A line about the start]'],['The turning point','[A line about the turning point]'],['Today','[A line about today]']],
   cP:'It is issued automatically when you finish the chapters and pass the short quiz, and you can share it or download it.',
-  askH:'Ask the YouFinder',askP:'Send your question after you join, and the answer reaches your email.',rateH:'Ratings',rateP:'Ratings appear after the first learners.',
+  askH:'Ask the YouFinder',askP:'Send your question after you join, and the YouFinder\'s reply appears here on this page.',rateH:'Ratings',rateP:'Ratings appear after the first learners.',
+  qPh:'Write your question to the YouFinder…',qSend:'Send question',qNote:'The YouFinder sees your question and your first name only. No phone numbers, emails or links, please.',
+  qMine:'Your questions',qWait:'Waiting for the YouFinder\'s reply',qReply:'The YouFinder\'s reply',qSent:'Your question was sent. The reply will appear here.',
+  signIn:'Joined already? Sign in',adm:'Admin view: for testing',
+  eContact:'Please remove phone numbers, emails and links.',eLen:'Write a question of 3 to 600 characters.',eMany:'You reached 5 questions today. Please try again tomorrow.',
+  eJoin:'Join the masterclass first to ask the YouFinder.',eBlock:'This account cannot send. Please contact us.',eAny:'Could not send. Please try again.',
+  rCount:n=>n+(n===1?' rating':' ratings'),rRate:'Rate the masterclass',rYour:'Your rating',rEdit:'Edit',rCm:'A comment (optional)',rSave:'Save rating',
+  rNote:'Visitors see your comment without your name.',rSaved:'Thank you, your rating is saved.',eStars:'Choose the number of stars.',eCm:'A comment has up to 400 characters, with no phone numbers, emails or links.',
+  starL:n=>n+' of 5',
   moreH:w=>'More YouFinders in '+w,back:w=>'Back to '+w,none:'No other characters in this world yet.',
   vSoon:'The intro video is added when the masterclass content arrives.',pSoon:'Joining opens soon, once payment is switched on.',
   F:[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','help.html?lang=en']],cr:'© 2026 Youverse · C.R. No. 258110'}
@@ -263,7 +306,15 @@ const T=en?{title:'YouFinder - Youverse',root:'YouFinder',light:'Light',name:'[N
   lH:'ماذا ستتعلم؟',learn:['[النقطة الأولى]','[النقطة الثانية]','[النقطة الثالثة]','[النقطة الرابعة]'],
   sH:'قصتي',sP:'[قصة الشخصية: من أين بدأت، وكيف وجدت طريقها]',steps:[['البداية','[سطر عن البداية]'],['نقطة التحوّل','[سطر عن نقطة التحوّل]'],['اليوم','[سطر عن اليوم]']],
   cP:'تصدر تلقائياً بعد إنهاء الفصول واجتياز الاختبار القصير، ويمكنك مشاركتها أو تحميلها.',
-  askH:'اسأل اليوفايندر',askP:'أرسل سؤالك بعد الاشتراك، ويصلك الرد على بريدك.',rateH:'تقييم المشتركين',rateP:'يظهر التقييم بعد أول المشتركين.',
+  askH:'اسأل اليوفايندر',askP:'أرسل سؤالك بعد الاشتراك، ويظهر رد اليوفايندر هنا في صفحته.',rateH:'تقييم المشتركين',rateP:'يظهر التقييم بعد أول المشتركين.',
+  qPh:'اكتب سؤالك لليوفايندر…',qSend:'أرسل السؤال',qNote:'يرى اليوفايندر سؤالك واسمك الأول فقط. من فضلك لا تضع رقم هاتف أو بريداً أو روابط.',
+  qMine:'أسئلتك',qWait:'بانتظار رد اليوفايندر',qReply:'رد اليوفايندر',qSent:'وصل سؤالك، وسيظهر الرد هنا.',
+  signIn:'لديك اشتراك؟ سجّل دخولك',adm:'عرض المدير: للتجربة',
+  eContact:'من فضلك احذف أرقام الهواتف والبريد والروابط.',eLen:'اكتب سؤالاً من 3 إلى 600 حرف.',eMany:'وصلت إلى 5 أسئلة اليوم، حاول غداً.',
+  eJoin:'اشترك في الماستركلاس أولاً لتسأل اليوفايندر.',eBlock:'لا يمكن لهذا الحساب الإرسال، تواصل معنا.',eAny:'تعذّر الإرسال، حاول مرة أخرى.',
+  rCount:n=>n===1?'تقييم واحد':n===2?'تقييمان':n+' '+(n<11?'تقييمات':'تقييماً'),rRate:'قيّم الماستركلاس',rYour:'تقييمك',rEdit:'تعديل',rCm:'تعليق (اختياري)',rSave:'احفظ التقييم',
+  rNote:'يظهر تعليقك للزوار دون اسمك.',rSaved:'شكراً، حُفظ تقييمك.',eStars:'اختر عدد النجوم.',eCm:'التعليق حتى 400 حرف، ومن دون أرقام هواتف أو بريد أو روابط.',
+  starL:n=>n+' من 5',
   moreH:w=>'يوفايندرز آخرون في '+w,back:w=>'عُد إلى '+w,none:'لا توجد شخصيات أخرى في هذا العالم بعد.',
   vSoon:'يُضاف الفيديو التعريفي عند وصول محتوى الماستركلاس.',pSoon:'يُفتح الاشتراك قريباً عند تفعيل الدفع.',
   F:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','help.html']],cr:'© 2026 Youverse · السجل التجاري: 258110'};
@@ -354,7 +405,7 @@ $('#app').innerHTML=`
 
 <section class="sec" id="cert"><div class="wrap"><div class="certw">
  <div class="eyebrow">${ic('award',17)}${T.stats[3][1]}</div><p class="lead">${T.cP}</p>
- <div class="mini"><div class="glass"><h3>${ic('chat',20)}${T.askH}</h3><p>${T.askP}</p></div><div class="glass"><h3>${ic('sparkle',20)}${T.rateH}</h3><div class="stars5" aria-hidden="true">★★★★★</div><p>${T.rateP}</p></div></div>
+ <div class="mini"><div class="glass" id="askC"><h3>${ic('chat',20)}${T.askH}</h3><p>${T.askP}</p></div><div class="glass" id="rateC"><h3>${ic('sparkle',20)}${T.rateH}</h3><div class="stars5" aria-hidden="true">★★★★★</div><p>${T.rateP}</p></div></div>
 </div></div></section>
 
 <section class="sec" id="more"><div class="wrap">
@@ -393,6 +444,79 @@ const signedIn=(()=>{try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwa
 document.addEventListener('click',e=>{if(!e.target.closest('[data-buy]'))return;
  if(!signedIn){location.href='account.html?mode=signup&next='+encodeURIComponent('masterclass.html?w='+k+'&i='+i+(en?'&lang=en':''))+(en?'&lang=en':'');return;}
  toast(T.pSoon);});
+
+/* questions and ratings (client, Dec 2026). This YouFinder's masterclass in the database is the published one in world k
+   whose order (set in the admin dashboard) is i+1. Everyone sees the average and the latest comments, without names.
+   A student who joined it asks the YouFinder here, sees the replies to their own questions only, and rates it.
+   supabase-js loads only for signed-in visitors, after the page is drawn. ?demo=1&qa=student|visitor previews with sample data. */
+const SBU='https://bhcvhdyutwanorlpesnu.supabase.co',SBK='sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm';   /* publishable key: safe in the page; access is enforced by the database */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></svg>';
+const qs=v=>'<span class="qs" role="img" aria-label="'+T.starL(Math.round(v))+'">'+[1,2,3,4,5].map(n=>n<=Math.round(v)?STAR:STAR.replace('<svg','<svg class="off"')).join('')+'</span>';
+const CONTACT=/https?:\/\/|www\.|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|(^|\s)@[\w.]{3,}|\+?[0-9٠-٩۰-۹]([ ()\-]?[0-9٠-٩۰-۹]){7,}/i;
+const QA={id:null,pub:null,can:false,admin:false,mine:[],rate:null,editR:false},QDEMO=Q.get('demo')==='1'&&Q.get('qa');
+let SB=null;
+const loginHref='account.html?mode=login&next='+encodeURIComponent('masterclass.html?w='+k+'&i='+i+(en?'&lang=en':''))+(en?'&lang=en':'');
+function drawAsk(){const el=$('#askC');if(!el)return;let h=`<h3>${ic('chat',20)}${T.askH}</h3>`;
+ if(!QA.can){el.innerHTML=h+`<p>${T.askP}</p>`+(QA.id&&!signedIn?`<a class="qa-in" href="${loginHref}">${T.signIn}</a>`:'');return;}
+ h+=(QA.admin?`<span class="qa-adm">${T.adm}</span>`:'')+`<form class="qa-f" id="qaF" novalidate><textarea maxlength="600" placeholder="${T.qPh}" aria-label="${T.qPh}"></textarea>
+  <div class="qa-r"><span class="qa-n">${T.qNote}</span><button class="btn p" type="submit">${T.qSend}</button></div><p class="qa-e" role="alert" hidden></p></form>`;
+ if(QA.mine.length)h+=`<div class="qa-l"><h4>${T.qMine}</h4>${QA.mine.map(q=>`<div class="qa-q"><p>${esc(q.body)}</p>${q.status==='answered'&&q.answer?`<div class="qa-a"><small>${T.qReply}</small><p>${esc(q.answer)}</p></div>`:`<span class="qa-w">${ic('clock',14)}${T.qWait}</span>`}</div>`).join('')}</div>`;
+ el.innerHTML=h;
+ const f=$('#qaF'),ta=f.querySelector('textarea'),er=f.querySelector('.qa-e'),bt=f.querySelector('button');
+ ta.addEventListener('input',()=>{er.hidden=true;});
+ f.onsubmit=async e=>{e.preventDefault();const t=ta.value.trim();er.className='qa-e';er.hidden=true;
+  const no=m=>{er.textContent=m;er.hidden=false;};
+  if(t.length<3)return no(T.eLen);if(CONTACT.test(t))return no(T.eContact);
+  bt.disabled=true;
+  if(QDEMO){QA.mine.unshift({id:'d'+Date.now(),body:t,status:'open',created_at:new Date().toISOString()});drawAsk();return sent();}
+  const {error}=await SB.rpc('ask_question',{p_masterclass:QA.id,p_body:t});bt.disabled=false;
+  if(error){const m=error.message||'';return no(/no_contact_details/.test(m)?T.eContact:/question_length/.test(m)?T.eLen:/too_many/.test(m)?T.eMany:/join_first/.test(m)?T.eJoin:/blocked/.test(m)?T.eBlock:T.eAny);}
+  await loadMine();drawAsk();sent();};
+ function sent(){const x=$('#qaF .qa-e');if(x){x.className='qa-ok';x.textContent=T.qSent;x.hidden=false;}}}
+function drawRate(){const el=$('#rateC');if(!el)return;const P=QA.pub,n=P?+P.rating_count||0:0;let h=`<h3>${ic('sparkle',20)}${T.rateH}</h3>`;
+ if(n){h+=`<div class="qa-avg"><b>${(+P.rating_avg).toFixed(1)}</b>${qs(+P.rating_avg)}<span class="qa-c">${T.rCount(n)}</span></div>`;
+  const cm=(P.comments||[]).filter(c=>c.comment).slice(0,3);if(cm.length)h+=`<ul class="qa-cm">${cm.map(c=>`<li>${qs(c.stars)}<p>${esc(c.comment)}</p></li>`).join('')}</ul>`;}
+ else h+=`<div class="stars5" aria-hidden="true">★★★★★</div><p>${T.rateP}</p>`;
+ if(QA.can){const R=QA.rate;
+  if(R&&!QA.editR)h+=`<div class="qa-me"><span>${T.rYour}</span>${qs(R.stars)}<button type="button" class="qa-lnk" id="qaRe">${T.rEdit}</button></div>`;
+  else h+=`<form class="qa-rf" id="qaR" novalidate><h4>${T.rRate}</h4><div class="qa-st" role="radiogroup" aria-label="${T.rRate}">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" data-s="${n}" aria-label="${T.starL(n)}" aria-checked="false">${STAR}</button>`).join('')}</div>
+   <textarea maxlength="400" placeholder="${T.rCm}" aria-label="${T.rCm}">${esc(R&&R.comment||'')}</textarea>
+   <div class="qa-r"><span class="qa-n">${T.rNote}</span><button class="btn p" type="submit">${T.rSave}</button></div><p class="qa-e" role="alert" hidden></p></form>`;}
+ el.innerHTML=h;
+ const re=$('#qaRe');if(re)re.onclick=()=>{QA.editR=true;drawRate();};
+ const f=$('#qaR');if(!f)return;let st=QA.rate?QA.rate.stars:0;
+ const bs=[...f.querySelectorAll('[data-s]')],paint=()=>bs.forEach(b=>{const on=+b.dataset.s<=st;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.s===st);});
+ bs.forEach(b=>b.onclick=()=>{st=+b.dataset.s;paint();f.querySelector('.qa-e').hidden=true;});paint();
+ f.onsubmit=async e=>{e.preventDefault();const er=f.querySelector('.qa-e'),bt=f.querySelector('button[type=submit]'),c=f.querySelector('textarea').value.trim();
+  const no=m=>{er.textContent=m;er.hidden=false;};
+  if(!st)return no(T.eStars);if(c&&CONTACT.test(c))return no(T.eCm);
+  bt.disabled=true;
+  if(QDEMO){QA.rate={stars:st,comment:c||null};QA.editR=false;drawRate();return toast(T.rSaved);}
+  const {error}=await SB.rpc('rate_masterclass',{p_masterclass:QA.id,p_stars:st,p_comment:c||null});bt.disabled=false;
+  if(error){const m=error.message||'';return no(/no_contact_details|comment_length/.test(m)?T.eCm:/join_first/.test(m)?T.eJoin:/blocked/.test(m)?T.eBlock:T.eAny);}
+  QA.rate={stars:st,comment:c||null};QA.editR=false;await loadPub();drawRate();toast(T.rSaved);};}
+async function loadPub(){try{const r=await fetch(SBU+'/rest/v1/rpc/mc_public',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({p_masterclass:QA.id})});QA.pub=r.ok?await r.json():null;}catch(e){}}
+async function loadMine(){const r=await SB.from('mc_questions').select('id,body,answer,status,created_at').eq('masterclass_id',QA.id).eq('user_id',QA.uid).neq('status','hidden').order('created_at',{ascending:false}).limit(20);QA.mine=r.data||[];}
+const loadSB=()=>new Promise((ok,no)=>{const mk=()=>window.supabase.createClient(SBU,SBK);if(window.supabase)return ok(mk());
+ const sc=document.createElement('script');sc.src='vendor/supabase-2.45.4.js';sc.onload=()=>ok(mk());sc.onerror=no;document.head.appendChild(sc);});
+async function qaInit(){
+ if(QDEMO){const d=x=>new Date(Date.now()-x*864e5).toISOString();QA.id='demo';
+  QA.pub={rating_avg:4.6,rating_count:23,comments:[{stars:5,comment:en?'Clear and practical. I finished it in a week.':'واضح وعملي، وأنهيته خلال أسبوع.'},{stars:4,comment:en?'I loved the chapters, I wish there were more examples.':'أحببت الفصول، وأتمنى أمثلة أكثر.'},{stars:5,comment:en?'It helped me choose my first project.':'ساعدني على اختيار مشروعي الأول.'}]};
+  if(Q.get('qa')==='student'){QA.can=true;QA.mine=[{id:'q1',body:en?'How do I pick the first idea when I have several?':'عندي أكثر من فكرة، كيف أختار الفكرة التي أبدأ بها؟',status:'answered',answer:en?'Start with the idea you can test this week, then build on what you learn.':'ابدأ بالفكرة التي تستطيع تجربتها هذا الأسبوع، ثم ابنِ على ما تتعلمه.',created_at:d(3)},
+   {id:'q2',body:en?'Is cardboard fine for the first prototype?':'هل يصلح الكرتون للنموذج الأول؟',status:'open',created_at:d(1)}];}
+  drawAsk();drawRate();return;}
+ try{
+  const r=await fetch(SBU+'/rest/v1/masterclasses?select=id&status=eq.published&world=eq.'+k+'&sort=eq.'+(i+1)+'&order=created_at.asc&limit=1',{headers:{apikey:SBK}});
+  const a=r.ok?await r.json():[];QA.id=a[0]&&a[0].id;if(!QA.id)return;
+  await loadPub();drawRate();drawAsk();if(!signedIn)return;
+  SB=await loadSB();const {data}=await SB.auth.getSession();const u=data&&data.session&&data.session.user;if(!u)return;QA.uid=u.id;
+  const [en_,pr,rt]=await Promise.all([SB.from('enrollments').select('masterclass_id').eq('masterclass_id',QA.id).eq('user_id',u.id).limit(1),
+   SB.from('profiles').select('role').eq('id',u.id).maybeSingle(),SB.from('mc_ratings').select('stars,comment').eq('masterclass_id',QA.id).eq('user_id',u.id).maybeSingle()]);
+  QA.admin=!!(pr.data&&pr.data.role==='admin');QA.can=!!(en_.data&&en_.data.length)||QA.admin;if(!QA.can)return;
+  QA.rate=rt.data||null;await loadMine();drawAsk();drawRate();
+ }catch(e){}}
+if('requestIdleCallback' in window)requestIdleCallback(qaInit,{timeout:1500});else setTimeout(qaInit,300);
 </script>
 <script src="yv-auth.js"></script>
 </body>

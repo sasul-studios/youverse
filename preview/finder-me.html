@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Youverse · لوحة اليوفايندر</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="img/logo-light.webp">
+<script>window.YV_LOGO='img/logo-light.webp';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* «أنا يوفايندر» (client, Dec 2026): the YouFinder's own dashboard - their numbers, their learners' questions (replied from here) and ratings.
+   Data comes only through the database functions my_finder, finder_stats, finder_questions, finder_ratings and answer_question,
+   which return the signed-in YouFinder's own masterclasses and the askers' first names only. ?demo=1 shows sample data. */
+:root{--ink:#F1F8FA;--ink2:rgba(241,248,250,.82);--mut:rgba(241,248,250,.6);--line:rgba(255,255,255,.1);--teal:#8FEFF2;--glass:rgba(255,255,255,.055);--lc:#5CE1E6}
+*{box-sizing:border-box}
+html{background:#282066}
+body{margin:0;background:transparent;color:var(--ink);font-family:Almarai,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:Almarai,system-ui,sans-serif}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+.serif{font-family:Amiri,serif}html[lang=en] .serif{font-family:Lora,serif}
+.ld{color:var(--mut);text-align:center;padding:80px 0}
+/* hero */
+.hero{display:flex;align-items:center;gap:20px;margin:6px 0 30px}
+.hero .pl{width:84px;height:84px;flex:none;border-radius:50%;filter:drop-shadow(0 10px 28px color-mix(in srgb,var(--lc) 45%,transparent))}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--lc);letter-spacing:.2px;margin:0 0 10px}
+.hero h1{margin:0;font-size:clamp(30px,4.6vw,44px);line-height:1.4;font-weight:700}
+.hero p{margin:10px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.8}
+.wchip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--glass);border:1px solid color-mix(in srgb,var(--lc) 45%,transparent);font-size:13.5px;font-weight:700;color:var(--ink2)}
+.wchip img{width:22px;height:22px}
+/* cards */
+.c{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.sec{margin-top:26px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.sh h2{margin:0;font-size:22px;font-weight:700;line-height:1.5}
+.sh small{color:var(--mut);font-size:13px}
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.st{padding:18px 16px}
+.st i{display:flex;width:34px;height:34px;border-radius:11px;align-items:center;justify-content:center;background:color-mix(in srgb,var(--lc) 16%,transparent);color:var(--lc);margin-bottom:12px}
+.st b{display:block;font-size:28px;font-weight:800;line-height:1.1;font-family:Lora,serif;font-variant-numeric:lining-nums}
+.st span{display:block;margin-top:8px;color:var(--mut);font-size:13px;line-height:1.5}
+/* masterclasses */
+.mcl{display:flex;flex-direction:column;gap:10px}
+.mcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:16px 18px}
+.mcr h3{margin:0;font-size:16px;font-weight:700;line-height:1.6}
+.mcr .tg{display:inline-block;margin-inline-start:8px;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;vertical-align:2px}
+.tg.pub{background:rgba(94,224,160,.14);color:#8EF3C2}.tg.dr{background:rgba(255,255,255,.08);color:var(--mut)}
+.mcr .nums{display:flex;gap:18px;color:var(--ink2);font-size:13.5px;flex-wrap:wrap}
+.mcr .nums b{color:var(--ink);font-weight:800}
+.bar{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--lc)}
+.empty{color:var(--ink2);line-height:1.9;font-size:15px}
+.empty b{color:var(--ink)}
+/* questions */
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;color:var(--mut);font:700 13.5px Almarai,sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.12);color:#fff}
+.seg em{font-style:normal;display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:color-mix(in srgb,var(--lc) 26%,transparent);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.ql{display:flex;flex-direction:column;gap:12px}
+.q{padding:18px 20px}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(92,225,230,.16);color:var(--teal);font-weight:800;font-size:14px;flex:none}
+.qh b{font-size:14.5px}
+.qh .dt{color:var(--mut);font-size:12.5px}
+.qh .mt{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.07);border-radius:999px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qb{margin:0;font-size:16px;line-height:1.9;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.ans{margin-top:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--lc) 10%,transparent);border:1px solid color-mix(in srgb,var(--lc) 28%,transparent)}
+.ans small{display:block;font-size:12px;font-weight:800;color:var(--lc);margin-bottom:6px}
+.ans p{margin:0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.rf{margin-top:14px}
+.rf textarea{width:100%;min-height:96px;resize:vertical;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:15px/1.8 Almarai,sans-serif;padding:12px 14px}
+.rf textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(92,225,230,.18)}
+.rr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.rr .nt{flex:1 1 220px;color:var(--mut);font-size:12.5px;line-height:1.7}
+.rr .cnt{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:13px;border:1px solid rgba(255,255,255,.45);cursor:pointer;text-decoration:none;
+ font:800 15px Almarai,sans-serif;color:#03343A;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1) 46%,rgba(255,255,255,0) 54%),linear-gradient(180deg,#9DF0F3,#5CE1E6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px -12px rgba(92,225,230,.7)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.gl{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.lnk{border:0;background:none;color:var(--teal);font:700 13.5px Almarai,sans-serif;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:4px}
+.err{color:#FF8A8A;font-size:13px;font-weight:700;margin:8px 0 0}
+.ok{color:#8EF3C2;font-size:13px;font-weight:700;margin:8px 0 0}
+/* ratings */
+.rt{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.ravg{text-align:center;padding:24px 16px}
+.ravg b{display:block;font:700 46px Lora,serif;line-height:1}
+.stars{display:inline-flex;gap:3px;color:#F6C77A;margin-top:8px}.stars svg{width:18px;height:18px}
+.stars .off{color:rgba(255,255,255,.2)}
+.ravg .stars{margin-top:10px}.ravg .cn{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+.rl{display:flex;flex-direction:column;gap:10px}
+.ri{padding:14px 18px}
+.ri .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ri .rh b{font-size:14px}.ri .rh .dt{color:var(--mut);font-size:12px}
+.ri p{margin:8px 0 0;line-height:1.8;color:var(--ink2);overflow-wrap:anywhere}
+/* locked */
+.lock{max-width:640px;margin:20px auto 0;text-align:center;padding:34px 28px}
+.lock .li{width:64px;height:64px;border-radius:20px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:rgba(92,225,230,.14);color:var(--teal)}
+.lock h1{margin:0;font-size:30px;line-height:1.5}
+.lock p{color:var(--ink2);line-height:1.9;margin:12px 0 0}
+.lock ul{list-style:none;padding:0;margin:20px auto 22px;display:flex;flex-direction:column;gap:10px;text-align:start;max-width:440px}
+.lock li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.lock li svg{flex:none;color:var(--teal)}
+.lock .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lock small{display:block;color:var(--mut);margin-top:16px;line-height:1.8}
+.demo{display:inline-block;margin:0 0 14px;font-size:12px;font-weight:800;color:#F6C77A;background:rgba(242,169,59,.12);border:1px solid rgba(242,169,59,.3);border-radius:999px;padding:4px 12px}
+/* footer, as on the home and help pages */
+.yf{background:#0A0B20;border-top:1px solid rgba(255,255,255,.06);color:#CFE7EA;padding:20px 0}
+.yf .fw{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;gap:10px}
+.yf img{width:96px;height:auto}
+.yf nav{display:flex;gap:22px;flex-wrap:wrap}.yf nav a{color:#CFE7EA;text-decoration:none;font-size:14px}
+.yf small{color:#9FC3C8;font-size:13px}
+@media (max-width:899px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .st:last-child{grid-column:1/-1}
+ .rt{grid-template-columns:1fr}
+ .hero{align-items:flex-start}.hero .pl{width:64px;height:64px}
+}
+@media (max-width:520px){.w{padding:22px 16px 56px}.c{border-radius:20px}.q{padding:16px}.sh h2{font-size:20px}.mcr{grid-template-columns:1fr}.qh .mt{margin-inline-start:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="yv-sky.js"></script>
+<div id="yv-shell" data-page="finder"></div>
+<main class="w"><div id="app"><p class="ld">…</p></div></main>
+<footer class="yf" id="yf"></footer>
+<script src="yv-icons.js"></script>
+<script src="vendor/supabase-2.45.4.js"></script>
+<script src="yv-shell.js"></script>
+<script src="yv-auth.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),EN=Q.get('lang')==='en',LQ=EN?'?lang=en':'',DEMO=Q.get('demo');
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+const SB=window.supabase?window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm'):null;   /* publishable key: safe in the page; access is enforced by the database */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=(n,s=18,c)=>window.YVI?YVI(n,s,c||'currentColor'):'';
+const LC={H:'#7FB2FF',F:'#F2A93B',O:'#5CE1E6',S:'#F08BB4',C:'#A99BFF'};
+const WN={ar:{H:'عالم المؤسسين',F:'عالم الصنّاع',O:'عالم التأثير',S:'عالم المبدعين',C:'عالم الاكتشاف'},en:{H:'The Founders World',F:'The Makers World',O:'The Influence World',S:'The Creators World',C:'The Discovery World'}};
+const T=EN?{title:'Youverse · YouFinder dashboard',kick:'YouFinder dashboard',hi:n=>'Welcome, '+n,lead:'Your learners, their questions and their ratings, in one place.',
+  sSub:'Learners',sNew:'New in the last 30 days',sDone:'Finished the masterclass',sAvg:'Average progress',sRate:'Rating',noRate:'No ratings yet',
+  mcH:'Your masterclasses',pub:'Published',dr:'Draft',subs:'learners',done:'finished',prog:'average progress',
+  noMc:'<b>No masterclass is linked to you yet.</b> The Youverse team links your masterclass from the admin dashboard, then your numbers appear here.',
+  qH:'Learners\' questions',qOpen:'Waiting for your reply',qDone:'Replied',noOpen:'No questions are waiting for you. New ones appear here.',noDone:'You have not replied to any question yet.',
+  learner:'A learner',yourReply:'Your reply',edit:'Edit your reply',ph:'Write your reply…',send:'Send reply',save:'Save reply',cancel:'Cancel',
+  note:'Your reply is shown to this learner on your page. No phone numbers, emails or links, please.',
+  sent:'Reply sent.',eContact:'A reply cannot include a phone number, an email or a link.',eLen:'The reply is too short or too long.',eAny:'Could not send. Please try again.',
+  rH:'Learners\' ratings',rOf:n=>n+(n===1?' rating':' ratings'),noR:'Ratings appear here after your first learners.',
+  lockH:'YouFinder dashboard',lockP:'This dashboard is for the YouFinders of Youverse, and opens only for its owner after signing in.',
+  lockL:['How many learners joined your masterclass, and who finished it','Your learners\' questions, and your replies from here','Your learners\' ratings'],
+  lockIn:'YouFinder sign-in',lockNote:'The Youverse team links your account to your YouFinder file. Not linked yet?',contact:'Contact us',
+  userH:'This account is not linked to a YouFinder',userP:'If you are a YouFinder, send the email of this account to the Youverse team, and they will link it to your file.',other:'Sign in with another account',
+  pendH:'Your file is waiting for approval',pendP:'Your account is linked to your YouFinder file. The dashboard opens once the Youverse team approves the file.',
+  demo:'Preview with sample data',months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  F:[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','help.html?lang=en#contact']],copy:'© 2026 Youverse · C.R. No. 258110'}
+ :{title:'Youverse · لوحة اليوفايندر',kick:'لوحة اليوفايندر',hi:n=>'أهلاً، '+n,lead:'مشتركوك وأسئلتهم وتقييماتهم في مكان واحد.',
+  sSub:'المشتركون',sNew:'جدد في آخر 30 يوماً',sDone:'أكملوا الماستركلاس',sAvg:'متوسط التقدّم',sRate:'التقييم',noRate:'لا تقييمات بعد',
+  mcH:'ماستركلاساتك',pub:'منشور',dr:'مسودة',subs:'مشترك',done:'أكملوا',prog:'متوسط التقدّم',
+  noMc:'<b>لم يُربط بك ماستركلاس بعد.</b> يربط فريق Youverse ماستركلاسك من لوحة التحكم، ثم تظهر أرقامك هنا.',
+  qH:'أسئلة المشتركين',qOpen:'بانتظار ردك',qDone:'تم الرد',noOpen:'لا توجد أسئلة بانتظارك. تظهر الأسئلة الجديدة هنا.',noDone:'لم ترد على أي سؤال بعد.',
+  learner:'مشترك',yourReply:'ردك',edit:'عدّل ردك',ph:'اكتب ردك…',send:'أرسل الرد',save:'احفظ الرد',cancel:'إلغاء',
+  note:'يظهر ردك لصاحب السؤال في صفحتك. من فضلك لا تضع رقم هاتف أو بريداً أو روابط.',
+  sent:'تم إرسال الرد.',eContact:'لا يمكن أن يحتوي الرد على رقم هاتف أو بريد أو رابط.',eLen:'الرد قصير جداً أو طويل جداً.',eAny:'تعذّر الإرسال، حاول مرة أخرى.',
+  rH:'تقييمات المشتركين',rOf:n=>n===1?'تقييم واحد':n===2?'تقييمان':n+' '+(n<11?'تقييمات':'تقييماً'),noR:'تظهر التقييمات هنا بعد أول مشتركيك.',
+  lockH:'لوحة اليوفايندر',lockP:'هذه اللوحة لليوفايندرز في Youverse، ولا تُفتح إلا لصاحبها بعد تسجيل الدخول.',
+  lockL:['عدد المشتركين في ماستركلاسك ومن أكمله','أسئلة مشتركيك، وترد عليها من هنا','تقييمات مشتركيك'],
+  lockIn:'تسجيل دخول اليوفايندر',lockNote:'يربط فريق Youverse حسابك بملفك كيوفايندر. لم يُربط بعد؟',contact:'تواصل معنا',
+  userH:'هذا الحساب غير مرتبط بيوفايندر',userP:'إذا كنت يوفايندر، أرسل بريد هذا الحساب إلى فريق Youverse ليربطه بملفك.',other:'الدخول بحساب آخر',
+  pendH:'ملفك بانتظار الاعتماد',pendP:'حسابك مرتبط بملفك كيوفايندر، وتُفتح اللوحة بعد أن يعتمد فريق Youverse الملف.',
+  demo:'معاينة ببيانات تجريبية',months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+  F:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','help.html#contact']],copy:'© 2026 Youverse · السجل التجاري: 258110'};
+document.title=T.title;
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></svg>';
+const stars=n=>'<span class="stars" aria-label="'+n+'/5">'+[1,2,3,4,5].map(i=>i<=Math.round(n)?STAR:STAR.replace('<svg','<svg class="off"')).join('')+'</span>';
+const fmtD=d=>{const x=new Date(d);return x.getDate()+' '+T.months[x.getMonth()]+' '+x.getFullYear();};
+const num=n=>String(n??0);
+
+let ST='load',ME=null,MC=[],QS=[],RT=[],TAB='open';
+/* sample data, only for ?demo=1 (never linked from the site) */
+function demo(){const d=(n)=>new Date(Date.now()-n*864e5).toISOString();
+ ME={name:EN?'Noura Al-Salem':'نورة السالم',light:'F'};
+ MC=[{masterclass_id:'m1',title_ar:'فن البداية: من الفكرة إلى أول نموذج',title_en:'The art of starting: from idea to first prototype',status:'published',subscribers:128,new_30d:23,completed:41,avg_progress:62,open_questions:2,answered_questions:3,rating_avg:4.7,rating_count:36},
+     {masterclass_id:'m2',title_ar:'اصنعها بيدك: ورشة النموذج الأول',title_en:'Make it by hand: the first-prototype workshop',status:'draft',subscribers:0,new_30d:0,completed:0,avg_progress:0,open_questions:0,answered_questions:0,rating_avg:null,rating_count:0}];
+ QS=[{id:'q1',masterclass_id:'m1',title_ar:MC[0].title_ar,title_en:MC[0].title_en,asker:EN?'Sara':'سارة',body:EN?'How do I pick the first idea to work on when I have several?':'عندي أكثر من فكرة، كيف أختار الفكرة اللي أبدأ فيها؟',answer:null,status:'open',created_at:d(1)},
+     {id:'q2',masterclass_id:'m1',title_ar:MC[0].title_ar,title_en:MC[0].title_en,asker:EN?'Fahad':'فهد',body:EN?'Is it fine to build the first prototype from cardboard?':'هل يصلح أن أبني النموذج الأول من الكرتون؟',answer:null,status:'open',created_at:d(2)},
+     {id:'q3',masterclass_id:'m1',title_ar:MC[0].title_ar,title_en:MC[0].title_en,asker:EN?'Maryam':'مريم',body:EN?'Chapter three was great. What should I read next?':'الفصل الثالث كان رائعاً، ماذا أقرأ بعده؟',answer:EN?'Start with the notes at the end of chapter four, then try the small project in chapter five.':'ابدئي بالملاحظات في آخر الفصل الرابع، ثم جرّبي المشروع الصغير في الفصل الخامس.',status:'answered',created_at:d(5),answered_at:d(4)}];
+ RT=[{stars:5,comment:EN?'Clear, practical and kind. I built my first prototype in a week.':'واضح وعملي، وبنيت أول نموذج لي خلال أسبوع.',asker:EN?'Hessa':'حصة',updated_at:d(3)},
+     {stars:4,comment:EN?'Loved the chapters, I wish there were more examples.':'أحببت الفصول، وأتمنى أمثلة أكثر.',asker:EN?'Ali':'علي',updated_at:d(6)},
+     {stars:5,comment:null,asker:EN?'Noor':'نور',updated_at:d(9)}];
+}
+async function boot(){
+ if(DEMO){if(DEMO==='guest'||DEMO==='user'||DEMO==='pending')ST=DEMO;else{demo();ST='finder';}return render();}
+ if(!SB){ST='guest';return render();}
+ try{const {data}=await SB.auth.getSession();if(!data||!data.session){ST='guest';return render();}
+  const r=await SB.rpc('my_finder');const row=r.data&&r.data[0];
+  if(!r.error)try{localStorage.setItem('yvF:'+data.session.user.id,row?'1':'0|'+Date.now());}catch(e){}   /* the header menu shows the dashboard to YouFinders */
+  if(r.error||!row){ST='user';return render();}
+  if(!row.approved){ST='pending';return render();}
+  ME=row;ST='finder';await load();}catch(e){ST='guest';}
+ render();}
+async function load(){const [s,q,r]=await Promise.all([SB.rpc('finder_stats'),SB.rpc('finder_questions'),SB.rpc('finder_ratings')]);
+ MC=s.data||[];QS=q.data||[];RT=r.data||[];}
+
+function lockV(h,p,body){return `<div class="c lock">${DEMO?`<span class="demo">${T.demo}</span>`:''}<div class="li">${ic('lock',30)}</div><h1 class="serif">${h}</h1><p>${p}</p>${body||''}</div>`;}
+function render(){const A=$('#app');
+ if(ST==='load'){A.innerHTML='<p class="ld">…</p>';return;}
+ const NEXT='finder-me.html'+LQ,login='account.html?mode=login'+(EN?'&lang=en':'')+'&next='+encodeURIComponent(NEXT);
+ if(ST==='guest'){A.innerHTML=lockV(T.lockH,T.lockP,`<ul>${T.lockL.map((l,i)=>`<li>${ic(['users','chat','award'][i],20)}<span>${l}</span></li>`).join('')}</ul>
+   <div class="acts"><a class="btn" href="${login}">${T.lockIn}</a></div><small>${T.lockNote} <a href="help.html${LQ}#contact">${T.contact}</a></small>`);return;}
+ if(ST==='user'){A.innerHTML=lockV(T.userH,T.userP,`<div class="acts" style="margin-top:22px"><a class="btn" href="help.html${LQ}#contact">${T.contact}</a><a class="btn gl" href="account.html?mode=logout${EN?'&lang=en':''}">${T.other}</a></div>`);return;}
+ if(ST==='pending'){A.innerHTML=lockV(T.pendH,T.pendP,`<div class="acts" style="margin-top:22px"><a class="btn gl" href="help.html${LQ}#contact">${T.contact}</a></div>`);return;}
+ /* the YouFinder */
+ const K=/^[HFOSC]$/.test(ME.light||'')?ME.light:'O';document.documentElement.style.setProperty('--lc',LC[K]);
+ const tot=k=>MC.reduce((a,m)=>a+(+m[k]||0),0),subs=tot('subscribers');
+ const avgP=subs?Math.round(MC.reduce((a,m)=>a+(+m.avg_progress||0)*(+m.subscribers||0),0)/subs):0;
+ const rc=tot('rating_count'),ravg=rc?Math.round(MC.reduce((a,m)=>a+(+m.rating_avg||0)*(+m.rating_count||0),0)/rc*10)/10:null;
+ const mcT=m=>EN?(m.title_en||m.title_ar):m.title_ar;
+ const open=QS.filter(q=>q.status==='open'),done=QS.filter(q=>q.status==='answered');
+ A.innerHTML=`${DEMO?`<span class="demo">${T.demo}</span>`:''}
+ <section class="hero"><img class="pl" src="img/worlds/${K}-96.webp" alt="" width="84" height="84"><div>
+  <p class="kick">${ic('sparkle',16)}${T.kick}</p><h1 class="serif">${esc(T.hi(ME.name))}</h1><p>${T.lead}</p>
+  <span class="wchip"><img src="img/worlds/${K}-96.webp" alt="" width="22" height="22">${WN[EN?'en':'ar'][K]}</span></div></section>
+ <section class="stats">
+  ${[['users',num(subs),T.sSub],['plus',num(tot('new_30d')),T.sNew],['award',num(tot('completed')),T.sDone],['bolt',avgP+'%',T.sAvg],['sparkle',ravg!=null?ravg.toFixed(1):'—',ravg!=null?T.sRate+' · '+T.rOf(rc):T.noRate]]
+   .map(s=>`<div class="c st"><i>${ic(s[0],18)}</i><b>${s[1]}</b><span>${s[2]}</span></div>`).join('')}</section>
+ <section class="sec"><div class="sh"><h2 class="serif">${T.mcH}</h2></div>
+  ${MC.length?`<div class="mcl">${MC.map(m=>`<div class="c mcr"><h3>${esc(mcT(m))}<span class="tg ${m.status==='published'?'pub':'dr'}">${m.status==='published'?T.pub:T.dr}</span></h3>
+   <div class="nums"><span><b>${num(m.subscribers)}</b> ${T.subs}</span><span><b>${num(m.completed)}</b> ${T.done}</span><span><b>${num(m.avg_progress)}%</b> ${T.prog}</span>${m.rating_count?`<span>${stars(+m.rating_avg)} <b>${(+m.rating_avg).toFixed(1)}</b></span>`:''}</div>
+   <div class="bar"><i style="width:${Math.max(0,Math.min(100,+m.avg_progress||0))}%"></i></div></div>`).join('')}</div>`:`<div class="c empty">${T.noMc}</div>`}</section>
+ <section class="sec" id="qs"><div class="sh"><h2 class="serif">${T.qH}</h2>
+  <div class="seg" role="group"><button type="button" data-tab="open" aria-pressed="${TAB==='open'}">${T.qOpen}<em>${open.length}</em></button><button type="button" data-tab="done" aria-pressed="${TAB==='done'}">${T.qDone}<em>${done.length}</em></button></div></div>
+  <div class="ql">${(TAB==='open'?open:done).map(q=>qCard(q,mcT)).join('')||`<div class="c empty">${TAB==='open'?T.noOpen:T.noDone}</div>`}</div></section>
+ <section class="sec"><div class="sh"><h2 class="serif">${T.rH}</h2></div>
+  ${RT.length?`<div class="rt"><div class="c ravg"><b>${(ravg??0).toFixed(1)}</b>${stars(ravg||0)}<span class="cn">${T.rOf(rc||RT.length)}</span></div>
+   <div class="rl">${RT.map(r=>`<div class="c ri"><div class="rh">${stars(r.stars)}<b>${esc(r.asker||T.learner)}</b><span class="dt">${fmtD(r.updated_at)}</span></div>${r.comment?`<p>${esc(r.comment)}</p>`:''}</div>`).join('')}</div></div>`
+   :`<div class="c empty">${T.noR}</div>`}</section>`;
+ bind();}
+function qCard(q,mcT){const who=q.asker||T.learner;
+ return `<article class="c q" data-q="${esc(q.id)}"><div class="qh"><span class="av">${esc(who.trim().charAt(0))}</span><b>${esc(who)}</b><span class="dt">${fmtD(q.created_at)}</span><span class="mt" title="${esc(mcT(q))}">${esc(mcT(q))}</span></div>
+  <p class="qb">${esc(q.body)}</p>
+  ${q.status==='answered'?`<div class="ans"><small>${T.yourReply}</small><p>${esc(q.answer)}</p></div><div class="rr"><button type="button" class="lnk" data-edit>${T.edit}</button></div><div class="rf" hidden>${form(q,true)}</div>`
+   :`<div class="rf">${form(q,false)}</div>`}</article>`;}
+function form(q,edit){return `<textarea maxlength="1500" placeholder="${T.ph}" aria-label="${T.ph}">${edit?esc(q.answer||''):''}</textarea>
+  <div class="rr"><span class="nt">${T.note}</span><span class="cnt">0/1500</span>${edit?`<button type="button" class="btn gl" data-cancel>${T.cancel}</button>`:''}<button type="button" class="btn" data-send>${edit?T.save:T.send}</button></div><p class="err" hidden></p>`;}
+function bind(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render();});
+ document.querySelectorAll('.q').forEach(card=>{const id=card.dataset.q,ta=card.querySelector('textarea'),cnt=card.querySelector('.cnt'),er=card.querySelector('.err'),bt=card.querySelector('[data-send]');
+  const upd=()=>{cnt.textContent=ta.value.length+'/1500';};ta.addEventListener('input',()=>{upd();er.hidden=true;});upd();
+  const ed=card.querySelector('[data-edit]');if(ed)ed.onclick=()=>{card.querySelector('.rf').hidden=false;ed.parentElement.hidden=true;ta.focus();};
+  const cc=card.querySelector('[data-cancel]');if(cc)cc.onclick=()=>{card.querySelector('.rf').hidden=true;ed.parentElement.hidden=false;};
+  bt.onclick=async()=>{const t=ta.value.trim();er.hidden=true;
+   if(t.length<2)return show(er,T.eLen);
+   if(/https?:\/\/|www\.|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|(^|\s)@[\w.]{3,}/i.test(t)||/[0-9٠-٩۰-۹]([ ()\-]?[0-9٠-٩۰-۹]){7,}/.test(t))return show(er,T.eContact);
+   bt.disabled=true;
+   if(DEMO){const q=QS.find(x=>x.id===id);Object.assign(q,{answer:t,status:'answered',answered_at:new Date().toISOString()});TAB='done';return render();}
+   const {error}=await SB.rpc('answer_question',{p_question:id,p_reply:t});bt.disabled=false;
+   if(error)return show(er,/no_contact_details/.test(error.message)?T.eContact:/reply_length/.test(error.message)?T.eLen:T.eAny);
+   const q=QS.find(x=>x.id===id);Object.assign(q,{answer:t,status:'answered',answered_at:new Date().toISOString()});TAB='done';render();};});}
+function show(el,m){el.textContent=m;el.hidden=false;}
+$('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.copy}</small></div>`;
+boot();
+</script>
+</body>
+</html>
