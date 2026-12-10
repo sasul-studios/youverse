@@ -7,8 +7,6 @@
 <title>Youverse · الرئيسية</title>
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="preload" as="image" href="img/logo-light.webp">
-<link rel="preload" as="image" href="v5/cosmos-2x.webp?v=20261210b" media="(max-width:899px)">
-<link rel="preload" as="image" href="v5d/cosmos-2x.webp?v=20261210b" media="(min-width:900px)">
 <script>window.YV_LOGO='img/logo-light.webp';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -26,33 +24,35 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
 /* the sky (fixed, behind everything; its height does not change when the phone's address bar hides) */
-#sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;background:#040817 url(v5/cosmos-2x.webp?v=20261210b) center top/cover no-repeat}
-@media (min-width:900px){#sky{background-image:url(v5d/cosmos-2x.webp?v=20261210b)}}
-@media (min-width:1700px){#sky{background-image:url(v5d/cosmos-3x.webp?v=20261210b)}}
-#sky:before{content:"";position:absolute;inset:0;background:radial-gradient(130% 55% at 50% 122%,rgba(126,104,236,.36),rgba(126,104,236,0) 70%),radial-gradient(70% 34% at 88% 2%,rgba(92,225,230,.13),rgba(92,225,230,0) 70%),radial-gradient(60% 40% at 4% 40%,rgba(169,155,255,.12),rgba(169,155,255,0) 72%)}
+#sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;
+ background:radial-gradient(120% 42% at 50% -6%,rgba(112,140,255,.22),rgba(112,140,255,0) 70%),radial-gradient(140% 58% at 50% 118%,rgba(138,104,246,.42),rgba(138,104,246,0) 72%),
+  radial-gradient(60% 30% at 92% 30%,rgba(92,225,230,.07),rgba(92,225,230,0) 70%),linear-gradient(180deg,#070A23 0%,#0C1035 36%,#14164A 68%,#20195C 100%)}
+#sky:before{content:"";position:absolute;inset:0;background:url(img/worlds/grain.webp);opacity:.18}   /* a whisper of grain, so the smooth sky shows no bands */
 #tw,#bks,#mets{position:absolute;inset:0}
 #tw canvas{position:absolute;left:0;top:0;width:100%;height:100%;animation:tw var(--d) ease-in-out var(--dl) infinite}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
-#bks i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(214,226,255,.5),rgba(214,226,255,0));animation:bk var(--d) ease-in-out var(--dl) infinite alternate}
+#bks i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(214,226,255,.38),rgba(214,226,255,0));animation:bk var(--d) ease-in-out var(--dl) infinite alternate}
 @keyframes bk{from{opacity:.12;transform:translateY(6px)}to{opacity:.55;transform:translateY(-8px)}}
-/* a meteor: a bright head and a tail that fades, drawn once; only its transform and opacity move */
-.met{position:absolute;left:0;top:0;height:2px;width:var(--len);opacity:0;border-radius:2px;transform-origin:0 50%;rotate:var(--a);background:linear-gradient(90deg,#fff 0%,rgba(226,240,255,.85) 7%,rgba(200,225,255,.28) 45%,rgba(200,225,255,0) 100%)}
-.met:before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(220,240,255,.55) 50%,rgba(220,240,255,0))}
+/* a meteor: a long thin tail with a small soft head, drawn once; only its position and opacity move */
+.met{position:absolute;left:0;top:0;height:1.5px;width:var(--len);opacity:0;border-radius:2px;transform-origin:0 50%;rotate:var(--a);background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(226,236,255,.55) 12%,rgba(210,225,255,.16) 55%,rgba(210,225,255,0) 100%)}
+.met:before{content:"";position:absolute;left:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))}
 .met.go{animation:met var(--t) cubic-bezier(.3,.15,.55,1) forwards}
-@keyframes met{0%{opacity:0;translate:var(--x0) var(--y0);scale:.45 1}10%{opacity:.9}35%{scale:1 1}72%{opacity:.8}100%{opacity:0;translate:var(--x1) var(--y1);scale:1 1}}   /* the tail is long from the start, like the sample */
+@keyframes met{0%{opacity:0;translate:var(--x0) var(--y0);scale:.45 1}12%{opacity:.75}35%{scale:1 1}70%{opacity:.6}100%{opacity:0;translate:var(--x1) var(--y1);scale:1 1}}
 
-/* the shared header, dark on this page */
-html body .ys{background:rgba(4,8,22,.55);border-bottom-color:rgba(255,255,255,.07)}
-html body .ys-nav a,html body .ys-help,html body .ys-sec,html body .ys-lang{color:rgba(226,240,243,.82)}
-html body .ys-nav a:hover,html body .ys-nav a.on,html body .ys-help:hover,html body .ys-help.on{color:#fff;background:rgba(92,225,230,.14)}
-html body .ys-nav a.on svg{color:#5CE1E6}
+/* the shared header on this page: aqua glass, like the buttons (a bright top edge, a cyan tint, the sky blurred behind it) */
+html body .ys{background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.10) 46%,rgba(255,255,255,.03) 54%,rgba(255,255,255,.08) 100%),linear-gradient(180deg,rgba(92,225,230,.42),rgba(92,225,230,.22));
+ -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-bottom:1px solid rgba(200,250,252,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),0 16px 40px -18px rgba(92,225,230,.8)}
+html body .ys-nav a,html body .ys-help,html body .ys-sec,html body .ys-lang{color:#fff;text-shadow:0 1px 6px rgba(4,30,40,.35)}
+html body .ys-nav a:hover,html body .ys-nav a.on,html body .ys-help:hover,html body .ys-help.on{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+html body .ys-nav a.on svg{color:#BFF7F9}
 html body .ys-test{--g:#5CE1E6;color:#04343C!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.14) 45%,rgba(255,255,255,.06)),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent));box-shadow:inset 0 0 0 1px rgba(214,252,253,.7),inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px -12px rgba(92,225,230,.8)}
-html body .ys-burger{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html body .ys-burger{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.3)}
 @media (max-width:899px){
- html body .ys-lang{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
- html body .ys-drawer{background:rgba(8,13,30,.97);border-color:rgba(255,255,255,.1);box-shadow:0 28px 60px -24px rgba(0,0,0,.7)}
- html body .ys-drawer nav a{color:rgba(226,240,243,.88)}html body .ys-drawer nav a svg{color:#5CE1E6}
- html body .ys-drawer nav a.on{background:rgba(92,225,230,.12);color:#fff}html body .ys-dl{border-top-color:rgba(255,255,255,.08)}
+ html body .ys-lang{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08)}
+ html body .ys-drawer{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),linear-gradient(180deg,rgba(18,40,66,.94),rgba(10,18,40,.96));border-color:rgba(170,240,245,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 28px 60px -24px rgba(0,0,0,.7)}
+ html body .ys-drawer nav a{color:rgba(238,250,252,.9)}html body .ys-drawer nav a svg{color:#5CE1E6}
+ html body .ys-drawer nav a.on{background:rgba(92,225,230,.14);color:#fff}html body .ys-dl{border-top-color:rgba(255,255,255,.1)}
 }
 
 .eb{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);color:#BFF3F5;font-weight:800;font-size:14px;border-radius:12px;padding:8px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
@@ -63,19 +63,18 @@ html body .ys-burger{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px 
 .hero h1{font-size:clamp(44px,5.6vw,72px);line-height:1.25;margin:18px 0 12px;color:#fff;text-shadow:0 2px 16px rgba(4,8,23,.85),0 0 36px rgba(92,225,230,.22)}
 .hero .sub{font-size:19px;line-height:1.8;color:var(--ink2);margin:0 0 38px;max-width:640px}
 .hero .eb,.hero h1,.hero .sub,.me,.worlds,.one,.me-k{position:relative;z-index:1}
-/* visitors: the five worlds float around the title */
-.orbs{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.orbs img{position:absolute;display:block;width:var(--s);height:var(--s);animation:fl var(--d) ease-in-out infinite alternate}
-@keyframes fl{from{transform:translateY(-7px)}to{transform:translateY(8px)}}
-.orbs .ring{position:absolute;border:1px solid rgba(191,243,245,.16);border-radius:50%;transform:rotate(-16deg)}
 /* signed in (or back after the test): their own world - their Light's planet, an orbit with three moons (the three worlds), their next step */
 .me{text-align:center;padding:4px 0 6px}
-.me .pl{position:relative;width:var(--ps,220px);height:var(--ps,220px);margin:0 auto 8px}
-.me .pl:before{content:"";position:absolute;inset:-42%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 32%,transparent),transparent)}
-.me .pl>img,.me .qo{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;animation:fl 10s ease-in-out infinite alternate}
-.me .qo{inset:16%;width:68%;height:68%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0%,#CFF6F8 14%,#5CE1E6 38%,#7C6FE0 72%,#2B2366 100%);box-shadow:0 0 70px -4px rgba(92,225,230,.55)}
-.orb{--os:calc(var(--ps,220px)*1.64);position:absolute;left:50%;top:50%;width:var(--os);height:var(--os);margin:calc(var(--os)/-2) 0 0 calc(var(--os)/-2);transform:rotate(-14deg) scaleY(.32);pointer-events:none;z-index:1}
-.orb.o2{--os:calc(var(--ps,220px)*1.86);z-index:0}
+.me .pl{--bs:118px;position:relative;width:var(--bs);height:var(--bs);margin:34px auto 40px}
+.me .pl:before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 26%,transparent),transparent)}
+.me .lt{position:absolute;inset:0;z-index:2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--k) 25%,#06101E);
+ background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.2) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.12) 100%),linear-gradient(180deg,color-mix(in srgb,var(--k) 92%,transparent),color-mix(in srgb,var(--k) 70%,transparent));
+ border:1px solid color-mix(in srgb,var(--k) 30%,rgba(255,255,255,.85));
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -16px 30px -14px rgba(255,255,255,.5),inset 0 0 26px color-mix(in srgb,var(--k) 35%,transparent),0 24px 60px -20px color-mix(in srgb,var(--k) 90%,transparent),0 0 110px -30px color-mix(in srgb,var(--k) 80%,transparent);
+ animation:fl 10s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+.orb{--os:calc(var(--bs)*2.5);position:absolute;left:50%;top:50%;width:var(--os);height:var(--os);margin:calc(var(--os)/-2) 0 0 calc(var(--os)/-2);transform:rotate(-14deg) scaleY(.32);pointer-events:none;z-index:1}
+.orb.o2{--os:calc(var(--bs)*3.05);z-index:0}
 .orb.fr{z-index:3;clip-path:inset(50% 0 0 0)}
 .orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .orb ellipse{fill:none;stroke:color-mix(in srgb,var(--k) 62%,transparent);stroke-width:1.5}
@@ -88,18 +87,18 @@ html body .ys-burger{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px 
 .me .pill{display:inline-flex;align-items:center;gap:7px;margin-top:4px;padding:7px 15px;border-radius:999px;background:color-mix(in srgb,var(--k) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 42%,transparent);color:rgba(255,255,255,.86);font-weight:800;font-size:14px}
 .me h1{margin:12px 0 6px;font-size:clamp(38px,5vw,62px);text-shadow:0 0 36px color-mix(in srgb,var(--k) 32%,transparent)}
 .me .sub{margin:0 auto 24px;max-width:560px}
-.cont{display:flex;align-items:center;gap:14px;text-align:start;max-width:560px;margin:0 auto;padding:14px;border-radius:22px;text-decoration:none;color:#fff;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -36px color-mix(in srgb,var(--k) 75%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.cont{display:flex;align-items:center;gap:12px;text-align:start;max-width:440px;margin:0 auto;padding:10px 12px;border-radius:18px;text-decoration:none;color:#fff;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 24px 50px -34px color-mix(in srgb,var(--k) 75%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover) and (pointer:fine){.cont:hover{transform:translateY(-2px)}}
-.cont .th{flex:none;width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--k) 35%,#fff),var(--k) 58%,color-mix(in srgb,var(--k) 55%,#000));box-shadow:0 10px 26px -12px var(--k)}
-.cont .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.cont small{font-size:12.5px;color:var(--mut);font-weight:700}
-.cont b{font-size:16.5px;line-height:1.5}
-.cont em{font-style:normal;font-size:13px;color:rgba(255,255,255,.68)}
-.cont .bar{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
-.cont .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--k) 55%,#fff),var(--k))}
-.cont .go2{--g:var(--k);flex:none;display:flex;align-items:center;height:42px;padding:0 18px;border-radius:12px;font-weight:800;font-size:14.5px;color:color-mix(in srgb,var(--g) 22%,#021014);text-shadow:0 1px 0 rgba(255,255,255,.25);
+.cont .th{flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--k) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 35%,transparent)}
+.cont .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cont small{font-size:12px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont b{font-size:15.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont .pr{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;font-weight:800;color:rgba(255,255,255,.75)}
+.cont .bar{flex:1;display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.cont .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--k) 55%,#fff),var(--k))}
+.cont .go2{--g:var(--k);flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--g) 22%,#021014);
  background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.1) 100%),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent));
- border:1px solid color-mix(in srgb,var(--g) 30%,rgba(255,255,255,.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -10px 18px -10px rgba(255,255,255,.45),0 12px 30px -16px color-mix(in srgb,var(--g) 90%,transparent)}
+ border:1px solid color-mix(in srgb,var(--g) 30%,rgba(255,255,255,.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 14px -8px rgba(255,255,255,.45),0 10px 24px -12px color-mix(in srgb,var(--g) 90%,transparent)}
 .me-k{margin:40px 0 18px;text-align:center;color:var(--mut);font-weight:800;font-size:14px}
 /* the three worlds: same rows in every card, so the difference reads across; dark glass, each in its world's colour */
 .worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
@@ -182,8 +181,8 @@ footer small{font-size:13px;color:#9FC3C8}
 @media (max-width:640px){
  .wrap{padding:0 18px}
  .hero{padding:40px 0 52px}.hero .sub{font-size:16.5px;margin-bottom:28px}
- .me{padding-top:0}.me .pl{--ps:min(184px,48vw)}.me .sub{margin-bottom:20px}.me-k{margin-top:34px}
- .cont{padding:12px;gap:12px}.cont .th{width:50px;height:50px;border-radius:14px}.cont .go2{padding:0 14px}
+ .me{padding-top:0}.me .pl{--bs:104px;margin:26px auto 34px}.me .sub{margin-bottom:20px}.me-k{margin-top:34px}
+ .cont{gap:10px}
  .w{border-radius:24px}.w .win{border-radius:17px}
  .w .hd{padding:18px 20px 0}.w .es,.w .ln{padding-inline:20px}.w .r,.w .fit{margin-inline:20px}.w .go{margin:16px 20px 20px}
  .w h2{font-size:25px}
@@ -192,7 +191,7 @@ footer small{font-size:13px;color:#9FC3C8}
  .mc h3{font-size:22px}
  footer .wrap{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion:reduce){#tw canvas,#bks i,.orbs img,.me .pl>img,.me .qo,.orb .spin,.orb .m{animation:none!important}#mets{display:none}}
+@media (prefers-reduced-motion:reduce){#tw canvas,#bks i,.me .lt,.orb .spin,.orb .m{animation:none!important}#mets{display:none}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 </style>
 <script>/* who is visiting: first time, back after the test, or signed in (read from this browser only, before anything is drawn) */
@@ -282,12 +281,10 @@ const T=EN?{
 /* a signed-in student's own world (and a visitor back after the test) */
 T.P=EN?{your:'Your Light',hi:f=>f?`Welcome, ${f}!`:'Welcome!',back:f=>f?`Welcome back, ${f}!`:'Welcome back!',
   sCont:'Your world is ready. Pick up where you left off.',sNext:'Your world is ready. Where will you start today?',sFirst:'Start by discovering your Light, then step into your world.',sBack:'Your Light is saved on this device only.',
-  cont:['Continue your masterclass',p=>`${p}% complete`,'Continue'],next:['Your next step',l=>`The ${l} world in YouFinder`,'Inspiring people from your world','Enter'],
-  first:['Your first step','Discover your Light','A short test, three minutes, free','Start'],save:['Save your result','Create your account and keep your Light','And follow your journey from any device','Sign up'],k:'Your three worlds'}
+  cont:'Continue your masterclass',next:['Your next step',l=>`The ${l} world in YouFinder`],first:['Your first step · three minutes','Discover your Light'],save:['Save your result','Create an account to keep your Light'],go:'Open',k:'Your three worlds'}
  :{your:'ضوؤك',hi:f=>f?`أهلاً بك، ${f}!`:'أهلاً بك!',back:f=>f?`مرحباً بعودتك، ${f}!`:'مرحباً بعودتك!',
   sCont:'عالمك جاهز. تابع رحلتك من حيث توقفت.',sNext:'عالمك جاهز. من أين تبدأ اليوم؟',sFirst:'ابدأ باكتشاف ضوئك، ثم ادخل عالمك.',sBack:'ضوؤك محفوظ على هذا الجهاز فقط.',
-  cont:['تابع الماستركلاس',p=>`أتممت ${p}%`,'تابع'],next:['خطوتك التالية',l=>`عالم ${l} في يو فايندر`,'شخصيات ملهمة من عالمك','ادخل'],
-  first:['خطوتك الأولى','اكتشف ضوءك','اختبار قصير، ثلاث دقائق، مجاناً','ابدأ'],save:['احفظ نتيجتك','أنشئ حسابك واحفظ ضوءك','وتابع رحلتك من أي جهاز','إنشاء حساب'],k:'عوالمك الثلاثة'};
+  cont:'تابع الماستركلاس',next:['خطوتك التالية',l=>`عالم ${l} في يو فايندر`],first:['خطوتك الأولى · ثلاث دقائق','اكتشف ضوءك'],save:['احفظ نتيجتك','أنشئ حساباً واحفظ ضوءك'],go:'افتح',k:'عوالمك الثلاثة'};
 const LN=EN?{H:'Horizon',F:'Forge',O:'Orbit',S:'Spark',C:'Compass'}:{H:'الأفق',F:'الصانع',O:'المدار',S:'الشرارة',C:'البوصلة'};
 const LC={H:'#7FB2FF',F:'#F2A93B',O:'#5CE1E6',S:'#F08BB4',C:'#A99BFF'};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -303,20 +300,21 @@ const card=w=>{const a=LOOK[w.k];return `<article class="w" style="--a:${a}">
  <a class="go" href="${w.h}${LQ}">${w.go}${svg(IC.arrow,18,'currentColor',2.2)}</a></article>`;};
 function meHTML(){const P=T.P,L=st.light&&LN[st.light]?st.light:null,k=L?LC[L]:'#5CE1E6',first=esc(String((st.user&&st.user.name)||st.name||'').trim().split(/\s+/)[0]||'');
  let h1,sub,c;
- if(st.st==='back'){h1=P.back(first);sub=P.sBack;c={s:P.save[0],b:P.save[1],e:P.save[2],go:P.save[3],h:'account.html?mode=signup&next=home.html'+(EN?'&lang=en':''),i:IC.user};}
- else if(!L){h1=P.hi(first);sub=P.sFirst;c={s:P.first[0],b:P.first[1],e:P.first[2],go:P.first[3],h:'test.html'+LQ,i:IC.spark};}
- else if(st.cont){h1=P.hi(first);sub=P.sCont;c={s:P.cont[0],b:esc(st.cont.t),e:P.cont[1](st.cont.p),go:P.cont[2],h:'space.html'+LQ,i:IC.book,p:st.cont.p};}
- else{h1=P.hi(first);sub=P.sNext;c={s:P.next[0],b:P.next[1](LN[L]),e:P.next[2],go:P.next[3],h:'finder.html?w='+L+(EN?'&lang=en':''),i:IC.finder};}
+ if(st.st==='back'){h1=P.back(first);sub=P.sBack;c={s:P.save[0],b:P.save[1],h:'account.html?mode=signup&next=home.html'+(EN?'&lang=en':''),i:IC.user};}
+ else if(!L){h1=P.hi(first);sub=P.sFirst;c={s:P.first[0],b:P.first[1],h:'test.html'+LQ,i:IC.spark};}
+ else if(st.cont){h1=P.hi(first);sub=P.sCont;c={s:P.cont,b:esc(st.cont.t),h:'space.html'+LQ,i:IC.book,p:Math.max(0,Math.min(100,Math.round(st.cont.p)))};}
+ else{h1=P.hi(first);sub=P.sNext;c={s:P.next[0],b:P.next[1](LN[L]),h:'finder.html?w='+L+(EN?'&lang=en':''),i:IC.finder};}
  const orb=(cls,moons)=>`<div class="orb ${cls}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="49.5" ry="49.5" vector-effect="non-scaling-stroke"/></svg>${moons?'<div class="spin"><b class="m m1"></b><b class="m m2"></b><b class="m m3"></b></div>':''}</div>`;
- return `<div class="me" style="--k:${k}"><div class="pl">${orb('o2',0)}${orb('bk',1)}${L?`<img src="img/worlds/${L}-640.webp" alt="" width="640" height="640" decoding="async" fetchpriority="high">`:'<span class="qo"></span>'}${orb('fr',1)}</div>
+ const em=L&&window.YVI?YVI(L,50,'currentColor',1.6):svg(IC.spark,46,'currentColor',1.6);
+ return `<div class="me" style="--k:${k}"><div class="pl">${orb('o2',0)}${orb('bk',1)}<span class="lt">${em}</span>${orb('fr',1)}</div>
   ${L?`<span class="pill">${svg(IC.spark,15,k,2)}${P.your}: <b style="color:${k}">${LN[L]}</b></span>`:''}
   <h1 class="serif">${h1}</h1><p class="sub">${sub}</p>
-  <a class="cont" href="${c.h}"><span class="th">${svg(c.i,24,'#0A1022',2)}</span><span class="tx"><small>${c.s}</small><b>${c.b}</b><em>${c.e}</em>${c.p!=null?`<span class="bar"><i style="width:${Math.max(4,Math.min(100,c.p))}%"></i></span>`:''}</span><span class="go2">${c.go}</span></a></div>
+  <a class="cont" href="${c.h}"><span class="th">${svg(c.i,21,k,1.9)}</span><span class="tx"><small>${c.s}</small><b>${c.b}</b>${c.p!=null?`<span class="pr"><span class="bar"><i style="width:${Math.max(4,c.p)}%"></i></span>${c.p}%</span>`:''}</span><span class="go2" aria-hidden="true">${svg(IC.arrow,18,'currentColor',2.2)}</span></a></div>
   <p class="me-k">${P.k}</p>`;}
 const fillMe=()=>{const m=document.getElementById('me');if(m)m.innerHTML=meHTML();};
 const VIS=st.st==='new';
 document.getElementById('app').innerHTML=`
-<section class="hero"><div class="wrap">${VIS?`<div class="orbs" id="orbs" aria-hidden="true"></div><span class="eb">${svg(IC.spark,16,'#5CE1E6',2)}${T.eb}</span><h1 class="serif">${T.h1}</h1><p class="sub">${T.sub}</p>`:`<div id="me">${meHTML()}</div>`}
+<section class="hero"><div class="wrap">${VIS?`<span class="eb">${svg(IC.spark,16,'#5CE1E6',2)}${T.eb}</span><h1 class="serif">${T.h1}</h1><p class="sub">${T.sub}</p>`:`<div id="me">${meHTML()}</div>`}
  <div class="worlds" id="worlds">${T.W.map(card).join('')}</div>${st.st==='user'?'':`<p class="one">${svg(IC.key,16,'#5CE1E6',2)} <b>${T.one}</b></p>`}</div></section>
 <section class="sec about" id="about"><div class="wrap"><div class="sh"><span class="eb">${T.abE}</span><h2 class="serif">${T.abH}</h2><p>${T.abP}</p></div>
  <div class="path">${T.S.map((s,i)=>`<div class="st" style="--c:${['#A99BFF','#5CE1E6','#F08BB4'][i]}"><div class="n">${i+1}</div><h3 class="serif">${s[0]}</h3><p>${s[1]}</p>${s[2]?`<a href="${s[3]}${LQ}">${s[2]}</a>`:''}</div>`).join('')}</div></div></section>
@@ -329,26 +327,14 @@ document.getElementById('app').innerHTML=`
 <footer><div class="wrap"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30" onerror="this.src='img/logo-h128.webp'"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.cr}</small></div></footer>`;
 if(window.YVLater)YVLater(document.getElementById('app'),EN);
 
-/* visitors: the five worlds float in the free space beside the title (placed from where the title's lines really end, so they never cover a word) */
-function placeOrbs(){const o=document.getElementById('orbs');if(!o)return;const w=o.parentElement,h1=w.querySelector('h1');if(!h1)return;
- const R=document.createRange();R.selectNodeContents(h1);const ls=[...R.getClientRects()],W=w.getBoundingClientRect(),H=h1.getBoundingClientRect(),rtl=document.documentElement.dir!=='ltr';
- let free=1e4;for(const l of ls)free=Math.min(free,rtl?l.left-W.left:W.right-l.right);
- const mob=innerWidth<900,t=H.top-W.top,b=H.bottom-W.top,cy=(t+b)/2,k=Math.max(.5,Math.min(1,(free-6)/(mob?150:610)));
- const P=mob?[['O',80,16,cy-62,9],['S',26,4,cy-92,7],['C',32,112,cy-6,11],['H',22,92,t-58,10],['F',16,30,cy+40,8]]
-            :[['O',190,150,t-20,10],['H',96,40,t+170,9],['S',70,370,t-40,7],['C',110,420,t+150,12],['F',44,560,t+30,8]];
- const g=mob?[-14,cy-48,176,60]:[60,t-60,440,300];
- o.innerHTML=`<i class="ring" style="inset-inline-end:${Math.round(g[0]*k)}px;top:${Math.round(g[1])}px;width:${Math.round(g[2]*k)}px;height:${Math.round(g[3]*k)}px"></i>`+
-  P.map(([key,s,x,y,d])=>`<img src="img/worlds/${key}-640.webp" alt="" decoding="async" style="--s:${Math.round(s*k)}px;--d:${d}s;inset-inline-end:${Math.round(x*k)}px;top:${Math.round(y)}px">`).join('');}
-placeOrbs();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeOrbs);
-
 /* the sky: stars drawn once on three canvases at screen size, each group twinkling on its own rhythm (only their opacity animates) */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintTw(box,seed){if(!box)return;const w=box.clientWidth||innerWidth,h=box.clientHeight||innerHeight,dpr=Math.min(devicePixelRatio||1,2);
  let G=[...box.children];if(!G.length){for(let i=0;i<3;i++){const c=document.createElement('canvas');c.style.setProperty('--d',[2.9,3.9,5.3][i]+'s');c.style.setProperty('--dl',(-1.3*i)+'s');box.appendChild(c);}G=[...box.children];}
  const xs=G.map(c=>{c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);return x;});
  let sd=seed;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
- const n=Math.round(Math.min(260,80+w*h/1e6*120));
- for(let i=0;i<n;i++){const x=xs[i%3],px=rnd()*w,py=rnd()*h,big=rnd()<.09,r=big?1.3+rnd()*.8:.45+Math.pow(rnd(),2)*.95,col=rnd()<.32?'200,222,255':'255,255,255';
+ const n=Math.round(Math.min(110,30+w*h/1e6*45));   /* a clean sky: few stars */
+ for(let i=0;i<n;i++){const x=xs[i%3],px=rnd()*w,py=rnd()*h,big=rnd()<.06,r=big?1.3+rnd()*.8:.45+Math.pow(rnd(),2)*.95,col=rnd()<.32?'200,222,255':'255,255,255';
   const g=x.createRadialGradient(px,py,0,px,py,r*(big?4.2:2.6));g.addColorStop(0,'rgba('+col+','+(big?.38:.3)+')');g.addColorStop(1,'rgba('+col+',0)');
   x.fillStyle=g;x.beginPath();x.arc(px,py,r*(big?4.2:2.6),0,6.2832);x.fill();
   x.fillStyle='rgba('+col+','+(.75+rnd()*.25)+')';x.beginPath();x.arc(px,py,r,0,6.2832);x.fill();
@@ -356,18 +342,21 @@ function paintTw(box,seed){if(!box)return;const w=box.clientWidth||innerWidth,h=
 const TW=document.getElementById('tw');paintTw(TW,17);
 /* a few soft glows that breathe, like the blurred lights in the client's sample */
 (function(){const b=document.getElementById('bks');let s=29;const r=()=>(s=(s*9301+49297)%233280)/233280;
- for(let i=0;i<7;i++){const d=Math.round(16+r()*34),e=document.createElement('i');e.style.cssText=`width:${d}px;height:${d}px;left:${(r()*94).toFixed(1)}%;top:${(4+r()*88).toFixed(1)}%;--d:${(7+r()*7).toFixed(1)}s;--dl:${(-r()*9).toFixed(1)}s`;b.appendChild(e);}})();
-/* now and then a meteor crosses the sky (sometimes two together); nothing runs while the page is hidden or the visitor asked for less motion */
+ for(let i=0;i<4;i++){const d=Math.round(16+r()*30),e=document.createElement('i');e.style.cssText=`width:${d}px;height:${d}px;left:${(r()*94).toFixed(1)}%;top:${(4+r()*88).toFixed(1)}%;--d:${(7+r()*7).toFixed(1)}s;--dl:${(-r()*9).toFixed(1)}s`;b.appendChild(e);}})();
+/* every 4 to 6 seconds a meteor crosses, from a different place each time and in either direction; nothing runs while the page is hidden or the visitor asked for less motion */
 (function(){if(RM)return;const box=document.getElementById('mets'),rand=(a,b)=>a+Math.random()*(b-a);
- const pool=[0,1,2].map(()=>{const e=document.createElement('i');e.className='met';box.appendChild(e);e.addEventListener('animationend',()=>e.classList.remove('go'));return e;});
+ const pool=[0,1].map(()=>{const e=document.createElement('i');e.className='met';box.appendChild(e);e.addEventListener('animationend',()=>e.classList.remove('go'));return e;});
+ let lastX=-1;
  function one(){const e=pool.find(x=>!x.classList.contains('go'));if(!e)return;const W=box.clientWidth,H=box.clientHeight,mob=W<700;
-  const a=rand(14,26)*Math.PI/180,len=mob?rand(80,140):rand(130,230),dist=W*(mob?rand(.45,.75):rand(.28,.45)),x0=W*rand(.3,1.02),y0=H*rand(.02,.42);
-  const S=e.style;S.setProperty('--len',Math.round(len)+'px');S.setProperty('--a',(-a*180/Math.PI).toFixed(1)+'deg');S.setProperty('--t',rand(.9,1.35).toFixed(2)+'s');
-  S.setProperty('--x0',Math.round(x0)+'px');S.setProperty('--y0',Math.round(y0)+'px');S.setProperty('--x1',Math.round(x0-Math.cos(a)*dist)+'px');S.setProperty('--y1',Math.round(y0+Math.sin(a)*dist)+'px');
+  const dir=Math.random()<.5?-1:1,a=rand(12,34)*Math.PI/180,len=mob?rand(110,170):rand(170,280),dist=W*(mob?rand(.4,.65):rand(.22,.38));
+  let x0;do{x0=dir<0?W*rand(.25,1.05):W*rand(-.05,.75);}while(lastX>=0&&Math.abs(x0-lastX)<W*.25);lastX=x0;   /* not where the last one was */
+  const y0=H*rand(.03,.72),th=Math.atan2(-Math.sin(a),-dir*Math.cos(a))*180/Math.PI;   /* the tail points back along the path */
+  const S=e.style;S.setProperty('--len',Math.round(len)+'px');S.setProperty('--a',th.toFixed(1)+'deg');S.setProperty('--t',rand(1,1.5).toFixed(2)+'s');
+  S.setProperty('--x0',Math.round(x0)+'px');S.setProperty('--y0',Math.round(y0)+'px');S.setProperty('--x1',Math.round(x0+dir*Math.cos(a)*dist)+'px');S.setProperty('--y1',Math.round(y0+Math.sin(a)*dist)+'px');
   e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
- function tick(){if(!document.hidden){one();if(Math.random()<.3)setTimeout(one,rand(140,380));}setTimeout(tick,rand(2600,6000));}
- setTimeout(tick,1200);})();
-let lastW=innerWidth,rz=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{paintTw(TW,17);placeOrbs();},200);});
+ function tick(){if(!document.hidden)one();setTimeout(tick,rand(4000,6000));}
+ setTimeout(tick,2000);})();
+let lastW=innerWidth,rz=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>paintTw(TW,17),200);});
 
 /* signed in: the Light and the masterclass in progress come from the account (only this student's own rows) */
 if(st.user&&st.user.token&&st.user.id!=='demo'){
