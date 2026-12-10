@@ -105,9 +105,9 @@
 /* client, Dec 2026: stepping through the door, its light floods out softly, like the doors of YouPartner:
    a wash that only fades (no hard edges) and a soft core that grows from the door, then everything fades into the space */
 #flash{position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:8;pointer-events:none;opacity:0;overflow:hidden;
- background:radial-gradient(circle at var(--fx,50%) var(--fy,55%),#FFF6E8 0%,color-mix(in srgb,#FFC98A 58%,#0A1222) 48%,#03060E 100%);transition:opacity .6s ease}
+ background:radial-gradient(circle at var(--fx,50%) var(--fy,55%),#F2F8FF 0%,#BFDCFF 22%,color-mix(in srgb,#5E8FD6 72%,#0A1222) 48%,#14284A 72%,#03060E 100%);transition:opacity .6s ease}   /* cloud white and sky blue: what the visitor sees inside the door */
 #flash i{position:absolute;left:var(--fx,50%);top:var(--fy,55%);width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;border-radius:50%;
- background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.92) 30%,rgba(255,214,150,.55) 64%,transparent 100%);transform:scale(.12);transition:transform .95s cubic-bezier(.3,.6,.2,1)}
+ background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.94) 30%,rgba(191,220,255,.6) 62%,transparent 100%);transform:scale(.12);transition:transform .95s cubic-bezier(.3,.6,.2,1)}
 #flash.on{opacity:1}#flash.on i{transform:scale(2.6)}
 #flash.out{opacity:0;transition:opacity .8s ease}#flash.out i{transform:scale(2.6);transition:none}
 </style>
