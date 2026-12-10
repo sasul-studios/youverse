@@ -166,6 +166,20 @@ if(DEMO==='back')LAST=Date.now()-6*864e5;
 const locked=()=>!!LAST&&Date.now()-LAST<WAIT;
 const openOn=()=>new Date(LAST+WAIT).toLocaleDateString(lang==='ar'?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
 const LOCK={ar:d=>'يمكنك إعادة الاختبار بعد شهر من آخر اختبار، ابتداءً من '+d+'.',en:d=>'You can retake the test one month after your last one, from '+d+'.'};
+const SOON={ar:{h:'سبق أن أجريت الاختبار هذا الشهر',p:d=>'هذا البريد أجرى اختبار الضوء خلال الشهر الماضي. يمكنك إعادة الاختبار ابتداءً من '+d+'، وحتى ذلك الحين ضوؤك السابق ينتظرك في عالمك.',home:'الصفحة الرئيسية'},
+ en:{h:'You have taken the test this month',p:d=>'This email took the Light test in the last month. You can take it again from '+d+'. Until then, your Light is waiting for you in your World.',home:'Home'}};
+function saveResult(){   /* save the result (row-level security: visitors can add, only the admin reads); the database refuses a second one within a month */
+ if(S.saved||!window.supabase){S.saved=true;return Promise.resolve({ok:true});}
+ const id=crypto.randomUUID?crypto.randomUUID():undefined;
+ return Promise.resolve().then(()=>window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm',{auth:{persistSession:false}})
+  .from('test_results').insert({id,name:(S.name||'').trim().slice(0,80)||null,email:S.email||null,lang,answers:S.ans,light:S.light,plan_requested:!!S.email}))
+  .then(({error})=>{
+   if(error&&/retake_too_soon/.test(error.message||'')){const d=/^\d{4}-\d{2}-\d{2}$/.test(error.details||'')?error.details:null,open=d?new Date(d+'T12:00:00'):new Date(Date.now()+WAIT);
+    LAST=open.getTime()-WAIT;try{localStorage.setItem('yvTestAt',String(LAST));}catch(x){}
+    return {blocked:true,opens:open.toLocaleDateString(lang==='ar'?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'})};}
+   S.saved=true;LAST=Date.now();try{localStorage.setItem('yvTestAt',String(LAST));if(!error&&id)localStorage.setItem('yvResultId',id);}catch(x){}
+   if(error)console.warn('result not saved',error.message);return {ok:!error};})
+  .catch(x=>{S.saved=true;LAST=Date.now();try{localStorage.setItem('yvTestAt',String(LAST));}catch(y){}console.warn('result not saved',x&&x.message);return {ok:false};});}
 const lockNote=()=>`<p class="lockn">${YVI('lock',15,'currentColor',2)}<span>${esc(LOCK[lang](openOn()))}</span></p>`;
 if(ME.l&&(!AGAIN||locked()))Object.assign(S,{screen:'back',light:ME.l,saved:true});
 const HALO=cls=>`<div class="halo ${cls}" id="halo">${['#7FB2FF','#F2A93B','#5CE1E6','#F08BB4','#A99BFF'].map((c,i)=>`<div class="ring r${i+1}"><i style="--c:${c}"></i></div>`).join('')}<div class="coreW"><div class="orb"></div></div></div>`;
@@ -200,6 +214,11 @@ function render(anim){const t=T();let h='';document.body.className=(S.screen==='
   <p class="tag serif" style="color:${c}">${esc(L.tagline)}</p><p class="lead">${esc(t.emailText)}</p>
   <input class="field" id="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="${esc(t.emailField)}" value="${esc(S.email)}">
   <p class="err" id="err"></p><button class="btn" id="reveal" type="button" style="margin-top:4px">${esc(t.emailBtn)}</button><p class="note">${esc(t.emailNote)}</p></section>`;}
+ else if(S.screen==='soon'){const z=SOON[lang];
+  h=`<section class="screen c" style="--c:#A99BFF"><div class="orb" style="--c:#A99BFF">${YVI('lock',36,'#032E36',1.8)}</div><h1 class="serif st" style="--d:.1s">${esc(z.h)}</h1>
+  <p class="lead st" style="--d:.25s">${esc(z.p(S.opens||''))}</p>
+  <div class="st" style="--d:.4s;margin-top:26px"><a class="btn" href="finder.html${lang==='en'?'?lang=en':''}">${esc(BK[lang].world)}</a></div>
+  <div class="st" style="--d:.5s;margin-top:14px"><a class="link" href="home.html${lang==='en'?'?lang=en':''}">${esc(z.home)}</a></div></section>`;}
  else if(S.screen==='back'){const L=t.lights[S.light],c=D.COLORS[S.light],b=BK[lang];
   h=`<section class="screen c" style="--c:${c}"><div class="orb" style="--c:${c}">${YVI(S.light,40,"#032E36",1.6)}</div>
   <h2 class="bkh serif st" style="--d:.1s">${esc(b.hello(S.name.trim()))}</h2><p class="bkl st" style="--d:.2s">${esc(b.lead)}</p>
@@ -231,18 +250,19 @@ function bind(){const t=T(),on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
  if(S.screen==='back'){on('#see',()=>go('result'));on('#again',()=>{Object.assign(S,{ans:Array(10).fill(null),light:null,worldOpen:false,saved:false,email:''});go('welcome');});}
  if(S.screen==='q'){app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.ans[S.q]=+b.dataset.k;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('#next').disabled=false;});
   on('#back',()=>{if(S.q===0)return;go('q',{q:S.q-1});});
-  on('#next',()=>{if(S.ans[S.q]==null)return;const n=S.q+1;if(n===10){S.light=score();LAST=Date.now();try{localStorage.setItem('yvTestAt',String(LAST));}catch(x){}go('loading');return;}   /* a finished test: the month starts now */
+  on('#next',()=>{if(S.ans[S.q]==null)return;const n=S.q+1;if(n===10){S.light=score();go('loading');return;}
    if(t.notes[n])go('note',{q:n});else go('q',{q:n});});}
  if(S.screen==='note')on('#next',()=>go('q',{q:S.q}));
  if(S.screen==='loading'){const box=$('#msgs');let k=0;const tick=()=>{if(S.screen!=='loading')return;
    if(k<t.loading.length){box.innerHTML=`<span>${esc(T().loading[k])}</span>`;k++;setTimeout(tick,1050);}else{$('#halo').classList.add('merge');setTimeout(()=>{if(S.screen==='loading')go('email');},1000);}};tick();}
  if(S.screen==='email'){const e=$('#email'),err=$('#err');e.oninput=()=>{S.email=e.value;e.classList.remove('bad');err.textContent='';};
   e.onkeydown=ev=>{if(ev.key==='Enter')$('#reveal').click();};
-  on('#reveal',()=>{const v=e.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.classList.add('bad');err.textContent=t.emailError;e.focus();return;}S.email=v;go('result');});}
+  on('#reveal',async()=>{const v=e.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.classList.add('bad');err.textContent=t.emailError;e.focus();return;}S.email=v;
+   const b=$('#reveal');b.disabled=true;const r=await saveResult();if(S.screen!=='email')return;b.disabled=false;
+   if(r.blocked){go('soon',{opens:r.opens});return;}   /* a result within the month is not counted, so it is not shown */
+   go('result');});}
  if(S.screen==='result'){try{localStorage.setItem('yvLight',S.light);}catch(x){}
- if(!S.saved&&window.supabase){S.saved=true;   /* save the result (row-level security: visitors can add, only the admin reads) */
-  try{window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm',{auth:{persistSession:false}})
-   .from('test_results').insert({id:(()=>{const id=(crypto.randomUUID?crypto.randomUUID():null);try{if(id)localStorage.setItem('yvResultId',id);}catch(x){}return id||undefined;})(),name:(S.name||'').trim().slice(0,80)||null,email:S.email||null,lang,answers:S.ans,light:S.light,plan_requested:!!S.email}).then(({error})=>{if(error)console.warn('result not saved',error.message);});}catch(x){}}   /* the site header shows "Your Light: …" */
+ if(!S.saved)saveResult();   /* the site header shows "Your Light: …" */
  const txt=$('#stext').textContent;
   on('#enter',()=>{S.worldOpen=true;render(false);});
   on('#peek',e=>{e.preventDefault();try{sessionStorage.setItem('yvWorld',S.light);}catch(x){}location.href='app.html#youfinder'+(lang==='en'?'-en':'');});
