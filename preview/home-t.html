@@ -65,16 +65,18 @@ html body .ys-burger{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px
 .hero .eb,.hero h1,.hero .sub,.me,.worlds,.one,.me-k{position:relative;z-index:1}
 /* signed in (or back after the test): their own world - their Light's planet, an orbit with three moons (the three worlds), their next step */
 .me{text-align:center;padding:4px 0 6px}
-.me .pl{--bs:118px;position:relative;width:var(--bs);height:var(--bs);margin:34px auto 40px}
-.me .pl:before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 26%,transparent),transparent)}
-.me .lt{position:absolute;inset:0;z-index:2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--k) 25%,#06101E);
+.me .pl{--ps:180px;position:relative;width:var(--ps);height:var(--ps);margin:10px auto 16px}
+.me .pl:before{content:"";position:absolute;inset:-46%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 30%,transparent),transparent)}
+.me .pl>img{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;animation:fl 10s ease-in-out infinite alternate}
+/* no Light yet: a glass emblem waits where the planet will be */
+.me .lt{position:absolute;inset:18%;z-index:2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--k) 25%,#06101E);
  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.2) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.12) 100%),linear-gradient(180deg,color-mix(in srgb,var(--k) 92%,transparent),color-mix(in srgb,var(--k) 70%,transparent));
  border:1px solid color-mix(in srgb,var(--k) 30%,rgba(255,255,255,.85));
  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -16px 30px -14px rgba(255,255,255,.5),inset 0 0 26px color-mix(in srgb,var(--k) 35%,transparent),0 24px 60px -20px color-mix(in srgb,var(--k) 90%,transparent),0 0 110px -30px color-mix(in srgb,var(--k) 80%,transparent);
  animation:fl 10s ease-in-out infinite alternate}
 @keyframes fl{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
-.orb{--os:calc(var(--bs)*2.5);position:absolute;left:50%;top:50%;width:var(--os);height:var(--os);margin:calc(var(--os)/-2) 0 0 calc(var(--os)/-2);transform:rotate(-14deg) scaleY(.32);pointer-events:none;z-index:1}
-.orb.o2{--os:calc(var(--bs)*3.05);z-index:0}
+.orb{--os:calc(var(--ps)*2);position:absolute;left:50%;top:50%;width:var(--os);height:var(--os);margin:calc(var(--os)/-2) 0 0 calc(var(--os)/-2);transform:rotate(-14deg) scaleY(.32);pointer-events:none;z-index:1}
+.orb.o2{--os:calc(var(--ps)*2.3);z-index:0}
 .orb.fr{z-index:3;clip-path:inset(50% 0 0 0)}
 .orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .orb ellipse{fill:none;stroke:color-mix(in srgb,var(--k) 62%,transparent);stroke-width:1.5}
@@ -181,7 +183,7 @@ footer small{font-size:13px;color:#9FC3C8}
 @media (max-width:640px){
  .wrap{padding:0 18px}
  .hero{padding:40px 0 52px}.hero .sub{font-size:16.5px;margin-bottom:28px}
- .me{padding-top:0}.me .pl{--bs:104px;margin:26px auto 34px}.me .sub{margin-bottom:20px}.me-k{margin-top:34px}
+ .me{padding-top:0}.me .pl{--ps:min(150px,40vw);margin:8px auto 14px}.me .sub{margin-bottom:20px}.me-k{margin-top:34px}
  .cont{gap:10px}
  .w{border-radius:24px}.w .win{border-radius:17px}
  .w .hd{padding:18px 20px 0}.w .es,.w .ln{padding-inline:20px}.w .r,.w .fit{margin-inline:20px}.w .go{margin:16px 20px 20px}
@@ -191,7 +193,7 @@ footer small{font-size:13px;color:#9FC3C8}
  .mc h3{font-size:22px}
  footer .wrap{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion:reduce){#tw canvas,#bks i,.me .lt,.orb .spin,.orb .m{animation:none!important}#mets{display:none}}
+@media (prefers-reduced-motion:reduce){#tw canvas,#bks i,.me .pl>img,.me .lt,.orb .spin,.orb .m{animation:none!important}#mets{display:none}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 </style>
 <script>/* who is visiting: first time, back after the test, or signed in (read from this browser only, before anything is drawn) */
@@ -305,8 +307,8 @@ function meHTML(){const P=T.P,L=st.light&&LN[st.light]?st.light:null,k=L?LC[L]:'
  else if(st.cont){h1=P.hi(first);sub=P.sCont;c={s:P.cont,b:esc(st.cont.t),h:'space.html'+LQ,i:IC.book,p:Math.max(0,Math.min(100,Math.round(st.cont.p)))};}
  else{h1=P.hi(first);sub=P.sNext;c={s:P.next[0],b:P.next[1](LN[L]),h:'finder.html?w='+L+(EN?'&lang=en':''),i:IC.finder};}
  const orb=(cls,moons)=>`<div class="orb ${cls}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="49.5" ry="49.5" vector-effect="non-scaling-stroke"/></svg>${moons?'<div class="spin"><b class="m m1"></b><b class="m m2"></b><b class="m m3"></b></div>':''}</div>`;
- const em=L&&window.YVI?YVI(L,50,'currentColor',1.6):svg(IC.spark,46,'currentColor',1.6);
- return `<div class="me" style="--k:${k}"><div class="pl">${orb('o2',0)}${orb('bk',1)}<span class="lt">${em}</span>${orb('fr',1)}</div>
+ const core=L?`<img src="img/worlds/${L}-640.webp" alt="" width="640" height="640" decoding="async" fetchpriority="high">`:`<span class="lt">${svg(IC.spark,46,'currentColor',1.6)}</span>`;
+ return `<div class="me" style="--k:${k}"><div class="pl">${orb('o2',0)}${orb('bk',1)}${core}${orb('fr',1)}</div>
   ${L?`<span class="pill">${svg(IC.spark,15,k,2)}${P.your}: <b style="color:${k}">${LN[L]}</b></span>`:''}
   <h1 class="serif">${h1}</h1><p class="sub">${sub}</p>
   <a class="cont" href="${c.h}"><span class="th">${svg(c.i,21,k,1.9)}</span><span class="tx"><small>${c.s}</small><b>${c.b}</b>${c.p!=null?`<span class="pr"><span class="bar"><i style="width:${Math.max(4,c.p)}%"></i></span>${c.p}%</span>`:''}</span><span class="go2" aria-hidden="true">${svg(IC.arrow,18,'currentColor',2.2)}</span></a></div>
