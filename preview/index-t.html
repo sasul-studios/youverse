@@ -74,6 +74,10 @@
 .world canvas{position:absolute;display:block;opacity:0}
 #stars{position:absolute;left:0;top:0;width:0;height:0;will-change:opacity}
 #stars canvas{opacity:1;animation:tw var(--d) ease-in-out var(--dl) infinite}
+/* client, Dec 2026: the space behind the door twinkles like the sky around the door (stars drawn once, only their opacity animates) */
+.tw2{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity,transform}
+.tw2 canvas{position:absolute;left:0;top:0;width:100%;height:100%;animation:tw var(--d) ease-in-out var(--dl) infinite}
+#back .tw2{opacity:1;z-index:0}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
 #portal{position:absolute;overflow:hidden}
 .world .glow{mix-blend-mode:screen;mix-blend-mode:plus-lighter}
@@ -96,7 +100,7 @@
  background:linear-gradient(100deg,transparent 0%,rgba(255,236,200,.95) 50%,transparent 100%);animation:sweep 6.5s ease-in-out 3.2s infinite}
 @keyframes sweep{0%{transform:translateX(0)}55%,100%{transform:translateX(-330%)}}
 @media (prefers-reduced-motion:reduce){.callig .ink{-webkit-mask-image:none;mask-image:none}.callig .sh{display:none}}
-.bloom{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 62% at 50% 44%,rgba(255,246,226,.97) 0%,rgba(255,216,154,.78) 36%,rgba(255,180,100,.30) 66%,rgba(255,160,80,0) 100%)}
+.bloom{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 100% 86% at 50% 46%,#FFFBF3 0%,rgba(255,240,212,.96) 34%,rgba(255,214,160,.62) 62%,rgba(255,186,120,.18) 86%,rgba(255,170,100,0) 100%)}   /* the light of the door, as you step through it */
 .bloom.wo{background:radial-gradient(ellipse 90% 80% at 50% 48%,#fffaf2 0%,#fff1dc 55%,#ffe7cb 100%)}   /* full white-out: walking into the light */
 </style>
 <style>
@@ -104,8 +108,8 @@
 #back{display:none;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#04070f}
 html.vb #back{display:flex;align-items:center;justify-content:center}
 html.vb #scene,html.vb .top{display:none}
-.bkbg{position:absolute;inset:-3%;background:#04070f url(v5d/cosmos-2x.webp) center/cover no-repeat;animation:bkz 26s ease-in-out infinite alternate;will-change:transform}
-@media (max-aspect-ratio:1/1){.bkbg{background-image:url(v5/cosmos-2x.webp)}}
+.bkbg{position:absolute;inset:-3%;background:#04070f url(v5d/cosmos-2x.webp?v=20261210b) center/cover no-repeat;animation:bkz 26s ease-in-out infinite alternate;will-change:transform}
+@media (max-aspect-ratio:1/1){.bkbg{background-image:url(v5/cosmos-2x.webp?v=20261210b)}}
 @keyframes bkz{from{transform:scale(1)}to{transform:scale(1.06)}}
 .bkv{position:absolute;inset:0;background:radial-gradient(ellipse 78% 66% at 50% 52%,rgba(2,6,18,.74) 0%,rgba(2,6,18,.6) 55%,rgba(2,6,18,.46) 100%)}   /* a little darker */
 .bklogo{position:absolute;top:20px;inset-inline-start:22px;z-index:2}.bklogo img{height:30px;width:auto;display:block}
@@ -140,7 +144,7 @@ html.vb #scene,html.vb .top{display:none}
  if(st.st!=='new'&&!q.has('intro'))document.documentElement.classList.add('vb');})();</script>
 </head>
 <body>
-<section id="back" aria-label="Youverse"><div class="bkbg"></div><div class="bkv"></div>
+<section id="back" aria-label="Youverse"><div class="bkbg"></div><div class="tw2" id="tw3" aria-hidden="true"></div><div class="bkv"></div>
  <div class="hero bk" id="bk"></div></section>
 <script src="yv-icons.js"></script>
 <script>/* the welcome text and buttons for each kind of visitor (formal Arabic, like the rest of the site) */
@@ -172,6 +176,7 @@ html.vb #scene,html.vb .top{display:none}
     <div class="L" id="skyL"><div id="stars"></div></div>
     <div class="L" id="fgL"><div id="portal"><div class="L" id="cosL"></div></div></div>
   </div>
+  <div class="tw2" id="tw2" aria-hidden="true"></div>
   <div class="line callig" role="img" aria-label="وتَحْسَبُ أنَّكَ جِرْمٌ صَغِيرٌ، وفِيكَ انْطَوَى العَالَمُ الأَكْبَرُ"><div class="cw"><img class="halo" src="img/verse-callig.webp" alt="" width="1217" height="629"><img class="ink" src="img/verse-callig.webp" alt="" width="1217" height="629"><div class="sh"><i></i></div></div></div>
   <div class="bloom" id="bloom"></div>
   <div class="vig" id="vig"></div>
@@ -190,6 +195,19 @@ html.vb #scene,html.vb .top{display:none}
 
 <script>
 const $=id=>document.getElementById(id);
+const SPACE_V='?v=20261210b';   /* version of the space images (they are cached for a day) */
+function paintTw(box,seed){   /* 3 canvases of stars at screen size, each group on its own rhythm, like the stars around the door */
+ if(!box)return;const w=box.clientWidth||innerWidth,h=box.clientHeight||innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ let G=[...box.children];if(!G.length){for(let i=0;i<3;i++){const c=document.createElement('canvas');c.style.setProperty('--d',[2.9,3.9,5.3][i]+'s');c.style.setProperty('--dl',(-1.3*i)+'s');box.appendChild(c);}G=[...box.children];}
+ const xs=G.map(c=>{c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);return x;});
+ let sd=seed;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+ const n=Math.round(Math.min(300,90+w*h/1e6*130));
+ for(let i=0;i<n;i++){const x=xs[i%3],px=rnd()*w,py=rnd()*h,big=rnd()<.09,r=big?1.35+rnd()*.8:.45+Math.pow(rnd(),2)*.95,col=rnd()<.32?'200,222,255':'255,255,255';
+  const g=x.createRadialGradient(px,py,0,px,py,r*(big?4.2:2.6));g.addColorStop(0,'rgba('+col+','+(big?.38:.3)+')');g.addColorStop(1,'rgba('+col+',0)');   /* soft glow */
+  x.fillStyle=g;x.beginPath();x.arc(px,py,r*(big?4.2:2.6),0,6.2832);x.fill();
+  x.fillStyle='rgba('+col+','+(.75+rnd()*.25)+')';x.beginPath();x.arc(px,py,r,0,6.2832);x.fill();                                  /* crisp core */
+  if(big){x.fillStyle='rgba('+col+',.4)';const Ls=r*3.6,lw=.9;x.fillRect(px-Ls,py-lw/2,2*Ls,lw);x.fillRect(px-lw/2,py-Ls,lw,2*Ls);}}}   /* a small cross on the bright ones */
+
 const VB=document.documentElement.classList.contains('vb');   /* returning visitor: the short welcome is shown, the scene is not loaded */
 const sv=$('sv'),hero=$('hero'),scrim=$('scrim'),vig=$('vig'),hint=$('hint'),scene=$('scene'),load=$('load'),bar=$('bar'),stick=$('stick');
 const lines=[...document.querySelectorAll('.line')];
@@ -260,7 +278,7 @@ function startVideo(){
    while scrolling only transforms/opacities change, so the GPU composites it like a video (no redraw, no re-decode) ---------- */
 function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (scene.json + layers) */
  mode='img';sv.style.display='none';
- const world=$('world'),skyL=$('skyL'),fgL=$('fgL'),cosL=$('cosL'),portal=$('portal'),starsEl=$('stars'),bloom=$('bloom');
+ const world=$('world'),skyL=$('skyL'),fgL=$('fgL'),cosL=$('cosL'),portal=$('portal'),starsEl=$('stars'),bloom=$('bloom'),TW=$('tw2');
  world.style.display='block';
  /* geometry: defaults = the first Youverse phone images; scene.json 'geo' overrides them for new images */
  let W=941,H=1672,Q=[470.5,960],OPC=[469.5,888.5],CC=[470.5,836],PORT=[346,649.5,247,478.5];
@@ -298,13 +316,16 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
   const hiL=!lo&&!mid,x3=!!XL&&hiL&&s>=S3;   /* 8x frame once the 4x one would be enlarged */
   setO(L['fg-lo'],!inside&&lo?1:0);setO(L['fg-mid'],!inside&&mid?1:0);setO(L['fg-hi'],!inside&&hiL&&!x3?1:0);if(XL)XL.forEach(c=>setO(c,!inside&&x3?1:0));
   setO(starsEl,1-sstep(SF[0],SF[1],s));
-  setO(bloom,FL?0:BLOOM*sstep(.53,.64,p)*(1-sstep(.67,.77,p)));   /* BLOOM 0 = no white glow when passing the door */
+  /* client, Dec 2026: a warm light as you step through the door, then the space with twinkling stars */
+  setO(bloom,.96*(FL?sstep(FL-.13,FL-.035,p)*(1-sstep(FL+.005,FL+.085,p)):sstep(AP-.11,AP-.03,p)*(1-sstep(AP+.005,AP+.085,p))));
+  setO(TW,FL?ds:sstep(AP-.03,AP+.02,p));
+  {const g='scale('+(1+.07*ease(u)).toFixed(4)+')';if(TW._s!==g){TW._s=g;TW.style.transform=g;}}   /* drifts closer with the space */
  }
  let C3=null;
  const makeTop=()=>{if(topL)return;const src=L['cosmos-2x'];topL=document.createElement('div');topL.className='L';topL.style.opacity='0';
   let c=C3;if(!c){c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d',{alpha:false}).drawImage(src,0,0);}
   place(c,R['cosmos-2x']);c.style.opacity='1';topL.appendChild(c);world.appendChild(topL);};
- const load3=async()=>{try{const r=await fetch(A+'cosmos-3x.webp');if(!r.ok)return;const bm=await createImageBitmap(await r.blob());   /* laptops: sharper space (3x) */
+ const load3=async()=>{try{const r=await fetch(A+'cosmos-3x.webp'+SPACE_V);if(!r.ok)return;const bm=await createImageBitmap(await r.blob());   /* laptops: sharper space (3x) */
   const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d',{alpha:false}).drawImage(bm,0,0);if(bm.close)bm.close();
   place(c,R['cosmos-2x']);c.style.opacity='1';C3=c;if(topL)topL.replaceChild(c,topL.firstChild);}catch(e){}};   /* a copy of the world above the door scene */
  const warm=els=>{   /* show every hidden layer at 0.4% for a few frames, so the graphics chip already holds it when it is needed */
@@ -348,7 +369,7 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
    x.fillStyle='rgb('+col+')';x.beginPath();x.arc(px,py,r,0,6.2832);x.fill();                                                       /* crisp core */
    if(S[2]>1.25){x.fillStyle='rgba('+col+',.45)';const Ls=r*3.4,w=1.1;x.fillRect(px-Ls,py-w/2,2*Ls,w);x.fillRect(px-w/2,py-Ls,w,2*Ls);}});};
  (async()=>{
-  const meta=await (await fetch(A+'scene.json')).json();R=meta.R;STARS=meta.stars;if(meta.bytes)EST=meta.bytes;
+  const meta=await (await fetch(A+'scene.json'+SPACE_V)).json();R=meta.R;STARS=meta.stars;if(meta.bytes)EST=meta.bytes;
   if(meta.geo)({W,H,Q,OPC,CC,PORT,SMAX,AP,C0,C1,SKYH,D,SIN,GF,SF,XF,FLASH,FORCE,IN,BLOOM,S1:S1d,S2:S2d}=Object.assign({W,H,Q,OPC,CC,PORT,SMAX,AP,C0,C1,SKYH,D,SIN,GF,SF,XF,FLASH,FORCE,IN,BLOOM,S1:S1d,S2:S2d},meta.geo));
   place(portal,PORT);   /* the opening (a plain rectangle is enough: the frame covers its corners) */
   HERO0=AP+.05;   /* client, Dec 2026: no verse moment in space - the title comes right after the door */
@@ -361,10 +382,10 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
   mk('cosmos-1x',cosL);mk('cosmos-2x',cosL);
   for(const n of ['in-lo','in-hi','glow','fg-lo','fg-mid','fg-hi'])mk(n,fgL);L.glow.className='glow';
   const prog={},upd=()=>{let g=0,tt=0;for(const n of NAMES){const q=prog[n]||[0,0];g+=q[0];tt+=q[1]||EST[n];}bar.style.width=(g/tt*100).toFixed(1)+'%';};
-  await Promise.all(NAMES.map(async n=>{blobs[n]=await getBlob(A+n+'.webp',(g,t)=>{prog[n]=[g,t];upd();});await paint(n);}));
+  await Promise.all(NAMES.map(async n=>{blobs[n]=await getBlob(A+n+'.webp'+(n.startsWith('cosmos')?SPACE_V:''),(g,t)=>{prog[n]=[g,t];upd();});await paint(n);}));
   paintStars();
   for(const n of NAMES)L[n].addEventListener('contextrestored',()=>paint(n));   /* if the system ever drops a layer, draw it again */
-  ready=true;lastW=innerWidth;lastH=innerHeight;size();
+  ready=true;lastW=innerWidth;lastH=innerHeight;size();paintTw(TW,17);let twz=0;addEventListener('resize',()=>{clearTimeout(twz);twz=setTimeout(()=>paintTw(TW,17),250);});
   requestAnimationFrame(()=>{world.style.opacity='1';release();warm(Object.values(L));if(!mob&&FL)setTimeout(load3,400);if(R['fg-x'])setTimeout(loadX,250);});
  })().catch(err=>{console.error(err);world.style.display='none';startVideo();});
 }
@@ -372,6 +393,7 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
 /* layer sets per screen shape; '' = use the video. Fill DESK when the landscape images are built. */
 const PHONE_SET='v5/',DESK_SET='v5d/';
 if(!VB){if(mob)startLayers(PHONE_SET);else if(DESK_SET)startLayers(DESK_SET);else startVideo();}
+else{paintTw($('tw3'),29);let tz=0;addEventListener('resize',()=>{clearTimeout(tz);tz=setTimeout(()=>paintTw($('tw3'),29),250);});}
 addEventListener('resize',f);
 $('skip').addEventListener('click',()=>lock(false));
 $('skip').addEventListener('click',e=>{e.preventDefault();scrollTo({top:scene.offsetHeight-innerHeight,behavior:'smooth'});});
