@@ -148,19 +148,8 @@ html[lang=en] .chap h3{font-size:20px}
 .steps span{display:block;margin-top:4px;font-size:16px;line-height:1.7;color:rgba(234,244,246,.86)}
 
 /* certificate and the two small cards */
-.certg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.cert{position:relative;aspect-ratio:1.414;border-radius:18px;padding:7%;background:linear-gradient(150deg,#FFFFFF,#F2F7F8);color:#032E36;transform:rotate(-3deg);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.4);transition:transform .6s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.cert:hover{transform:rotate(0) scale(1.02)}
-.cert:before{content:"";position:absolute;inset:12px;border:1.5px solid color-mix(in srgb,var(--c) 55%,#032E36);border-radius:10px;opacity:.6}
-.cert img{height:26px;width:auto;margin-bottom:12px}
-.cert .ct{font-family:Amiri,serif;font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
-html[lang=en] .cert .ct{font-family:Lora,serif}
-.cert .to{font-size:13px;color:#4E6A70;margin-top:10px}
-.cert .who{font-family:Amiri,serif;font-size:clamp(22px,2.3vw,30px);color:#127F87;margin-top:2px;border-bottom:1px dashed #9FC3C8;padding:0 26px 4px}
-html[lang=en] .cert .who{font-family:Lora,serif;font-style:italic}
-.cert>*{max-width:100%}
-.cert .for{font-size:13px;color:#4E6A70;margin-top:10px;line-height:1.7;max-width:78%}.cert .for b{color:#032E36}
-.cert .seal{position:absolute;bottom:9%;inset-inline-end:8%;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,#fff),0 8px 20px -6px color-mix(in srgb,var(--c) 80%,transparent);color:#032E36}
+.certw{max-width:760px}
+.certw .eyebrow{font-size:16px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .mini .glass{padding:20px}
 .mini h3{margin:0;font-size:22px;color:#fff;display:flex;align-items:center;gap:8px}
@@ -211,8 +200,7 @@ html[dir=rtl] .pbar{padding:10px 18px 10px 10px}
  .path li:nth-of-type(even){margin-top:0}
  .path li:nth-of-type(odd) .node,.path li:nth-of-type(even) .node{inset-inline-start:-40px;inset-inline-end:auto;top:26px}
  .chap{padding:18px 18px}.chap h3{font-size:21px}
- .story,.certg{grid-template-columns:1fr;gap:30px}
- .cert{max-width:440px;width:100%;justify-self:center;padding:8% 7% 10%}.cert img{height:22px;margin-bottom:8px}.cert .seal{width:44px;height:44px;bottom:7%;inset-inline-end:6%}.cert .seal svg{width:20px;height:20px}
+ .story{grid-template-columns:1fr;gap:30px}
  .pbar{display:flex}
  .faces{grid-template-columns:repeat(2,1fr)}.faces .fc{width:104px;height:104px;font-size:36px}
  .yf .fw{flex-direction:column;align-items:flex-start}
@@ -246,8 +234,7 @@ const T=en?{title:'YouFinder - Youverse',root:'YouFinder',light:'Light',name:'[N
   ch:n=>'[Chapter '+n+' title]',fmt:['Video','Podcast','PDF'],dur:'[Length]',
   lH:'What will you learn?',learn:['[First point]','[Second point]','[Third point]','[Fourth point]'],
   sH:'My story',sP:'[Their story: where they started and how they found their path]',steps:[['The start','[A line about the start]'],['The turning point','[A line about the turning point]'],['Today','[A line about today]']],
-  cH:'A certificate in your name',cP:'It is issued automatically when you finish the chapters and pass the short quiz, and you can share it or download it.',
-  cT:'Certificate of Completion',cTo:'Presented to',cYou:'Your name here',cFor:'for completing the masterclass',
+  cP:'It is issued automatically when you finish the chapters and pass the short quiz, and you can share it or download it.',
   askH:'Ask the YouFinder',askP:'Send your question after you join, and the answer reaches your email.',rateH:'Ratings',rateP:'Ratings appear after the first learners.',
   moreH:w=>'More YouFinders in '+w,back:w=>'Back to '+w,none:'No other characters in this world yet.',
   vSoon:'The intro video is added when the masterclass content arrives.',pSoon:'Joining opens soon, once payment is switched on.',
@@ -261,8 +248,7 @@ const T=en?{title:'YouFinder - Youverse',root:'YouFinder',light:'Light',name:'[N
   ch:n=>'[عنوان الفصل '+n+']',fmt:['فيديو','بودكاست','PDF'],dur:'[المدة]',
   lH:'ماذا ستتعلم؟',learn:['[النقطة الأولى]','[النقطة الثانية]','[النقطة الثالثة]','[النقطة الرابعة]'],
   sH:'قصتي',sP:'[قصة الشخصية: من أين بدأت، وكيف وجدت طريقها]',steps:[['البداية','[سطر عن البداية]'],['نقطة التحوّل','[سطر عن نقطة التحوّل]'],['اليوم','[سطر عن اليوم]']],
-  cH:'شهادة باسمك',cP:'تصدر تلقائياً بعد إنهاء الفصول واجتياز الاختبار القصير، ويمكنك مشاركتها أو تحميلها.',
-  cT:'شهادة إتمام',cTo:'تُمنح إلى',cYou:'اسمك هنا',cFor:'لإتمام ماستركلاس',
+  cP:'تصدر تلقائياً بعد إنهاء الفصول واجتياز الاختبار القصير، ويمكنك مشاركتها أو تحميلها.',
   askH:'اسأل اليوفايندر',askP:'أرسل سؤالك بعد الاشتراك، ويصلك الرد على بريدك.',rateH:'تقييم المشتركين',rateP:'يظهر التقييم بعد أول المشتركين.',
   moreH:w=>'يوفايندرز آخرون في '+w,back:w=>'عُد إلى '+w,none:'لا توجد شخصيات أخرى في هذا العالم بعد.',
   vSoon:'يُضاف الفيديو التعريفي عند وصول محتوى الماستركلاس.',pSoon:'يُفتح الاشتراك قريباً عند تفعيل الدفع.',
@@ -352,11 +338,10 @@ $('#app').innerHTML=`
  <ol class="steps">${T.steps.map(([h,t])=>`<li><span class="dot"></span><div><b>${h}</b><span>${t}</span></div></li>`).join('')}</ol>
 </div></section>
 
-<section class="sec" id="cert"><div class="wrap certg">
- <div class="cert" aria-hidden="true"><img src="img/logo-h128.webp" alt=""><div class="ct">${T.cT}</div><div class="to">${T.cTo}</div><div class="who">${T.cYou}</div><div class="for">${T.cFor} <b>${T.mcTitle}</b></div><span class="seal">${ic(k,26,'#032E36',1.8)}</span></div>
- <div><div class="eyebrow">${ic('award',17)}${T.stats[3][1]}</div><h2>${T.cH}</h2><p class="lead">${T.cP}</p>
-  <div class="mini"><div class="glass"><h3>${ic('chat',20)}${T.askH}</h3><p>${T.askP}</p></div><div class="glass"><h3>${ic('sparkle',20)}${T.rateH}</h3><div class="stars5" aria-hidden="true">★★★★★</div><p>${T.rateP}</p></div></div></div>
-</div></section>
+<section class="sec" id="cert"><div class="wrap"><div class="certw">
+ <div class="eyebrow">${ic('award',17)}${T.stats[3][1]}</div><p class="lead">${T.cP}</p>
+ <div class="mini"><div class="glass"><h3>${ic('chat',20)}${T.askH}</h3><p>${T.askP}</p></div><div class="glass"><h3>${ic('sparkle',20)}${T.rateH}</h3><div class="stars5" aria-hidden="true">★★★★★</div><p>${T.rateP}</p></div></div>
+</div></div></section>
 
 <section class="sec" id="more"><div class="wrap">
  <div class="morebar"><div><div class="eyebrow">${ic(k,17,c)}${LN}</div><h2>${T.moreH(W.world)}</h2></div><a class="btn" href="${wl}">${T.back(W.world)}</a></div>
