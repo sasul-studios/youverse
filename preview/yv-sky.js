@@ -4,7 +4,8 @@
    4 to 6 seconds a meteor with a long thin tail, from a different place each time and in either direction.
    Everything that moves only changes transform or opacity, so scrolling stays smooth. Nothing moves for visitors who ask for less motion.
    The bottom of the sky is one flat violet, the same colour as the page behind it: Safari on iOS 26 never draws a fixed layer under its
-   floating bottom bar and shows the page colour there instead, so the sky and that strip now meet without a line (client, Dec 2026). */
+   floating bottom bar and shows the page colour there instead, so the sky and that strip now meet without a line (client, Dec 2026).
+   At the end of the page that strip sits under the footer, so once the footer reaches the bar the page colour turns the footer's navy. */
 (function(){
 if(document.getElementById('sky'))return;
 const css=`html{background:#282066}   /* = the flat bottom of the sky below */
@@ -56,4 +57,14 @@ const TW=sky.querySelector('#tw');paintTw(TW,17);
  function tick(){if(!document.hidden)one();setTimeout(tick,rand(4000,6000));}
  setTimeout(tick,2000);})();
 let lastW=innerWidth,rz=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>paintTw(TW,17),200);});
+/* the page colour follows the footer: the sky's violet while the footer is below the phone's bottom bar, the footer's navy once it
+   reaches the bar, so under the footer at the end of the page there is navy, not violet. The bar's top edge is read from a fixed probe
+   at bottom:0 (Safari keeps fixed layers above its bar). Checked once per frame at most, only while scrolling or resizing. */
+(function(){const pr=document.createElement('i');pr.setAttribute('aria-hidden','true');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none';document.body.appendChild(pr);
+ const R=document.documentElement;let ft=null,on=null,q=0;
+ const chk=()=>{q=0;if(!ft||!ft.isConnected)ft=[...document.querySelectorAll('footer,.yf')].pop()||null;
+  const v=!!ft&&ft.getBoundingClientRect().top<pr.getBoundingClientRect().top;if(v!==on){on=v;R.style.backgroundColor=v?'#0A0B20':'';}};
+ const ask=()=>{if(!q)q=requestAnimationFrame(chk);};
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);document.addEventListener('DOMContentLoaded',ask);
+ if(window.ResizeObserver)new ResizeObserver(ask).observe(document.body);ask();})();
 })();
