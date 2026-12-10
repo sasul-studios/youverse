@@ -37,6 +37,7 @@ section{scroll-margin-top:84px}
             radial-gradient(ellipse 36% 30% at 78% 20%,color-mix(in srgb,var(--c) 10%,transparent),transparent 72%),
             radial-gradient(ellipse 60% 40% at 60% 110%,rgba(60,90,160,.16),transparent 70%)}
 html[dir=ltr] .neb{transform:scaleX(-1)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(3,6,14,0) 0%,rgba(3,6,14,.55) 45%,var(--bg) 100%)}   /* the sky fades into the page: no line where the hero ends */
 .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
 .crumb{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--mut);padding:7px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(6,11,22,.55)}
 .crumb a{text-decoration:none}.crumb a:hover{color:#fff}.crumb b{color:var(--c);font-weight:800}
