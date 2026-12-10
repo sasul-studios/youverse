@@ -126,6 +126,7 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 @keyframes glowIn{0%{opacity:0;filter:blur(10px);text-shadow:none}60%{opacity:1;filter:blur(0);text-shadow:0 0 40px rgba(92,225,230,1)}100%{opacity:1;filter:none;text-shadow:0 0 24px rgba(92,225,230,.5)}}
 .still .st{animation:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lockn{display:flex;align-items:flex-start;justify-content:center;gap:8px;max-width:440px;margin:18px auto 0;font-size:14px;line-height:1.8;color:rgba(234,244,246,.72);text-align:start}.lockn svg{flex:none;margin-top:4px;color:var(--c,#5CE1E6)}
 </style>
 <link rel="preload" as="image" href="img/logo-light.webp">
 <style>html,body{overscroll-behavior-y:none}a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -159,7 +160,14 @@ const ME=(()=>{if(DEMO==='back')return {l:'H',n:new URLSearchParams(location.sea
  if(s&&s.user){uid=s.user.id;const m=s.user.user_metadata||{};if(!n)n=String(m.full_name||'').trim().split(/\s+/)[0]||'';if(!l&&m.light)l=m.light;}}catch(e){}
  return {l:/^[HFOSC]$/.test(l||'')?l:null,n,uid};})();
 S.name=ME.n;
-if(ME.l&&!AGAIN)Object.assign(S,{screen:'back',light:ME.l,saved:true});
+/* client, Dec 2026: the test can be retaken one month after the last one, not at any time */
+const WAIT=30*864e5;let LAST=null;try{const v=+localStorage.getItem('yvTestAt');if(v>0)LAST=v;}catch(e){}
+if(DEMO==='back')LAST=Date.now()-6*864e5;
+const locked=()=>!!LAST&&Date.now()-LAST<WAIT;
+const openOn=()=>new Date(LAST+WAIT).toLocaleDateString(lang==='ar'?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+const LOCK={ar:d=>'يمكنك إعادة الاختبار بعد شهر من آخر اختبار، ابتداءً من '+d+'.',en:d=>'You can retake the test one month after your last one, from '+d+'.'};
+const lockNote=()=>`<p class="lockn">${YVI('lock',15,'currentColor',2)}<span>${esc(LOCK[lang](openOn()))}</span></p>`;
+if(ME.l&&(!AGAIN||locked()))Object.assign(S,{screen:'back',light:ME.l,saved:true});
 const HALO=cls=>`<div class="halo ${cls}" id="halo">${['#7FB2FF','#F2A93B','#5CE1E6','#F08BB4','#A99BFF'].map((c,i)=>`<div class="ring r${i+1}"><i style="--c:${c}"></i></div>`).join('')}<div class="coreW"><div class="orb"></div></div></div>`;
 const T=()=>D[lang],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function setLang(l){lang=l;const t=T();document.documentElement.lang=l;document.documentElement.dir=t.dir;
@@ -197,7 +205,7 @@ function render(anim){const t=T();let h='';document.body.className=(S.screen==='
   <h2 class="bkh serif st" style="--d:.1s">${esc(b.hello(S.name.trim()))}</h2><p class="bkl st" style="--d:.2s">${esc(b.lead)}</p>
   <h1 class="title serif st" style="--d:.3s">${esc(t.lightTitle(L.name))}</h1><p class="tag serif st" style="--d:.45s">${esc(L.tagline)}</p>
   <div class="st" style="--d:.6s;margin-top:30px"><a class="btn" href="finder.html${lang==='en'?'?lang=en':''}">${esc(b.world)}</a></div>
-  <div class="row st" style="--d:.7s;justify-content:center;max-width:440px;margin:14px auto 0"><button class="btn2" id="see" type="button">${esc(b.see)}</button><button class="btn2" id="again" type="button">↻ ${esc(b.again)}</button></div></section>`;}
+  <div class="row st" style="--d:.7s;justify-content:center;max-width:440px;margin:14px auto 0"><button class="btn2" id="see" type="button">${esc(b.see)}</button>${locked()?'':`<button class="btn2" id="again" type="button">↻ ${esc(b.again)}</button>`}</div>${locked()?`<div class="st" style="--d:.8s">${lockNote()}</div>`:''}</section>`;}
  else if(S.screen==='result'){const L=t.lights[S.light],c=D.COLORS[S.light],name=S.name.trim()||t.you,share=t.shareText(L.name,L.tagline);
   h=`<section class="screen" style="--c:${c}"><div class="c"><div class="orb" style="--c:${c}">${YVI(S.light,40,"#032E36",1.6)}</div>
   <p class="hello">${esc(t.greeting(name))}</p><h1 class="title serif">${esc(t.lightTitle(L.name))}</h1>
@@ -212,7 +220,7 @@ function render(anim){const t=T();let h='';document.body.className=(S.screen==='
   ${S.email?`<div class="card sec sent"><span style="display:flex">${YVI("mail",24)}</span><span>${esc(t.planSent(S.email))}</span></div>`:''}
   <div class="card sec"><h3>${YVI("sparkle",19)} ${esc(t.shareTitle)}</h3><div class="sharebox" id="stext">${esc(share)}</div>
    <div class="row"><button class="btn2 main" id="copy" type="button">${esc(t.copy)}</button><button class="btn2" id="share" type="button">${esc(t.share)}</button></div></div>
-  <div class="c"><button class="link" id="retake" type="button" style="margin-top:18px">↻ ${esc(t.retake)}</button></div></section>`;}
+  <div class="c">${locked()?lockNote():`<button class="link" id="retake" type="button" style="margin-top:18px">↻ ${esc(t.retake)}</button>`}</div></section>`;}
  app.innerHTML=h;app.classList.toggle('still',!anim);if(!anim)app.querySelectorAll('.screen').forEach(e=>e.style.animation='none');
  if(anim)scrollTo({top:0,behavior:'instant'});bind();}
 function bind(){const t=T(),on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
@@ -223,7 +231,7 @@ function bind(){const t=T(),on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
  if(S.screen==='back'){on('#see',()=>go('result'));on('#again',()=>{Object.assign(S,{ans:Array(10).fill(null),light:null,worldOpen:false,saved:false,email:''});go('welcome');});}
  if(S.screen==='q'){app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.ans[S.q]=+b.dataset.k;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('#next').disabled=false;});
   on('#back',()=>{if(S.q===0)return;go('q',{q:S.q-1});});
-  on('#next',()=>{if(S.ans[S.q]==null)return;const n=S.q+1;if(n===10){S.light=score();go('loading');return;}
+  on('#next',()=>{if(S.ans[S.q]==null)return;const n=S.q+1;if(n===10){S.light=score();LAST=Date.now();try{localStorage.setItem('yvTestAt',String(LAST));}catch(x){}go('loading');return;}   /* a finished test: the month starts now */
    if(t.notes[n])go('note',{q:n});else go('q',{q:n});});}
  if(S.screen==='note')on('#next',()=>go('q',{q:S.q}));
  if(S.screen==='loading'){const box=$('#msgs');let k=0;const tick=()=>{if(S.screen!=='loading')return;
@@ -246,6 +254,10 @@ function burst(cb){const h=$('#halo');if(!h||matchMedia('(prefers-reduced-motion
  document.body.appendChild(b);setTimeout(cb,520);setTimeout(()=>b.remove(),1000);}
 {const sp=$('#spot');let q=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||q)return;q=requestAnimationFrame(()=>{q=0;sp.style.setProperty('--x',e.clientX+'px');sp.style.setProperty('--y',e.clientY+'px');});},{passive:true});}
 setLang(lang);
+/* signed in: the date of the last test comes from the account too */
+if(ME.uid&&window.supabase&&DEMO!=='back'){try{window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm')
+ .from('test_results').select('created_at').eq('user_id',ME.uid).order('created_at',{ascending:false}).limit(1).then(({data})=>{const v=data&&data[0]&&Date.parse(data[0].created_at);
+  if(v&&(!LAST||v>LAST)){LAST=v;try{localStorage.setItem('yvTestAt',String(v));}catch(x){}if(locked()&&ME.l&&S.screen==='welcome'&&AGAIN)Object.assign(S,{screen:'back',light:ME.l,saved:true});if(S.screen!=='q'&&S.screen!=='note'&&S.screen!=='loading')render(false);}}).catch(()=>{});}catch(x){}}
 /* signed in on a new device: the Light comes from the account */
 if(ME.uid&&!ME.l&&!AGAIN&&window.supabase){try{window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm')
  .from('profiles').select('light').eq('id',ME.uid).single().then(({data})=>{const l=data&&data.light;if(/^[HFOSC]$/.test(l||'')&&S.screen==='welcome'){try{localStorage.setItem('yvLight',l);}catch(x){}Object.assign(S,{light:l,saved:true});go('back');}}).catch(()=>{});}catch(x){}}

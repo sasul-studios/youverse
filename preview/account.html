@@ -113,7 +113,7 @@ const L=EN?{
  eName:'يُرجى إدخال اسمك.',eMail:'يُرجى إدخال بريد إلكتروني صحيح.',ePass:'يجب ألا تقل كلمة المرور عن 8 أحرف.',eAge:'يُرجى اختيار فئتك العمرية.',ePar:'يُرجى إدخال اسم وليّ الأمر وبريده الإلكتروني الصحيح.',eTerms:'يُرجى الموافقة على الشروط والأحكام.',eSame:'كلمتا المرور غير متطابقتين.',
  eLogin:'البريد أو كلمة المرور غير صحيحة.',eConfirm:'يُرجى تأكيد بريدك الإلكتروني أولاً عبر الرابط المرسل إليك.',eExists:'هذا البريد مسجّل مسبقاً. يُرجى تسجيل الدخول.',eRate:'محاولات كثيرة. يُرجى الانتظار دقيقة ثم المحاولة مجدداً.',eNet:'تعذّر الاتصال بالخادم. يُرجى التحقق من اتصالك بالإنترنت.',
  done:'تم تغيير كلمة المرور. جارٍ نقلك إلى مساحتك…',welcome:'تم تسجيل الدخول. جارٍ نقلك إلى مساحتك…',out:'تم تسجيل الخروج.'};
-const LQ=EN?'?lang=en':'',NEXT=(()=>{const n=Q.get('next')||'';return /^[a-z\-]+\.html(\?[\w=&%\-]*)?$/i.test(n)?n:'space.html'+LQ;})();
+const LQ=EN?'?lang=en':'',NEXT=(()=>{const n=Q.get('next')||'';return /^[a-z\-]+\.html(\?[\w=&%\-]*)?$/i.test(n)?n:'home.html'+LQ;})();
 $('#lang').textContent=EN?'ع':'EN';{const u=new URLSearchParams();if(!EN)u.set('lang','en');['mode','demo'].forEach(k=>{if(Q.get(k))u.set(k,Q.get(k));});$('#lang').href=location.pathname.split('/').pop()+(u.toString()?'?'+u:'');}   /* stays on this page (the test copy too) */
 $('#logo').href='home.html'+(EN?'?lang=en':'');
 $('#sh').textContent=L.sh;$('#sp').textContent=L.sp;
@@ -216,7 +216,7 @@ const SUBMIT={
   const p=$('#p').value,p2=$('#p2').value;if(p.length<8)return bad('p',L.ePass);if(p!==p2)return bad('p2',L.eSame);
   busy(true);const {error}=await SB.auth.updateUser({password:p});busy(false);
   if(error)return err(mapErr(error));
-  $('#box').innerHTML=V.msg(L.done);setTimeout(()=>location.replace('space.html'+LQ),1200);
+  $('#box').innerHTML=V.msg(L.done);setTimeout(()=>location.replace('home.html'+LQ),1200);
  }
 };
 

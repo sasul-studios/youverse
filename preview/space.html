@@ -52,6 +52,7 @@ input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px
 
 /* phones: form fields at 16px so iPhone does not zoom the page in when a field is tapped */
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+.b.off{opacity:.55;cursor:default;pointer-events:none}.waitn{margin:8px 0 0;font-size:13px;color:#4E6A70;width:100%}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic=(n,s=18,c)=>window.YVI?YVI(n,s,c):'';
 const LT={H:{ar:'ضوء الأفق',en:'Horizon Light',w:['عالم المؤسسين','Founders world'],c:'#7FB2FF'},F:{ar:'ضوء الصانع',en:'Forge Light',w:['عالم الصنّاع','Makers world'],c:'#F2A93B'},O:{ar:'ضوء المدار',en:'Orbit Light',w:['عالم التأثير','Influence world'],c:'#5CE1E6'},S:{ar:'ضوء الشرارة',en:'Spark Light',w:['عالم المبدعين','Creators world'],c:'#F08BB4'},C:{ar:'ضوء البوصلة',en:'Compass Light',w:['عالم الاكتشاف','Explorers world'],c:'#A99BFF'}};
-const T=EN?{hi:'Hello',space:'My Space',nolight:'You have not taken the test yet',retake:'Take the test again',take:'Take the test',explore:'Explore your world',
+const T=EN?{hi:'Hello',space:'My Space',nolight:'You have not taken the test yet',retake:'Take the test again',wait:d=>'You can retake the test from '+d+'.',take:'Take the test',explore:'Explore your world',
  pend:'Your parent or guardian has not approved your account yet. You can browse and learn, and booking sessions opens after their approval.',
  mc:'Masterclasses',ss:'Sessions',sub:'Subscription',none:'None',until:'until',
  learn:'Continue learning',noLearn:'No masterclasses yet.',browse:'Browse masterclasses',open:'Continue',
@@ -77,7 +78,7 @@ const T=EN?{hi:'Hello',space:'My Space',nolight:'You have not taken the test yet
  acc:'Account',name:'Full name',save:'Save',newpw:'New password',chpw:'Change password',out:'Sign out',saved:'Saved.',pwShort:'At least 8 characters.',pwOk:'Password changed.',
  st:{pending_payment:['Awaiting payment','w'],pending_consent:['Awaiting parent approval','w'],confirmed:['Confirmed','g'],cancelled:['Cancelled','r'],completed:['Completed',''],no_show:['Missed','r']},
  os:{pending:['Pending','w'],paid:['Paid','g'],failed:['Failed','r'],cancelled:['Cancelled','r'],refunded:['Refunded','w']},min:'min',q:'QAR',monthly:'Monthly',yearly:'Yearly'}
-:{hi:'أهلاً',space:'مساحتي',nolight:'لم تُجرِ الاختبار بعد',retake:'إعادة الاختبار',take:'ابدأ الاختبار',explore:'استكشف عالمك',
+:{hi:'أهلاً',space:'مساحتي',nolight:'لم تُجرِ الاختبار بعد',retake:'إعادة الاختبار',wait:d=>'يمكنك إعادة الاختبار ابتداءً من '+d+'.',take:'ابدأ الاختبار',explore:'استكشف عالمك',
  pend:'لم يوافق ولي أمرك على حسابك بعد. يمكنك التصفّح والتعلّم، ويُتاح حجز الجلسات بعد موافقته.',
  mc:'ماستركلاس',ss:'جلسات',sub:'الاشتراك',none:'لا يوجد',until:'حتى',
  learn:'أكمل التعلّم',noLearn:'لا توجد لديك ماستركلاس بعد.',browse:'تصفّح الماستركلاس',open:'متابعة',
@@ -112,11 +113,14 @@ const lname=k=>LT[k]?(EN?LT[k].en:LT[k].ar):'';
  const plan=p.plan&&p.plan_until&&new Date(p.plan_until)>new Date()?`${T[p.plan]||p.plan}`:'';
  const sessN=B.filter(b=>['confirmed','completed'].includes(b.status)).length;
  const L=LT[light];
+ /* client, Dec 2026: the test can be retaken one month after the last one */
+ let lastAt=R[0]?Date.parse(R[0].created_at):0;try{lastAt=Math.max(lastAt,+localStorage.getItem('yvTestAt')||0);}catch(x){}
+ const WAITD=lastAt&&Date.now()-lastAt<30*864e5?new Date(lastAt+30*864e5).toLocaleDateString(EN?'en-GB':'ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
  $('#app').innerHTML=`
  <div class="top"><div><small>${new Date().toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small>
   <h1 class="serif">${T.hi} ${esc(first)}</h1>
   ${L?`<div class="light"><i>${ic(light,18,L.c)}</i>${lname(light)} · ${esc(L.w[EN?1:0])}</div>`:`<div class="light"><i>${ic('sparkle',18,'#5CE1E6')}</i>${T.nolight}</div>`}</div>
-  <div class="acts">${L?`<a class="b p" href="finder.html${LQ}">${ic('world',17,'#fff')}${T.explore}</a>`:''}<a class="b ${L?'':'p'}" href="test.html${LQ}">${T[L?'retake':'take']}</a></div></div>
+  <div class="acts">${L?`<a class="b p" href="finder.html${LQ}">${ic('world',17,'#fff')}${T.explore}</a>`:''}${L&&WAITD?`<span class="b off" title="${T.wait(WAITD)}">${ic('lock',16,'currentColor')}${T.retake}</span>`:`<a class="b ${L?'':'p'}" href="test.html${LQ}${L?(LQ?'&':'?')+'again=1':''}">${T[L?'retake':'take']}</a>`}</div>${L&&WAITD?`<p class="waitn">${T.wait(WAITD)}</p>`:''}</div>
  ${p.is_minor&&p.parent_consent!=='approved'?`<div class="note">${T.pend}</div>`:''}
  <div class="grid kp">
   <div class="c k"><span>${T.mc}</span><b>${E.length}</b></div>

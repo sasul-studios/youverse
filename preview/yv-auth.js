@@ -30,7 +30,10 @@
       if (REG.test(h)) {
         var en = isEn(h);
         a.dataset.yvAuth = '1';
-        if (window.YV_USER) {
+        if (window.YV_USER && a.classList.contains('ys-dl')) {   /* phone menu: My Space is already in the list above, so this line signs out */
+          a.setAttribute('href', 'account.html?mode=logout' + (en ? '&lang=en' : ''));
+          a.textContent = en ? 'Log out' : 'تسجيل الخروج';
+        } else if (window.YV_USER) {
           a.setAttribute('href', 'space.html' + (en ? '?lang=en' : ''));
           a.textContent = first || (en ? 'My Space' : 'مساحتي');
           a.title = u.email;

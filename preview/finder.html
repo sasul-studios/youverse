@@ -162,6 +162,21 @@ body.listing #listMain{display:block}body.listing #journey,body.listing #outro{d
 .faces a:hover .fc,.faces a:focus-visible .fc{transform:scale(1.05);box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent),0 0 36px -4px var(--c)}
 .faces b{font-size:16px;margin-top:6px}.faces small{color:rgba(234,244,246,.62);font-size:13px;line-height:1.6}
 .list .none{color:rgba(234,244,246,.5);font-size:14px}
+/* client, Dec 2026: tapping a world opens that world's own list, no camera flight */
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.wchips button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:12px;border:1px solid rgba(234,244,246,.16);background:rgba(6,11,22,.55);color:rgba(234,244,246,.78);font-weight:700;font-size:13.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.wchips button:hover{border-color:color-mix(in srgb,var(--c,#5CE1E6) 60%,transparent);color:#fff}
+.wchips button[aria-pressed=true]{background:color-mix(in srgb,var(--c,#5CE1E6) 18%,transparent);border-color:var(--c,#5CE1E6);color:#fff;box-shadow:0 0 22px -8px var(--c,#5CE1E6)}
+.whead{display:flex;align-items:center;gap:26px}
+.whead .wp{width:118px;height:118px;flex:none;position:relative}
+.whead .wp img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c) 55%,transparent))}
+html[dir=ltr] .whead .wp img{transform:scaleX(-1)}
+.whead .wl{display:inline-flex;align-items:center;gap:7px;color:var(--c);font-weight:800;font-size:14px}
+.whead .wl em{font-style:normal;font-size:11.5px;background:var(--c);color:#03060E;border-radius:8px;padding:2px 9px}
+.whead h1{text-shadow:0 0 44px color-mix(in srgb,var(--c) 45%,transparent)!important}
+body.listing #listMain{animation:lin .45s ease both}
+@keyframes lin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.whead{gap:16px}.whead .wp{width:84px;height:84px}.wchips{gap:6px;margin-bottom:24px}.wchips button{height:34px;padding:0 11px;font-size:12.5px}}
 
 @media (max-width:760px){
  .tc,.tc.ov{inset-inline:20px;top:64px;transform:none;width:auto}
@@ -212,8 +227,9 @@ body.listing #listMain{display:block}body.listing #journey,body.listing #outro{d
 <section id="outro"><h3 id="oH"></h3><p id="oP"></p><div class="btns" id="oB"></div></section>
 
 <main id="listMain">
- <div class="top"><h1 id="h1"></h1><p id="sub"></p></div>
+ <div class="top" id="top"><h1 id="h1"></h1><p id="sub"></p></div>
  <div class="ctrl"><div class="view" role="group"><button data-v="space" aria-pressed="false"></button><button data-v="list" aria-pressed="true"></button></div></div>
+ <div class="wchips" id="wchips" role="group"></div>
  <div class="list" id="list"></div>
 </main>
 
@@ -227,11 +243,11 @@ const RTL=!en,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=en?{h1:'Find your world',sub:'Every Light has its own sky, and every character has a story waiting for you. Pick a star and step into their world.',light:'Light',space:'Space view',list:'List view',go:'Enter their world',none:'No characters yet.',name:'[Name]',line:'[One line about this character]',title:'YouFinder - Youverse',
   hint:'Scroll to start the journey',map:'Map',yours:'Your world',soon:'The characters of this world are coming soon.',pick:'Pick a star to come closer',close:'Close',
   count:n=>n===1?'1 character':n+' characters',ovCount:(w,n)=>w+' worlds · '+n+' characters',
-  oH:'Five worlds, and one Light that is yours.',oP:'If you do not know your Light yet, take the test and we will take you to your world.',oPm:'Your world is waiting for you. You can return to it at any time.',test:'Take the test',back:'Back to your world',toList:'List view'}
+  oH:'Five worlds, and one Light that is yours.',oP:'If you do not know your Light yet, take the test and we will take you to your world.',oPm:'Your world is waiting for you. You can return to it at any time.',test:'Take the test',back:'Back to your world',toList:'List view',all:'All worlds'}
  :{h1:'اعثر على عالمك',sub:'لكل ضوء سماؤه، ولكل شخصية قصة تنتظرك. اختر نجمة وادخل عالمها.',light:'ضوء',space:'عرض الفضاء',list:'عرض القائمة',go:'ادخل عالمه',none:'لا توجد شخصيات بعد.',name:'[الاسم]',line:'[سطر واحد عن الشخصية]',title:'YouFinder - Youverse',
   hint:'مرّر لتبدأ الرحلة',map:'الخريطة',yours:'عالمك',soon:'شخصيات هذا العالم قريباً.',pick:'اختر نجمة لتقترب منها',close:'إغلاق',
   count:n=>n===0?'لا توجد شخصيات بعد':n===1?'شخصية واحدة':n===2?'شخصيتان':n<=10?n+' شخصيات':n+' شخصية',ovCount:(w,n)=>'خمسة عوالم · '+(n<=10?n+' شخصيات':n+' شخصية'),
-  oH:'خمسة عوالم، وضوء واحد هو ضوؤك.',oP:'إن لم تعرف ضوءك بعد، فابدأ الاختبار، وسنأخذك إلى عالمك.',oPm:'عالمك بانتظارك، ويمكنك العودة إليه في أي وقت.',test:'ابدأ الاختبار',back:'عُد إلى عالمك',toList:'عرض القائمة'};
+  oH:'خمسة عوالم، وضوء واحد هو ضوؤك.',oP:'إن لم تعرف ضوءك بعد، فابدأ الاختبار، وسنأخذك إلى عالمك.',oPm:'عالمك بانتظارك، ويمكنك العودة إليه في أي وقت.',test:'ابدأ الاختبار',back:'عُد إلى عالمك',toList:'عرض القائمة',all:'كل العوالم'};
 document.title=T.title;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
 
@@ -408,9 +424,9 @@ function cancelTween(){if(tween){tween.cancel=true;tween=null;}}
 let mt=null,focusY=0;
 addEventListener('scroll',()=>{kick();if(focus&&Math.abs(scrollY-focusY)>40)unfocus();
  clearTimeout(mt);mt=setTimeout(()=>{if(tween||focus||document.body.classList.contains('listing'))return;const q=(scrollY-qStart())/seg;if(q<=0||q>=N)return;const i=Math.floor(q),u=q-i;if(u>.2&&u<.8)flyTo(u<.5?i:i+1);},420);},{passive:true});
-RAIL.forEach(b=>b.onclick=()=>flyTo(+b.dataset.j));
-PL.forEach((p,j)=>p&&(p.onclick=()=>{if(Math.round(c)!==j)flyTo(j);}));
-const ob=$('#oBack');if(ob)ob.onclick=()=>flyTo(1);
+RAIL.forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j)openWorld(j);else flyTo(0);});   /* client, Dec 2026: no flight past the other worlds */
+PL.forEach((p,j)=>p&&(p.onclick=()=>openWorld(j)));
+const ob=$('#oBack');if(ob)ob.onclick=()=>openWorld(1);
 if(matchMedia('(pointer:fine)').matches)stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;kick();});
 
 /* ---------- close-up on a character ---------- */
@@ -439,11 +455,22 @@ world.addEventListener('pointerover',e=>{if(e.target.closest('.orb'))paused=true
 world.addEventListener('pointerout',e=>{if(e.target.closest('.orb')&&!focus)paused=false;});
 
 /* ---------- list view ---------- */
-function renderList(){const ppl=ORDER.flatMap(k=>PEOPLE[k].map(p=>({...p,k})));
- $('#list').innerHTML=ppl.length?`<ul class="faces">${ppl.map(p=>`<li><a href="${p.href}" style="--c:${C[p.k]}"><span class="fc">${face(p)}</span><b>${p.name}</b><small>${p.line}</small></a></li>`).join('')}</ul>`:`<div class="none">${T.none}</div>`;YVLater($('#list'),en);}
+let LW=null;   /* the world the list shows (null = every world) */
+function renderList(k){LW=ORDER.includes(k)?k:null;
+ const ppl=(LW?[LW]:ORDER).flatMap(w=>PEOPLE[w].map(p=>({...p,k:w})));
+ if(LW){$('#top').innerHTML=`<div class="whead" style="--c:${C[LW]}"><span class="wp"><img src="img/worlds/${LW}-640.webp" alt=""></span><div><div class="wl">${YVI(LW,15)}${T.light} ${L[LW].name}${LW===mine?`<em>${T.yours}</em>`:''}</div><h1>${L[LW].world}</h1><p>${L[LW].worldDesc}</p></div></div>`;}
+ else $('#top').innerHTML=`<h1>${T.h1}</h1><p>${T.sub}</p>`;
+ $('#wchips').innerHTML=`<button type="button" data-w="" aria-pressed="${!LW}">${T.all}</button>`+order.map(w=>`<button type="button" data-w="${w}" style="--c:${C[w]}" aria-pressed="${LW===w}">${YVI(w,14,C[w])}${L[w].world}</button>`).join('');
+ $('#list').innerHTML=ppl.length?`<ul class="faces">${ppl.map(p=>`<li><a href="${p.href}" style="--c:${C[p.k]}"><span class="fc">${face(p)}</span><b>${p.name}</b><small>${p.line}</small></a></li>`).join('')}</ul>`:`<div class="none">${LW?T.soon:T.none}</div>`;YVLater($('#list'),en);
+ try{const u=new URL(location.href);if(LW)u.searchParams.set('w',LW);else u.searchParams.delete('w');history.replaceState(null,'',u);}catch(e){}}
 renderList();
-function setView(l){unfocus(true);document.body.classList.toggle('listing',l);$$('.view button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='list')===l));scrollTo(0,0);if(!l){layout();kick();}}
+function setView(l,k){unfocus(true);cancelTween();if(l)renderList(k);else{renderList(null);}
+ document.body.classList.remove('listing');void document.body.offsetWidth;document.body.classList.toggle('listing',l);
+ $$('.view button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='list')===l));scrollTo(0,0);if(!l){layout();kick();}}
+const openWorld=j=>setView(true,order[j-1]);   /* a world: straight to its own list */
+$('#wchips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;renderList(b.dataset.w||null);scrollTo({top:0,behavior:RM?'auto':'smooth'});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v==='list');});
+{const w=new URLSearchParams(location.search).get('w');if(ORDER.includes(w))setTimeout(()=>setView(true,w));}
 
 /* ---------- stars: light on phones, drawn once ---------- */
 (function(){const m=innerWidth<760,dpr=Math.min(devicePixelRatio||1,m?1.5:2);const NS=m?[90,40,22]:[220,90,45];

@@ -82,11 +82,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 
  .toast{top:calc(env(safe-area-inset-top) + 66px);bottom:auto;transform:translate(-50%,-14px)}.toast.on{transform:translate(-50%,0)}
 }
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+/* the same dark footer as the platform home (client, Dec 2026) */
+.yf{background:#032E36;color:#CFE7EA;padding:40px 0;margin-top:56px;font-family:Almarai,sans-serif}
+.yf .fw{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.yf img{height:30px;display:block}
+.yf nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
+.yf nav a{text-decoration:none;color:#CFE7EA}.yf nav a:hover{color:#fff}
+.yf small{font-size:13px;color:#9FC3C8}
+@media (max-width:760px){.yf .fw{flex-direction:column;align-items:flex-start;padding:0 18px}}
 </style>
 </head>
 <body>
 <div id="yv-shell" data-page="help"></div>
 <main id="app"></main>
+<footer class="yf" id="yf"></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="yv-icons.js"></script>
 <script src="yv-shell.js"></script>
@@ -204,6 +213,7 @@ function drawForm(){
   $('#again').onclick=drawForm;$('#formBox').scrollIntoView({behavior:'smooth',block:'center'});};}
 
 $('#wa').onclick=()=>toast(T.waSoon);
+$('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30" onerror="this.src='img/logo-h128.webp'"><nav>${(en?[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','#contact']]:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','#contact']]).map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${en?'© 2026 Youverse · C.R. No. 258110':'© 2026 Youverse · السجل التجاري: 258110'}</small></div>`;
 drawFaq();drawForm();
 if(location.hash==='#contact')setTimeout(()=>$('#contact').scrollIntoView(),60);
 </script>
