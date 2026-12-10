@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/logo-h128.webp">
-<script>window.YV_LOGO='img/logo-h128.webp';</script>
+<link rel="preload" as="image" href="img/logo-light.webp">
+<script>window.YV_LOGO='img/logo-light.webp';</script>
 <style>
 /* A YouFinder's file (client, Dec 2026): the person, their story and their masterclass, in the colours of their world.
    Same night sky, planets and orbits as the YouFinder space, so the page feels like stepping closer to one star. */
@@ -17,7 +17,7 @@
 *{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--txt);font-family:Almarai,sans-serif;min-height:100vh}
-.ys{background:#F0F1F2!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
 h1,h2,h3,.serif{font-family:Amiri,serif;font-weight:700}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .serif{font-family:Lora,serif}
 a{color:inherit}button{font:inherit;color:inherit}
@@ -89,7 +89,8 @@ html[dir=ltr] .port .pl img{transform:scaleX(-1)}
 .glass{background:var(--card);border:1px solid var(--line);border-radius:22px}
 
 /* the masterclass: what it is, and the price beside it */
-.mcg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+.mcg{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head ." "trail buy";column-gap:40px;row-gap:0;align-items:start}
+.mch{grid-area:head}.mcg>.trailer{grid-area:trail}.mcg>.buy{grid-area:buy;margin-top:26px}   /* client, Dec 2026: the price card starts level with the trailer, not with the title */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
 .stat{padding:16px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-weight:800;font-size:15px;line-height:1.4}
 .stat i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
@@ -169,9 +170,9 @@ html[lang=en] .mini h3{font-size:18px}
 .none{color:var(--mut);font-size:15px}
 
 /* footer: the same dark footer as the platform home */
-.yf{background:#032E36;color:#CFE7EA;padding:40px 0;margin-top:40px}
+.yf{background:#032E36;color:#CFE7EA;padding:20px 0;margin-top:40px}
 .yf .fw{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.yf img{height:30px;display:block}.yf nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
+.yf img{height:26px;display:block}.yf nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
 .yf nav a{text-decoration:none;color:#CFE7EA}.yf nav a:hover{color:#fff}.yf small{font-size:13px;color:#9FC3C8}
 
 /* phone: price and button stay at hand at the bottom */
@@ -194,7 +195,8 @@ html[dir=rtl] .pbar{padding:10px 18px 10px 10px}
  .hbtns{margin-top:24px}.hbtns .btn{flex:1}
  .badge{font-size:12px;padding:7px 11px}
  .sec{padding:60px 0}
- .mcg{grid-template-columns:1fr;gap:26px}
+ .mcg{grid-template-columns:1fr;grid-template-areas:"head" "trail" "buy"}
+ .yf .fw{flex-direction:column;align-items:flex-start;gap:10px}.yf nav{gap:14px 18px}
  .buy{position:relative;top:auto}
  .path{grid-template-columns:1fr;row-gap:14px;padding-inline-start:44px}
  .path:before,.path .fill{inset-inline-start:15px;margin-inline-start:0}
@@ -318,13 +320,13 @@ $('#app').innerHTML=`
 </section>
 
 <section class="sec" id="mc"><div class="wrap mcg">
- <div>
+ <div class="mch">
   <div class="eyebrow">${ic('cap',17)}${T.mc} · ${W.world}</div>
   <h2>${T.mcTitle}</h2>
   <p class="lead">${T.mcDesc}</p>
   <div class="stats">${T.stats.map(([n,t])=>`<div class="stat"><i>${ic(n,20)}</i>${t}</div>`).join('')}</div>
-  <button class="trailer" type="button" id="trailer"><canvas id="tstars" aria-hidden="true"></canvas><img class="tp" src="img/worlds/${k}-1024.webp" alt="" loading="lazy" decoding="async"><span class="pb">${ic('play',30,'#03060E',2.2)}</span><span class="cap">${T.trailer} <small>· ${T.len}</small></span></button>
  </div>
+  <button class="trailer" type="button" id="trailer"><canvas id="tstars" aria-hidden="true"></canvas><img class="tp" src="img/worlds/${k}-1024.webp" alt="" loading="lazy" decoding="async"><span class="pb">${ic('play',30,'#03060E',2.2)}</span><span class="cap">${T.trailer} <small>· ${T.len}</small></span></button>
  <aside class="buy" id="buy">
   <div class="bk"><span>${T.price}</span>${ic(k,18,c)}</div>
   <div class="pr">${T.priceV}</div>

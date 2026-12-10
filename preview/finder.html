@@ -8,13 +8,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/logo-h128.webp">
-<script>window.YV_LOGO='img/logo-h128.webp';</script>
+<link rel="preload" as="image" href="img/logo-light.webp">
+<script>window.YV_LOGO='img/logo-light.webp';</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:clip;overscroll-behavior-y:none}
 html{background:#03060E}
 body{background:#03060E;color:#EAF4F6;font-family:Almarai,sans-serif;min-height:100vh}
-.ys{background:#F0F1F2!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}   /* same look as 94% white over the dark sky, without blurring the page behind it on every frame */
+
 h1,h2,h3,.serif{font-family:Amiri,serif;font-weight:700}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .serif{font-family:Lora,serif}
 a{color:inherit}button{font:inherit;color:inherit}
@@ -152,8 +152,8 @@ html[lang=en] #cap .nm{font-family:Lora,serif;font-size:30px}
 /* list view (client, Nov 2026): every character as a large face */
 #listMain{display:none;position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:48px 32px 90px}
 body.listing #listMain{display:block}body.listing #journey,body.listing #outro{display:none}
-.top h1{font-size:clamp(40px,5vw,64px);margin:0;line-height:1.25;color:#fff;text-shadow:0 0 40px rgba(92,225,230,.25)}
-.top p{margin:10px 0 0;color:rgba(234,244,246,.72);font-size:17px;line-height:1.8;max-width:640px}
+.top h1{font-size:clamp(40px,5vw,64px);margin:0;line-height:1.45;color:#fff;text-shadow:0 0 40px rgba(92,225,230,.25)}
+.top p{margin:14px 0 0;color:rgba(234,244,246,.72);font-size:17px;line-height:1.8;max-width:640px}
 .ctrl{display:flex;justify-content:flex-start;margin:26px 0 34px}
 .faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 18px}
 .faces a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;text-decoration:none;color:#EAF4F6;padding:6px;border-radius:20px;outline:none}
@@ -171,7 +171,7 @@ body.listing #listMain{display:block}body.listing #journey,body.listing #outro{d
 .whead .wp{width:118px;height:118px;flex:none;position:relative}
 .whead .wp img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c) 55%,transparent))}
 html[dir=ltr] .whead .wp img{transform:scaleX(-1)}
-.whead .wl{display:inline-flex;align-items:center;gap:7px;color:var(--c);font-weight:800;font-size:14px}
+.whead .wl{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;color:var(--c);font-weight:800;font-size:14px}
 .whead .wl em{font-style:normal;font-size:11.5px;background:var(--c);color:#03060E;border-radius:8px;padding:2px 9px}
 .whead h1{text-shadow:0 0 44px color-mix(in srgb,var(--c) 45%,transparent)!important}
 body.listing #listMain{animation:lin .45s ease both}

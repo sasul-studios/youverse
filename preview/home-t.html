@@ -39,28 +39,12 @@ a{color:inherit}
 .met.go{animation:met var(--t) cubic-bezier(.3,.15,.55,1) forwards}
 @keyframes met{0%{opacity:0;translate:var(--x0) var(--y0);scale:.45 1}12%{opacity:.75}35%{scale:1 1}70%{opacity:.6}100%{opacity:0;translate:var(--x1) var(--y1);scale:1 1}}
 
-/* the shared header on this page: aqua glass, like the buttons (a bright top edge, a cyan tint, the sky blurred behind it) */
-html body .ys{background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.10) 46%,rgba(255,255,255,.03) 54%,rgba(255,255,255,.08) 100%),linear-gradient(180deg,rgba(92,225,230,.42),rgba(92,225,230,.22));
- -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-bottom:1px solid rgba(200,250,252,.55);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),0 16px 40px -18px rgba(92,225,230,.8)}
-html body .ys-nav a,html body .ys-help,html body .ys-sec,html body .ys-lang{color:#fff;text-shadow:0 1px 6px rgba(4,30,40,.35)}
-html body .ys-nav a:hover,html body .ys-nav a.on,html body .ys-help:hover,html body .ys-help.on{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-html body .ys-nav a.on svg{color:#BFF7F9}
-html body .ys-test{--g:#5CE1E6;color:#04343C!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.14) 45%,rgba(255,255,255,.06)),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent));box-shadow:inset 0 0 0 1px rgba(214,252,253,.7),inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px -12px rgba(92,225,230,.8)}
-html body .ys-burger{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.3)}
-@media (max-width:899px){
- html body .ys-lang{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08)}
- html body .ys-drawer{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),linear-gradient(180deg,rgba(18,40,66,.94),rgba(10,18,40,.96));border-color:rgba(170,240,245,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 28px 60px -24px rgba(0,0,0,.7)}
- html body .ys-drawer nav a{color:rgba(238,250,252,.9)}html body .ys-drawer nav a svg{color:#5CE1E6}
- html body .ys-drawer nav a.on{background:rgba(92,225,230,.14);color:#fff}html body .ys-dl{border-top-color:rgba(255,255,255,.1)}
-}
-
 .eb{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);color:#BFF3F5;font-weight:800;font-size:14px;border-radius:12px;padding:8px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .eb svg{stroke:#5CE1E6}
 /* hero */
 .hero{position:relative;padding:64px 0 76px;overflow-x:clip}
 .hero>.wrap{position:relative}
-.hero h1{font-size:clamp(44px,5.6vw,72px);line-height:1.25;margin:18px 0 12px;color:#fff;text-shadow:0 2px 16px rgba(4,8,23,.85),0 0 36px rgba(92,225,230,.22)}
+.hero h1{font-size:clamp(44px,5.6vw,72px);line-height:1.4;margin:22px 0 12px;color:#fff;text-shadow:0 2px 16px rgba(4,8,23,.85),0 0 36px rgba(92,225,230,.22)}
 .hero .sub{font-size:19px;line-height:1.8;color:var(--ink2);margin:0 0 38px;max-width:640px}
 .hero .eb,.hero h1,.hero .sub,.me,.worlds,.one,.me-k{position:relative;z-index:1}
 /* signed in (or back after the test): their own world - their Light's planet, an orbit with three moons (the three worlds), their next step */
@@ -87,7 +71,7 @@ html body .ys-burger{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px
 @keyframes cspin{from{transform:rotate(0deg) scaleY(3.125) rotate(14deg)}to{transform:rotate(-360deg) scaleY(3.125) rotate(14deg)}}   /* undoes the orbit's tilt, squash and turn, so each moon stays round */
 .orb .m1{left:50%;top:0;--mc:#5CE1E6}.orb .m2{left:93.3%;top:75%;--mc:#B7A9FF;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}.orb .m3{left:6.7%;top:75%;--mc:#F2C26B;width:8px;height:8px;margin:-4px 0 0 -4px}
 .me .pill{display:inline-flex;align-items:center;gap:7px;margin-top:4px;padding:7px 15px;border-radius:999px;background:color-mix(in srgb,var(--k) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 42%,transparent);color:rgba(255,255,255,.86);font-weight:800;font-size:14px}
-.me h1{margin:12px 0 6px;font-size:clamp(38px,5vw,62px);text-shadow:0 0 36px color-mix(in srgb,var(--k) 32%,transparent)}
+.me h1{margin:24px 0 8px;font-size:clamp(38px,5vw,62px);text-shadow:0 0 36px color-mix(in srgb,var(--k) 32%,transparent)}
 .me .sub{margin:0 auto 24px;max-width:560px}
 .cont{display:flex;align-items:center;gap:12px;text-align:start;max-width:440px;margin:0 auto;padding:10px 12px;border-radius:18px;text-decoration:none;color:#fff;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 24px 50px -34px color-mix(in srgb,var(--k) 75%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover) and (pointer:fine){.cont:hover{transform:translateY(-2px)}}
@@ -166,9 +150,9 @@ html[lang=en] .q blockquote{font-family:Lora,serif;font-size:clamp(19px,1.9vw,23
 .mc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;font-weight:800;font-size:14.5px}
 .mc .ft span:last-child{color:var(--teal)}
 /* footer */
-footer{background:rgba(3,6,16,.8);border-top:1px solid rgba(255,255,255,.06);color:#CFE7EA;padding:40px 0}
+footer{background:rgba(3,6,16,.8);border-top:1px solid rgba(255,255,255,.06);color:#CFE7EA;padding:20px 0}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer img{height:30px;display:block}
+footer img{height:26px;display:block}
 footer nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
 footer nav a{text-decoration:none;color:#CFE7EA}footer nav a:hover{color:#fff}
 footer small{font-size:13px;color:#9FC3C8}
@@ -191,7 +175,7 @@ footer small{font-size:13px;color:#9FC3C8}
  .sec{padding:68px 0}.sh p{font-size:16px}
  .fc{padding:34px 20px;border-radius:26px}.q blockquote{font-size:21px}
  .mc h3{font-size:22px}
- footer .wrap{flex-direction:column;align-items:flex-start}
+ footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}footer nav{gap:14px 18px}
 }
 @media (prefers-reduced-motion:reduce){#tw canvas,#bks i,.me .pl>img,.me .lt,.orb .spin,.orb .m{animation:none!important}#mets{display:none}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
