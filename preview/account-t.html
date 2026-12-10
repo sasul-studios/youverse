@@ -223,7 +223,9 @@ const SUBMIT={
 (async()=>{
  const m=Q.get('mode');
  if(Q.get('demo')==='minor'){mode='signup';side();$('#box').innerHTML=V.sent({email:'sara@email.com',pe:'parent@email.com'});bind();return;}
- if(m==='logout'){await SB.auth.signOut();try{localStorage.removeItem('yvLight');}catch(x){}show('login');err('');$('#box').insertAdjacentHTML('afterbegin',`<div class="ok" style="margin-bottom:16px">${L.out}</div>`);return;}
+ /* logging out (client, Dec 2026): back to the gateway with the door, as a new visitor - not to the sign-in form («أهلاً بعودتك») */
+ if(m==='logout'){try{await SB.auth.signOut();}catch(x){}   /* the session leaves this device even if the network fails */
+  try{localStorage.removeItem('sb-bhcvhdyutwanorlpesnu-auth-token');localStorage.removeItem('yvLight');}catch(x){}location.replace('index-t.html'+LQ);return;}
  let recovery=m==='reset'||/type=recovery/.test(location.hash);
  SB.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;show('reset');}});
  const {data:{session}}=await SB.auth.getSession();

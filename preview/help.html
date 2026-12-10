@@ -114,6 +114,7 @@ input:focus,select:focus,textarea:focus{border-color:#5CE1E6!important;box-shado
 .toast{background:rgba(10,20,40,.96)!important;border:1px solid rgba(150,235,240,.25)}
 .yv-later{color:#FF7A7E!important}
 .way .ct{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(143,239,242,.35);overflow-wrap:anywhere}.way .ct:hover{border-bottom-color:var(--teal)}
+.soon{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.8;color:rgba(234,244,246,.86)}.soon svg{flex:none;color:#8FEFF2}   /* while contact is off */
 .yf{background:#0A0B20!important;border-top:1px solid rgba(255,255,255,.06)}
 </style>
 </head>
@@ -131,8 +132,9 @@ input:focus,select:focus,textarea:focus{border-color:#5CE1E6!important;box-shado
    - WhatsApp for a short question or an urgent problem during working hours;
    - the contact form for anything that needs follow-up (sign-up, payment, sessions): it gives a request number,
      lands in the admin dashboard and the support email, and the reply goes to the user's email.
-   The WhatsApp number and the email are the client's (Dec 2026); the working hours still come from the client. */
-const WA_NUM='97433943705',MAIL='you.youthplatform@gmail.com';
+   Contact is off for now (client, 10 Dec 2026): the WhatsApp number, the email and the form are removed until the client adds contact.
+   To bring them back: set WA_NUM (like '974XXXXXXXX') and MAIL, and CONTACT=true. */
+const CONTACT=false,WA_NUM='',MAIL='';
 const Q=new URLSearchParams(location.search),en=Q.get('lang')==='en';
 document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -140,10 +142,10 @@ const LQ=en?'?lang=en':'';
 const TOPICS=['signup','pay','sessions','parent'];
 const T=en?{
  title:'Youverse · Help & contact',eb:'Help & contact',h1:'How can we help?',
- lead:'Quick answers to the most common questions, and two ways to reach the Youverse team if you run into a problem with signing up, paying or a session.',
- waT:'WhatsApp',waTag:'Fastest',waP:'For a short question or an urgent problem.',waNum:'+974 3394 3705',waHrs:'[Working hours]',waB:'Message us on WhatsApp',waHi:'Hello Youverse team, I need help with: ',
+ lead:'Quick answers to the most common questions, and two ways to reach the Youverse team if you run into a problem with signing up, paying or a session.',leadOff:'Quick answers to the most common questions about signing up, paying and sessions.',soon:'Ways to reach the Youverse team are coming soon.',
+ waT:'WhatsApp',waTag:'Fastest',waP:'For a short question or an urgent problem.',waNum:'',waHrs:'[Working hours]',waB:'Message us on WhatsApp',waHi:'Hello Youverse team, I need help with: ',
  fmT:'Contact form',fmTag:'With a request number',fmP:'For anything that needs follow-up. You get a request number, and we reply to your email within one working day.',fmMail:'Or email us: ',fmB:'Write to us',
- safe:'The Youverse team will never ask you for your password, a verification code or your card details, by WhatsApp or by email.',
+ safe:'The Youverse team will never ask you for your password, a verification code or your card details.',
  fqH:'Common questions',fqP:'Pick a topic to see its questions.',all:'All',
  tp:{signup:'Sign-up and sign-in',pay:'Payment and refunds',sessions:'Sessions',parent:'Parent account',other:'Something else'},
  faq:{
@@ -151,10 +153,10 @@ const T=en?{
    ['I forgot my password.',`On the <a href="account.html?mode=login${en?'&lang=en':''}">sign-in page</a>, choose «Forgot your password?» and we will send you a link to set a new one.`],
    ['I am under 18. How do I sign up?','Choose «under 18» when you sign up and enter your parent\'s name and email. They receive one approval request, and after they approve you can book sessions.']],
   pay:[['How do I pay?','Payment is made online through SkipCash. After it succeeds you get a confirmation email with your booking details.'],
-   ['I was charged but my booking was not confirmed.','Confirmation can take a few minutes. If it has not arrived within an hour, send us the payment number through the contact form and we will check it.'],
+   ['I was charged but my booking was not confirmed.','Confirmation can take a few minutes. If it has not arrived within an hour, send us the payment number and we will check it.'],
    ['How do refunds work if I cancel?','Cancel 24 hours or more before: full refund. Less than 24 hours before: 50% refund. If the mentor cancels or does not show up: full refund, or rebook for free.']],
   sessions:[['Where do I find the session link?','It is in your confirmation email and calendar invite, and you get two reminders: 24 hours and 1 hour before.'],
-   ['How do I change the time of my session?','Write to us through the contact form with your booking number, and we will arrange a new time with the mentor.'],
+   ['How do I change the time of my session?','Write to us with your booking number, and we will arrange a new time with the mentor.'],
    ['What is the free intro session?','A 15-minute session that some mentors offer, so you can get to know them before booking. It appears on the mentor\'s profile when they have turned it on.']],
   parent:[['Why does an account under 18 need a parent\'s approval?','To protect students under 18, the parent approves the account once and pays for sessions from their parent space.'],
    ['I did not receive the approval request.','Check your spam folder. If it is not there, write to us and we will send it again.'],
@@ -165,10 +167,10 @@ const T=en?{
  doneH:'We received your message',doneP:'We will reply to your email within one working day. Keep your request number in case you need to follow up.',reqN:'Request number',again:'Send another message'}
 :{
  title:'Youverse · المساعدة والتواصل',eb:'المساعدة والتواصل',h1:'كيف نساعدك؟',
- lead:'إجابات سريعة عن أكثر الأسئلة شيوعاً، وطريقتان للتواصل مع فريق Youverse إذا واجهتك مشكلة في التسجيل أو الدفع أو الجلسات.',
- waT:'واتساب',waTag:'الأسرع',waP:'لسؤال قصير أو مشكلة عاجلة.',waNum:'+974 3394 3705',waHrs:'[أوقات العمل]',waB:'راسلنا على واتساب',waHi:'مرحباً فريق Youverse، أحتاج مساعدة بخصوص: ',
+ lead:'إجابات سريعة عن أكثر الأسئلة شيوعاً، وطريقتان للتواصل مع فريق Youverse إذا واجهتك مشكلة في التسجيل أو الدفع أو الجلسات.',leadOff:'إجابات سريعة عن أكثر الأسئلة شيوعاً في التسجيل والدفع والجلسات.',soon:'قنوات التواصل مع فريق Youverse تتوفر قريباً.',
+ waT:'واتساب',waTag:'الأسرع',waP:'لسؤال قصير أو مشكلة عاجلة.',waNum:'',waHrs:'[أوقات العمل]',waB:'راسلنا على واتساب',waHi:'مرحباً فريق Youverse، أحتاج مساعدة بخصوص: ',
  fmT:'نموذج التواصل',fmTag:'برقم طلب',fmP:'لكل ما يحتاج إلى متابعة. يصلك رقم لطلبك، ونرد عليك على بريدك خلال يوم عمل.',fmMail:'أو راسلنا على: ',fmB:'اكتب لنا',
- safe:'لن يطلب منك فريق Youverse أبداً كلمة المرور أو رمز التحقق أو بيانات بطاقتك، لا عبر واتساب ولا عبر البريد.',
+ safe:'لن يطلب منك فريق Youverse أبداً كلمة المرور أو رمز التحقق أو بيانات بطاقتك.',
  fqH:'أسئلة شائعة',fqP:'اختر موضوعاً لتظهر أسئلته.',all:'الكل',
  tp:{signup:'التسجيل والدخول',pay:'الدفع والاسترداد',sessions:'الجلسات',parent:'حساب وليّ الأمر',other:'أمر آخر'},
  faq:{
@@ -176,10 +178,10 @@ const T=en?{
    ['نسيت كلمة المرور.','من <a href="account.html?mode=login">صفحة تسجيل الدخول</a> اختر «نسيت كلمة المرور؟»، وسنرسل إليك رابطاً لتعيين كلمة مرور جديدة.'],
    ['عمري أقل من 18 سنة، فكيف أسجّل؟','اختر «أقل من 18 سنة» عند التسجيل، واكتب اسم وليّ أمرك وبريده. يصله طلب موافقة مرة واحدة، وبعد موافقته تستطيع حجز الجلسات.']],
   pay:[['كيف أدفع؟','يتم الدفع إلكترونياً عبر SkipCash، وبعد نجاح الدفع يصلك بريد تأكيد بتفاصيل حجزك.'],
-   ['خُصم المبلغ ولم يتأكد حجزي.','قد يستغرق التأكيد بضع دقائق. وإن لم يصلك خلال ساعة، فأرسل إلينا رقم الدفع من نموذج التواصل وسنراجعه.'],
+   ['خُصم المبلغ ولم يتأكد حجزي.','قد يستغرق التأكيد بضع دقائق. وإن لم يصلك خلال ساعة، فأرسل إلينا رقم الدفع وسنراجعه.'],
    ['كيف أسترد المبلغ إذا ألغيت الجلسة؟','الإلغاء قبل 24 ساعة أو أكثر: استرداد كامل. والإلغاء خلال أقل من 24 ساعة: استرداد 50%. وإذا ألغى المرشد أو لم يحضر: استرداد كامل أو إعادة الحجز مجاناً.']],
   sessions:[['أين أجد رابط الجلسة؟','تجده في بريد التأكيد ودعوة التقويم، ويصلك تذكيران: قبل 24 ساعة وقبل ساعة.'],
-   ['كيف أغيّر موعد جلستي؟','اكتب لنا من نموذج التواصل واذكر رقم الحجز، وسننسّق موعداً جديداً مع المرشد.'],
+   ['كيف أغيّر موعد جلستي؟','اكتب لنا واذكر رقم الحجز، وسننسّق موعداً جديداً مع المرشد.'],
    ['ما جلسة التعارف المجانية؟','جلسة مدتها 15 دقيقة يقدّمها بعض المرشدين، لتتعرّف على المرشد قبل أن تحجز. تظهر في ملف المرشد إذا كان قد فعّلها.']],
   parent:[['لماذا يحتاج حساب من هو دون 18 سنة إلى موافقة وليّ الأمر؟','لحماية الطلاب دون 18 سنة، يوافق وليّ الأمر على الحساب مرة واحدة، ويدفع رسوم الجلسات من مساحته.'],
    ['لم يصلني طلب الموافقة.','تحقّق من مجلد الرسائل غير المرغوب فيها. وإن لم تجده، فاكتب لنا وسنعيد إرساله.'],
@@ -198,23 +200,23 @@ const WA='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(T.waHi);
 $('#app').innerHTML=`
  <span class="eb">${YVI('help',18)}${T.eb}</span>
  <h1 class="serif">${T.h1}</h1>
- <p class="lead">${T.lead}</p>
- <div class="ways">
+ <p class="lead">${CONTACT?T.lead:T.leadOff}</p>
+ ${CONTACT?`<div class="ways">
   <div class="c way wa"><span class="wi">${YVI('chat',24)}</span><span class="tag">${T.waTag}</span><h3>${T.waT}</h3><p>${T.waP}</p>
    <ul><li>${YVI('chat',15)}<a class="ct" dir="ltr" href="${WA}" target="_blank" rel="noopener">${T.waNum}</a></li><li>${YVI('clock',15)}${T.waHrs}</li></ul>
    <a class="b g" id="wa" href="${WA}" target="_blank" rel="noopener">${YVI('chat',18)}${T.waB}</a></div>
   <div class="c way"><span class="wi">${YVI('mail',24)}</span><span class="tag t">${T.fmTag}</span><h3>${T.fmT}</h3><p>${T.fmP}</p>
    <ul><li>${YVI('mail',15)}<span>${T.fmMail}<a class="ct" dir="ltr" href="mailto:${MAIL}">${MAIL}</a></span></li></ul>
    <a class="b p" href="#contact" id="toForm">${YVI('mail',18)}${T.fmB}</a></div>
- </div>
+ </div>`:''}
  <div class="safe">${YVI('shield',18)}<span>${T.safe}</span></div>
 
  <section class="sec" id="faq"><h2 class="serif">${T.fqH}</h2><p>${T.fqP}</p>
   <div class="chips" role="group">${['',...TOPICS].map(k=>`<button type="button" class="chip" data-tp="${k}" aria-pressed="${topic===k}">${k?T.tp[k]:T.all}</button>`).join('')}</div>
   <div class="c faq" id="faqL"></div></section>
 
- <section class="sec" id="contact"><h2 class="serif">${T.frmH}</h2><p>${T.frmP}</p>
-  <div class="c form" id="formBox"></div></section>`;
+ ${CONTACT?`<section class="sec" id="contact"><h2 class="serif">${T.frmH}</h2><p>${T.frmP}</p>
+  <div class="c form" id="formBox"></div></section>`:`<section class="sec" id="contact"><div class="c soon">${YVI('clock',22)}<span>${T.soon}</span></div></section>`}`;
 YVLater($('#app'),en);
 
 function drawFaq(){const ks=topic?[topic]:TOPICS;
@@ -241,7 +243,7 @@ function drawForm(){
   $('#again').onclick=drawForm;$('#formBox').scrollIntoView({behavior:'smooth',block:'center'});};}
 
 $('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30" onerror="this.src='img/logo-h128.webp'"><nav>${(en?[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','#contact']]:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','#contact']]).map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${en?'© 2026 Youverse · C.R. No. 258110':'© 2026 Youverse · السجل التجاري: 258110'}</small></div>`;
-drawFaq();drawForm();
+drawFaq();if(CONTACT)drawForm();
 if(location.hash==='#contact')setTimeout(()=>$('#contact').scrollIntoView(),60);
 </script>
 <script src="yv-auth.js"></script>
