@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YouFinder - Youverse</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/logo-h128.webp">
+<script>window.YV_LOGO='img/logo-h128.webp';</script>
+<style>
+/* A YouFinder's file (client, Dec 2026): the person, their story and their masterclass, in the colours of their world.
+   Same night sky, planets and orbits as the YouFinder space, so the page feels like stepping closer to one star. */
+:root{--bg:#03060E;--txt:#EAF4F6;--mut:rgba(234,244,246,.66);--line:rgba(234,244,246,.12);--card:rgba(255,255,255,.045);--c:#5CE1E6}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--txt);font-family:Almarai,sans-serif;min-height:100vh}
+.ys{background:#F0F1F2!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+h1,h2,h3,.serif{font-family:Amiri,serif;font-weight:700}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .serif{font-family:Lora,serif}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:84px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 26px;border-radius:14px;border:1px solid rgba(234,244,246,.22);background:rgba(255,255,255,.04);text-decoration:none;font-weight:800;font-size:15.5px;cursor:pointer;color:var(--txt);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s;white-space:nowrap}
+.btn:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);transform:translateY(-2px)}
+.btn.p{background:var(--c);border-color:var(--c);color:#03060E;box-shadow:0 14px 40px -14px var(--c)}
+.btn.p:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 18%,transparent),0 18px 44px -10px var(--c)}
+.btn.wide{width:100%}
+
+/* ===== the hero: a close-up of their world ===== */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:54px 0 96px}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.neb{position:absolute;inset:-10%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 42% 46% at 26% 48%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),
+            radial-gradient(ellipse 36% 30% at 78% 20%,color-mix(in srgb,var(--c) 10%,transparent),transparent 72%),
+            radial-gradient(ellipse 60% 40% at 60% 110%,rgba(60,90,160,.16),transparent 70%)}
+html[dir=ltr] .neb{transform:scaleX(-1)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--mut);padding:7px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(6,11,22,.55)}
+.crumb a{text-decoration:none}.crumb a:hover{color:#fff}.crumb b{color:var(--c);font-weight:800}
+.crumb .sep{opacity:.5}
+html[dir=rtl] .crumb .sep{transform:scaleX(-1)}
+.lchip{display:flex;align-items:center;gap:8px;margin-top:26px;color:var(--c);font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(46px,6vw,84px);line-height:1.15;margin:8px 0 0;color:#fff;text-shadow:0 0 54px color-mix(in srgb,var(--c) 45%,transparent)}
+.hero .line{font-size:19px;line-height:1.8;color:rgba(234,244,246,.82);margin:12px 0 0;max-width:560px}
+.quote{position:relative;margin:28px 0 0;padding:18px 22px;border-inline-start:3px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,transparent),transparent);border-radius:4px 16px 16px 4px;max-width:540px}
+html[dir=rtl] .quote{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 12%,transparent),transparent);border-radius:16px 4px 4px 16px}
+.quote p{margin:0;font-family:Amiri,serif;font-size:22px;line-height:1.7;color:#fff}
+html[lang=en] .quote p{font-family:Lora,serif;font-style:italic;font-size:19px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+
+/* their planet, with the person orbiting it - like the YouFinder space, but close */
+.port{position:relative;width:100%;max-width:470px;aspect-ratio:1;justify-self:center}
+.port .pl{position:absolute;width:80%;top:2%;inset-inline-end:0;animation:float 12s ease-in-out infinite alternate}
+.port .pl img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 60px color-mix(in srgb,var(--c) 40%,transparent))}
+html[dir=ltr] .port .pl img{transform:scaleX(-1)}
+@keyframes float{from{transform:translateY(-8px) rotate(-2deg)}to{transform:translateY(10px) rotate(2deg)}}
+.ring{position:absolute;width:104%;height:104%;left:-2%;top:-6%;pointer-events:none;transform:rotate(-16deg) scaleY(.34)}
+.ring:before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 24px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+.ring i{position:absolute;inset:0;animation:spin 16s linear infinite}
+.ring i:after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px var(--c)}
+.ring.r2{width:86%;height:86%;left:12%;top:6%;transform:rotate(-16deg) scaleY(.34)}
+.ring.r2:before{border-style:dashed;opacity:.45}.ring.r2 i{animation-duration:24s;animation-direction:reverse}.ring.r2 i:after{width:9px;height:9px;margin-left:-4.5px;top:-4.5px;background:color-mix(in srgb,var(--c) 70%,#fff)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face{position:absolute;width:44%;aspect-ratio:1;bottom:4%;inset-inline-start:2%;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ font-family:Amiri,serif;font-weight:700;font-size:clamp(56px,8vw,96px);color:#fff;background:radial-gradient(circle at 50% 35%,#1A2C42,#070D18 75%);
+ border:3px solid var(--c);box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 14%,transparent),0 0 60px 6px color-mix(in srgb,var(--c) 45%,transparent);z-index:2}
+.face img{width:100%;height:100%;object-fit:cover}
+.face:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--c);animation:burst 2.8s ease-out infinite}
+@keyframes burst{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.35);opacity:0}}
+.badge{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;white-space:nowrap;padding:9px 14px;border-radius:12px;color:#fff;
+ background:rgba(10,16,30,.72);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 12px 30px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:bob 6s ease-in-out infinite}
+.badge svg{color:var(--c)}
+.badge.b1{top:6%;inset-inline-start:4%}.badge.b2{top:46%;inset-inline-end:-2%;animation-delay:-2s}.badge.b3{bottom:0;inset-inline-end:12%;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.4);border-radius:12px}
+.cue:after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ===== sections ===== */
+.sec{position:relative;padding:84px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--c);font-weight:800;font-size:14px;letter-spacing:.02em}
+.sec h2{font-size:clamp(36px,4vw,54px);line-height:1.2;margin:8px 0 0;color:#fff}
+.shead{max-width:640px;margin-bottom:38px}
+.shead p,.lead{font-size:17px;line-height:1.9;color:var(--mut);margin:12px 0 0}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px}
+
+/* the masterclass: what it is, and the price beside it */
+.mcg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stat{padding:16px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-weight:800;font-size:15px;line-height:1.4}
+.stat i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.trailer{position:relative;display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:26px;overflow:hidden;cursor:pointer;padding:0;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);
+ background:radial-gradient(ellipse 70% 80% at 30% 40%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),linear-gradient(160deg,#0B1424,#03060E 70%);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--c) 70%,transparent)}
+.trailer .tp{position:absolute;width:62%;inset-inline-end:-10%;top:50%;transform:translateY(-50%);opacity:.95;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+html[dir=ltr] .trailer .tp{transform:translateY(-50%) scaleX(-1)}
+.trailer:hover .tp{transform:translateY(-50%) scale(1.05)}
+html[dir=ltr] .trailer:hover .tp{transform:translateY(-50%) scale(-1.05,1.05)}
+.trailer canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.trailer .pb{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,255,255,.12),0 0 60px 10px color-mix(in srgb,var(--c) 60%,transparent);transition:transform .3s}
+.trailer .pb:before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:burst 2.4s ease-out infinite}
+.trailer:hover .pb{transform:scale(1.08)}
+.trailer .cap{position:absolute;bottom:18px;inset-inline-start:22px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:#fff;text-shadow:0 2px 12px #000}
+.trailer .cap small{font-weight:700;color:rgba(234,244,246,.75)}
+.buy{position:sticky;top:96px;padding:26px;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.05)),rgba(255,255,255,.03) 60%);border:1px solid color-mix(in srgb,var(--c) 34%,transparent);box-shadow:0 40px 80px -48px color-mix(in srgb,var(--c) 80%,transparent)}
+.buy .bk{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);font-weight:700}
+.buy .pr{font-size:34px;font-weight:800;color:#fff;margin:8px 0 18px;line-height:1.3}
+.buy .pay{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mut);line-height:1.7}
+.perks{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.perks li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:700;color:rgba(234,244,246,.86)}
+.perks li svg{color:var(--c);flex:none}
+
+/* the chapters as a path of stars that light up as you go */
+.path{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:96px;row-gap:22px}
+.path:before,.path .fill{content:"";position:absolute;top:10px;bottom:10px;inset-inline-start:50%;width:2px;margin-inline-start:-1px;border-radius:2px;background:linear-gradient(transparent,rgba(234,244,246,.18) 8%,rgba(234,244,246,.18) 92%,transparent)}
+.path .fill{bottom:auto;height:0;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 60%,#fff));box-shadow:0 0 16px var(--c);transition:height .2s linear}
+.path li{position:relative}
+.path li:nth-of-type(even){margin-top:72px}
+.node{position:absolute;top:30px;width:22px;height:22px;border-radius:50%;background:#0B1424;border:2px solid rgba(234,244,246,.3);transition:background .5s,border-color .5s,box-shadow .5s;z-index:1}
+.path li:nth-of-type(odd) .node{inset-inline-end:-59px}.path li:nth-of-type(even) .node{inset-inline-start:-59px}
+.path li.lit .node{background:var(--c);border-color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent),0 0 24px 4px var(--c)}
+.chap{padding:22px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,background .5s,opacity .6s;opacity:.55;transform:translateY(14px)}
+.path li.lit .chap{opacity:1;transform:none;border-color:color-mix(in srgb,var(--c) 32%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,transparent),rgba(255,255,255,.03))}
+.chap:hover{transform:translateY(-3px)!important}
+.chap .num{font-family:Lora,serif;font-weight:700;font-size:14px;letter-spacing:.16em;color:var(--c)}
+.chap h3{margin:6px 0 0;font-size:24px;line-height:1.35;color:#fff}
+html[lang=en] .chap h3{font-size:20px}
+.chap .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:13.5px;color:var(--mut);font-weight:700}
+.chap .meta span{display:inline-flex;align-items:center;gap:6px}
+.chap .meta svg{color:var(--c)}
+
+/* what you will learn */
+.learn{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lc{padding:22px 20px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.7;font-weight:700;transition:transform .3s,border-color .3s}
+.lc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.lc i{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Lora,serif;font-weight:700;color:#03060E;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);box-shadow:0 0 22px -4px var(--c)}
+
+/* their story */
+.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:14px}
+.steps:before{content:"";position:absolute;top:28px;bottom:28px;inset-inline-start:27px;width:2px;background:linear-gradient(color-mix(in srgb,var(--c) 30%,transparent),var(--c))}
+.steps li{position:relative;display:flex;gap:18px;align-items:flex-start;padding:18px 20px 18px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.steps .dot{width:20px;height:20px;flex:none;margin:6px 8px 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 75%);box-shadow:0 0 16px var(--c);z-index:1}
+.steps li:nth-child(1) .dot{width:14px;height:14px;margin:9px 11px 0;opacity:.7}.steps li:nth-child(3) .dot{width:26px;height:26px;margin:3px 5px 0}
+.steps b{display:block;color:var(--c);font-size:14px;font-weight:800}
+.steps span{display:block;margin-top:4px;font-size:16px;line-height:1.7;color:rgba(234,244,246,.86)}
+
+/* certificate and the two small cards */
+.certg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cert{position:relative;aspect-ratio:1.414;border-radius:18px;padding:7%;background:linear-gradient(150deg,#FFFFFF,#F2F7F8);color:#032E36;transform:rotate(-3deg);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.4);transition:transform .6s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.cert:hover{transform:rotate(0) scale(1.02)}
+.cert:before{content:"";position:absolute;inset:12px;border:1.5px solid color-mix(in srgb,var(--c) 55%,#032E36);border-radius:10px;opacity:.6}
+.cert img{height:26px;width:auto;margin-bottom:12px}
+.cert .ct{font-family:Amiri,serif;font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+html[lang=en] .cert .ct{font-family:Lora,serif}
+.cert .to{font-size:13px;color:#4E6A70;margin-top:10px}
+.cert .who{font-family:Amiri,serif;font-size:clamp(22px,2.3vw,30px);color:#127F87;margin-top:2px;border-bottom:1px dashed #9FC3C8;padding:0 26px 4px}
+html[lang=en] .cert .who{font-family:Lora,serif;font-style:italic}
+.cert>*{max-width:100%}
+.cert .for{font-size:13px;color:#4E6A70;margin-top:10px;line-height:1.7;max-width:78%}.cert .for b{color:#032E36}
+.cert .seal{position:absolute;bottom:9%;inset-inline-end:8%;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,#fff),0 8px 20px -6px color-mix(in srgb,var(--c) 80%,transparent);color:#032E36}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.mini .glass{padding:20px}
+.mini h3{margin:0;font-size:22px;color:#fff;display:flex;align-items:center;gap:8px}
+html[lang=en] .mini h3{font-size:18px}
+.mini h3 svg{color:var(--c)}
+.mini p{margin:8px 0 0;font-size:14px;line-height:1.8;color:var(--mut)}
+.stars5{color:#F2C86B;letter-spacing:3px;font-size:18px;margin-top:6px}
+
+/* others in the same world */
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:26px 16px}
+.faces a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;text-decoration:none;padding:6px;border-radius:20px}
+.faces .fc{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#16263A,#0B1626);border:2px solid var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent),0 0 30px -8px var(--c);font-family:Amiri,serif;font-weight:700;font-size:40px;color:#fff;transition:transform .25s,box-shadow .25s}
+.faces a:hover .fc{transform:scale(1.06);box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent),0 0 36px -4px var(--c)}
+.faces b{font-size:15px}.faces small{color:var(--mut);font-size:12.5px;line-height:1.6}
+.morebar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.none{color:var(--mut);font-size:15px}
+
+/* footer: the same dark footer as the platform home */
+.yf{background:#032E36;color:#CFE7EA;padding:40px 0;margin-top:40px}
+.yf .fw{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.yf img{height:30px;display:block}.yf nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
+.yf nav a{text-decoration:none;color:#CFE7EA}.yf nav a:hover{color:#fff}.yf small{font-size:13px;color:#9FC3C8}
+
+/* phone: price and button stay at hand at the bottom */
+.pbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;display:none;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(8,14,26,.88);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 50px -20px #000;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+html[dir=rtl] .pbar{padding:10px 18px 10px 10px}
+.pbar.on{transform:none}
+.pbar small{display:block;font-size:11.5px;color:var(--mut)}.pbar b{font-size:16px;color:#fff}
+.pbar .btn{height:46px;padding:0 20px;font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:80;max-width:min(92vw,460px);padding:13px 18px;border-radius:14px;background:#fff;color:#032E36;font-weight:700;font-size:14px;line-height:1.7;box-shadow:0 20px 50px -14px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1060px){.stats{grid-template-columns:repeat(2,1fr)}.learn{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:899px){
+ .wrap{padding:0 18px}
+ .hero{padding:26px 0 70px}
+ .hgrid{grid-template-columns:1fr;gap:10px}
+ .port{order:-1;max-width:340px}
+ .hero h1{font-size:46px}.hero .line{font-size:16.5px}
+ .quote{margin-top:20px}.quote p{font-size:19px}
+ .hbtns{margin-top:24px}.hbtns .btn{flex:1}
+ .badge{font-size:12px;padding:7px 11px}
+ .sec{padding:60px 0}
+ .mcg{grid-template-columns:1fr;gap:26px}
+ .buy{position:relative;top:auto}
+ .path{grid-template-columns:1fr;row-gap:14px;padding-inline-start:44px}
+ .path:before,.path .fill{inset-inline-start:15px;margin-inline-start:0}
+ .path li:nth-of-type(even){margin-top:0}
+ .path li:nth-of-type(odd) .node,.path li:nth-of-type(even) .node{inset-inline-start:-40px;inset-inline-end:auto;top:26px}
+ .chap{padding:18px 18px}.chap h3{font-size:21px}
+ .story,.certg{grid-template-columns:1fr;gap:30px}
+ .cert{max-width:440px;width:100%;justify-self:center;padding:8% 7% 10%}.cert img{height:22px;margin-bottom:8px}.cert .seal{width:44px;height:44px;bottom:7%;inset-inline-end:6%}.cert .seal svg{width:20px;height:20px}
+ .pbar{display:flex}
+ .faces{grid-template-columns:repeat(2,1fr)}.faces .fc{width:104px;height:104px;font-size:36px}
+ .yf .fw{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){.learn{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.stat{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.port .pl,.ring i,.face:after,.badge,.trailer .pb:before,.cue:after{animation:none!important}.chap{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="yv-shell" data-page="finder"></div>
+<main id="app"></main>
+<footer class="yf" id="yf"></footer>
+<div class="pbar" id="pbar"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="test-data.js"></script>
+<script src="yf-people.js"></script>
+<script src="yv-icons.js"></script>
+<script src="yv-shell.js"></script>
+<script>
+const SH=window.YV_SHELL,en=SH.en,lang=en?'en':'ar',D=window.YV_TEST,L=D[lang].lights,C=D.COLORS;
+document.documentElement.lang=lang;document.documentElement.dir=en?'ltr':'rtl';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,LQ=en?'?lang=en':'';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=en?{title:'YouFinder - Youverse',root:'YouFinder',light:'Light',name:'[Name]',line:'[One line about this character]',quote:'[A short quote in their own words]',
+  watch:'See the masterclass',story:'My story',mc:'Masterclass',mcTitle:'The Art of Self-Discovery',mcDesc:'[What the masterclass offers and who it is for]',
+  stats:[['book','6 chapters'],['clock','45 minutes'],['media','Video · Podcast · PDF'],['award','Certificate']],badges:['6 chapters','45 min','Certificate'],
+  trailer:'Watch the intro',len:'[Length]',price:'Price',priceV:'[Price] QAR',buy:'Join now',pay:'Secure payment with SkipCash · opens right after payment',
+  perks:['Lasting access to every chapter','A certificate in your name','Ask the YouFinder after you join'],
+  jH:'Your journey in six stars',jP:'Every chapter is a new star lighting up in your sky. Finish them all and your constellation is complete.',
+  ch:n=>'[Chapter '+n+' title]',fmt:['Video','Podcast','PDF'],dur:'[Length]',
+  lH:'What will you learn?',learn:['[First point]','[Second point]','[Third point]','[Fourth point]'],
+  sH:'My story',sP:'[Their story: where they started and how they found their path]',steps:[['The start','[A line about the start]'],['The turning point','[A line about the turning point]'],['Today','[A line about today]']],
+  cH:'A certificate in your name',cP:'It is issued automatically when you finish the chapters and pass the short quiz, and you can share it or download it.',
+  cT:'Certificate of Completion',cTo:'Presented to',cYou:'Your name here',cFor:'for completing the masterclass',
+  askH:'Ask the YouFinder',askP:'Send your question after you join, and the answer reaches your email.',rateH:'Ratings',rateP:'Ratings appear after the first learners.',
+  moreH:w=>'More YouFinders in '+w,back:w=>'Back to '+w,none:'No other characters in this world yet.',
+  vSoon:'The intro video is added when the masterclass content arrives.',pSoon:'Joining opens soon, once payment is switched on.',
+  F:[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','help.html?lang=en']],cr:'© 2026 Youverse · C.R. No. 258110'}
+ :{title:'YouFinder - Youverse',root:'عالم يو فايندر',light:'ضوء',name:'[الاسم]',line:'[سطر واحد عن الشخصية]',quote:'[اقتباس قصير بصوت الشخصية]',
+  watch:'شاهد الماستركلاس',story:'قصتي',mc:'ماستركلاس',mcTitle:'فن اكتشاف الذات',mcDesc:'[وصف الماستركلاس: ماذا يقدّم ولمن يناسب]',
+  stats:[['book','6 فصول'],['clock','45 دقيقة'],['media','فيديو · بودكاست · PDF'],['award','شهادة إتمام']],badges:['6 فصول','45 دقيقة','شهادة إتمام'],
+  trailer:'شاهد المقدّمة',len:'[المدة]',price:'السعر',priceV:'[السعر] ر.ق',buy:'اشترك الآن',pay:'دفع آمن عبر SkipCash · يُفتح المحتوى فور الدفع',
+  perks:['وصول دائم إلى كل الفصول','شهادة إتمام باسمك','اسأل اليوفايندر بعد الاشتراك'],
+  jH:'رحلتك في ستّ نجمات',jP:'كل فصل نجمة جديدة تضيء في سمائك، وحين تُنهيها كلها تكتمل كوكبتك.',
+  ch:n=>'[عنوان الفصل '+n+']',fmt:['فيديو','بودكاست','PDF'],dur:'[المدة]',
+  lH:'ماذا ستتعلم؟',learn:['[النقطة الأولى]','[النقطة الثانية]','[النقطة الثالثة]','[النقطة الرابعة]'],
+  sH:'قصتي',sP:'[قصة الشخصية: من أين بدأت، وكيف وجدت طريقها]',steps:[['البداية','[سطر عن البداية]'],['نقطة التحوّل','[سطر عن نقطة التحوّل]'],['اليوم','[سطر عن اليوم]']],
+  cH:'شهادة باسمك',cP:'تصدر تلقائياً بعد إنهاء الفصول واجتياز الاختبار القصير، ويمكنك مشاركتها أو تحميلها.',
+  cT:'شهادة إتمام',cTo:'تُمنح إلى',cYou:'اسمك هنا',cFor:'لإتمام ماستركلاس',
+  askH:'اسأل اليوفايندر',askP:'أرسل سؤالك بعد الاشتراك، ويصلك الرد على بريدك.',rateH:'تقييم المشتركين',rateP:'يظهر التقييم بعد أول المشتركين.',
+  moreH:w=>'يوفايندرز آخرون في '+w,back:w=>'عُد إلى '+w,none:'لا توجد شخصيات أخرى في هذا العالم بعد.',
+  vSoon:'يُضاف الفيديو التعريفي عند وصول محتوى الماستركلاس.',pSoon:'يُفتح الاشتراك قريباً عند تفعيل الدفع.',
+  F:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','help.html']],cr:'© 2026 Youverse · السجل التجاري: 258110'};
+document.title=T.title;
+
+/* which YouFinder: ?w=<world>&i=<number in that world> (from the YouFinder space); otherwise the first one with characters */
+const PEOPLE=YF.people(en,T),Q=new URLSearchParams(location.search);
+let k=Q.get('w'),i=+Q.get('i')||0;
+if(!YF.ORDER.includes(k)||!PEOPLE[k].length)k=YF.ORDER.find(w=>PEOPLE[w].length);
+if(!PEOPLE[k][i])i=0;
+/* ?demo=1: sample texts, only to preview the design before the client's content arrives (never linked from the site) */
+if(Q.get('demo')==='1'){const X=en?{n:['Noura','Reem','Khalid','Salman'],l:['A designer who turned her love of drawing into her own studio','A photographer who started with a phone camera','A maker who builds furniture from what others throw away','A writer whose blog became a book'],
+  quote:'I did not wait for anyone to believe in me. I started with one drawing a day.',mcDesc:'A short masterclass that takes you from your first idea to the first work you publish under your own name. For anyone who loves drawing or design and wants to start with confidence.',
+  ch:['Start from what you love','The one-drawing-a-day habit','Build a style of your own','From hobby to project','Publish your first work','Your plan for the next three months'],dur:['6 min','8 min','7 min','9 min','7 min','8 min'],
+  learn:['How to turn a passion into a daily habit','How to build a style people recognise','How to publish your first work with confidence','How to start a small project from your talent'],
+  sP:'Noura drew in the margins of her school notebooks and never imagined it would become her work. Today she runs a small studio and designs for local brands.',steps:[['The start','A drawing in her school notebook, every day'],['The turning point','Her first design order, from a small shop'],['Today','Her own studio, and clients who keep coming back']],len:'2:30'}
+ :{n:['نورة','ريم','خالد','سلمان'],l:['مصمّمة حوّلت حبّها للرسم إلى استوديو خاص بها','مصوّرة بدأت بكاميرا الجوال','صانع يحوّل الأثاث المهمل إلى قطع جديدة','كاتب تحوّلت مدوّنته إلى كتاب'],
+  quote:'لم أنتظر أن يصدّقني أحد، بدأت برسمة واحدة كل يوم.',mcDesc:'ماستركلاس قصير يأخذك من الفكرة الأولى إلى أول عمل تنشره باسمك، لكل من يحب الرسم أو التصميم ويريد أن يبدأ بثقة.',
+  ch:['ابدأ ممّا تحب','عادة الرسمة اليومية','ابنِ أسلوبك الخاص','من الهواية إلى المشروع','انشر عملك الأول','خطتك للأشهر الثلاثة القادمة'],dur:['6 دقائق','8 دقائق','7 دقائق','9 دقائق','7 دقائق','8 دقائق'],
+  learn:['كيف تحوّل شغفك إلى عادة يومية','كيف تبني أسلوباً يميّزك','كيف تنشر عملك الأول بثقة','كيف تبدأ مشروعاً صغيراً من موهبتك'],
+  sP:'كانت نورة ترسم على هوامش دفاترها المدرسية، ولم تتخيّل يوماً أن يصبح الرسم عملها. اليوم تدير استوديو صغيراً وتصمّم لعلامات تجارية محلية.',steps:[['البداية','رسمة في دفتر المدرسة كل يوم'],['نقطة التحوّل','أول طلب تصميم من متجر صغير'],['اليوم','استوديو خاص، وعملاء يعودون إليها']],len:'2:30'};
+ PEOPLE[k].forEach((q,j)=>{q.name=X.n[(j-i+4)%4];q.line=X.l[(j-i+4)%4];q.ini=q.name[0];});
+ Object.assign(T,{quote:X.quote,mcDesc:X.mcDesc,learn:X.learn,sP:X.sP,steps:X.steps,len:X.len,ch:n=>X.ch[n-1]});T.dur=n=>X.dur[n-1];}
+const P=PEOPLE[k][i],W=L[k],c=C[k];
+const LN=en?W.name+' '+T.light:T.light+' '+W.name;   /* «ضوء الشرارة» / «Spark Light» */
+document.documentElement.style.setProperty('--c',c);
+const ic=(n,s=18,col='currentColor',w=1.9)=>YVI(n,s,col,w);
+const face=p=>p.photo?`<img src="${p.photo}" alt="">`:p.ini;
+const chev=`<svg class="sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`;
+const fmtIc=['play','media','book'];
+const others=PEOPLE[k].filter(q=>q!==P);
+const wl='finder.html?w='+k+(en?'&lang=en':'');
+
+$('#app').innerHTML=`
+<section class="hero" id="top"><canvas id="stars" aria-hidden="true"></canvas><div class="neb" aria-hidden="true"></div>
+ <div class="wrap hgrid">
+  <div class="htxt">
+   <nav class="crumb"><a href="finder.html${LQ}">${T.root}</a>${chev}<a href="${wl}"><b>${W.world}</b></a></nav>
+   <div class="lchip">${ic(k,18,c)}${LN}</div>
+   <h1>${P.name}</h1>
+   <p class="line">${P.line}</p>
+   <blockquote class="quote"><p>${T.quote}</p></blockquote>
+   <div class="hbtns"><a class="btn p" href="#mc">${ic('play',14,'#03060E',2.4)}${T.watch}</a><a class="btn" href="#story">${T.story}</a></div>
+  </div>
+  <div class="port" aria-hidden="true">
+   <div class="ring"><i></i></div>
+   <div class="pl"><img src="img/worlds/${k}-1024.webp" srcset="img/worlds/${k}-640.webp 640w, img/worlds/${k}-1024.webp 1024w" sizes="(max-width:899px) 280px, 380px" alt="" decoding="async"></div>
+   <div class="ring r2"><i></i></div>
+   <div class="face">${face(P)}</div>
+   <span class="badge b1">${ic('book',15)}${T.badges[0]}</span><span class="badge b2">${ic('clock',15)}${T.badges[1]}</span><span class="badge b3">${ic('award',15)}${T.badges[2]}</span>
+  </div>
+ </div>
+ <a class="cue" href="#mc" aria-label="${T.watch}"></a>
+</section>
+
+<section class="sec" id="mc"><div class="wrap mcg">
+ <div>
+  <div class="eyebrow">${ic('cap',17)}${T.mc} · ${W.world}</div>
+  <h2>${T.mcTitle}</h2>
+  <p class="lead">${T.mcDesc}</p>
+  <div class="stats">${T.stats.map(([n,t])=>`<div class="stat"><i>${ic(n,20)}</i>${t}</div>`).join('')}</div>
+  <button class="trailer" type="button" id="trailer"><canvas id="tstars" aria-hidden="true"></canvas><img class="tp" src="img/worlds/${k}-1024.webp" alt="" loading="lazy" decoding="async"><span class="pb">${ic('play',30,'#03060E',2.2)}</span><span class="cap">${T.trailer} <small>· ${T.len}</small></span></button>
+ </div>
+ <aside class="buy" id="buy">
+  <div class="bk"><span>${T.price}</span>${ic(k,18,c)}</div>
+  <div class="pr">${T.priceV}</div>
+  <button class="btn p wide" type="button" data-buy>${T.buy}</button>
+  <p class="pay">${T.pay}</p>
+  <ul class="perks">${T.perks.map((t,j)=>`<li>${ic(['stack','award','chat'][j],18)}${t}</li>`).join('')}</ul>
+ </aside>
+</div></section>
+
+<section class="sec" id="journey"><div class="wrap">
+ <div class="shead"><div class="eyebrow">${ic('sparkle',17)}${T.stats[0][1]}</div><h2>${T.jH}</h2><p>${T.jP}</p></div>
+ <ol class="path" id="path"><span class="fill" id="fill"></span>${[1,2,3,4,5,6].map(n=>`<li><span class="node"></span><div class="chap"><div class="num">${String(n).padStart(2,'0')}</div><h3>${T.ch(n)}</h3>
+  <div class="meta">${T.fmt.map((f,j)=>`<span>${ic(fmtIc[j],15)}${f}</span>`).join('')}<span>${ic('clock',15)}${typeof T.dur==='function'?T.dur(n):T.dur}</span></div></div></li>`).join('')}</ol>
+</div></section>
+
+<section class="sec" id="learn"><div class="wrap">
+ <div class="shead"><h2>${T.lH}</h2></div>
+ <div class="learn">${T.learn.map((t,j)=>`<div class="lc"><i>${j+1}</i>${t}</div>`).join('')}</div>
+</div></section>
+
+<section class="sec" id="story"><div class="wrap story">
+ <div><div class="eyebrow">${ic('sparkle',17)}${P.name}</div><h2>${T.sH}</h2><p class="lead">${T.sP}</p></div>
+ <ol class="steps">${T.steps.map(([h,t])=>`<li><span class="dot"></span><div><b>${h}</b><span>${t}</span></div></li>`).join('')}</ol>
+</div></section>
+
+<section class="sec" id="cert"><div class="wrap certg">
+ <div class="cert" aria-hidden="true"><img src="img/logo-h128.webp" alt=""><div class="ct">${T.cT}</div><div class="to">${T.cTo}</div><div class="who">${T.cYou}</div><div class="for">${T.cFor} <b>${T.mcTitle}</b></div><span class="seal">${ic(k,26,'#032E36',1.8)}</span></div>
+ <div><div class="eyebrow">${ic('award',17)}${T.stats[3][1]}</div><h2>${T.cH}</h2><p class="lead">${T.cP}</p>
+  <div class="mini"><div class="glass"><h3>${ic('chat',20)}${T.askH}</h3><p>${T.askP}</p></div><div class="glass"><h3>${ic('sparkle',20)}${T.rateH}</h3><div class="stars5" aria-hidden="true">★★★★★</div><p>${T.rateP}</p></div></div></div>
+</div></section>
+
+<section class="sec" id="more"><div class="wrap">
+ <div class="morebar"><div><div class="eyebrow">${ic(k,17,c)}${LN}</div><h2>${T.moreH(W.world)}</h2></div><a class="btn" href="${wl}">${T.back(W.world)}</a></div>
+ ${others.length?`<ul class="faces">${others.map(q=>`<li><a href="${q.href}"><span class="fc">${face(q)}</span><b>${q.name}</b><small>${q.line}</small></a></li>`).join('')}</ul>`:`<p class="none">${T.none}</p>`}
+</div></section>`;
+$('#yf').innerHTML=`<div class="wrap fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30" onerror="this.src='img/logo-h128.webp'"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.cr}</small></div>`;
+$('#pbar').innerHTML=`<div><small>${T.price}</small><b>${T.priceV}</b></div><button class="btn p" type="button" data-buy>${T.buy}</button>`;
+YVLater(document.body,en);
+
+/* the night sky: drawn once, like the YouFinder space */
+function sky(cv,n){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height;if(!w||!h)return;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+ let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let j=0;j<n;j++){const px=rnd()*w,py=rnd()*h,s=rnd()<.12?rnd()*1.3+.9:rnd()*.9+.3,a=.35+rnd()*.6,col=rnd()<.18?'190,215,255':'255,255,255';
+  if(s>1){const g=x.createRadialGradient(px,py,0,px,py,s*4);g.addColorStop(0,'rgba('+col+','+(a*.35)+')');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.beginPath();x.arc(px,py,s*4,0,6.283);x.fill();}
+  x.fillStyle='rgba('+col+','+a+')';x.beginPath();x.arc(px,py,s,0,6.283);x.fill();}}
+const drawSky=()=>{sky($('#stars'),innerWidth<760?110:240);sky($('#tstars'),innerWidth<760?50:90);};
+drawSky();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawSky,200);});
+
+/* the chapters light up one by one, and the path fills with the world's colour */
+const lis=$$('#path li'),path=$('#path'),fill=$('#fill');
+if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io.unobserve(e.target);}}),{rootMargin:'0px 0px -18% 0px',threshold:.35});lis.forEach(li=>io.observe(li));}
+else lis.forEach(li=>li.classList.add('lit'));
+let fq=0;const fillUp=()=>{fq=0;const r=path.getBoundingClientRect(),mid=innerHeight*.62,h=Math.max(0,Math.min(r.height-20,mid-r.top));fill.style.height=h+'px';};
+addEventListener('scroll',()=>{if(!fq)fq=requestAnimationFrame(fillUp);},{passive:true});fillUp();
+
+/* phone: the price bar shows between the hero and the end of the page, and hides beside the price card */
+const pbar=$('#pbar'),vis={top:true,buy:false,foot:false},pb=()=>pbar.classList.toggle('on',!vis.top&&!vis.buy&&!vis.foot);
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.dataset.k]=e.isIntersecting;});pb();});
+ [['top','#top'],['buy','#buy'],['foot','#yf']].forEach(([n,s])=>{const el=$(s);el.dataset.k=n;o.observe(el);});}
+
+let tt=0;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200);};
+$('#trailer').onclick=()=>toast(T.vSoon);
+/* joining: a visitor creates an account first; payment opens with SkipCash later */
+const signedIn=(()=>{try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');return !!(s&&s.user);}catch(e){return false;}})();
+document.addEventListener('click',e=>{if(!e.target.closest('[data-buy]'))return;
+ if(!signedIn){location.href='account.html?mode=signup&next='+encodeURIComponent('masterclass.html?w='+k+'&i='+i+(en?'&lang=en':''))+(en?'&lang=en':'');return;}
+ toast(T.pSoon);});
+</script>
+<script src="yv-auth.js"></script>
+</body>
+</html>

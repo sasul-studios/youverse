@@ -129,7 +129,7 @@ const lname=k=>LT[k]?(EN?LT[k].en:LT[k].ar):'';
  <div class="grid two">
   <div class="c"><h2>${ic('play',18,'#127F87')}${T.learn}</h2>
    ${E.length?E.map(x=>{const m=x.masterclasses||{};return `<div class="row"><div class="dot">${ic('book',17,'#127F87')}</div><div class="t"><b>${esc(EN?(m.title_en||m.title_ar):(m.title_ar||m.title_en))}</b><div class="bar"><i style="width:${x.progress||0}%"></i></div></div><span class="pill">${x.progress||0}%</span></div>`;}).join('')
-   :`<div class="empty">${T.noLearn} <a href="app.html#${EN?'masterclass-en':'masterclass'}">${T.browse}</a></div>`}</div>
+   :`<div class="empty">${T.noLearn} <a href="masterclass.html${LQ}">${T.browse}</a></div>`}</div>
   <div class="c"><h2>${ic('calendar',18,'#127F87')}${T.sessions}</h2>
    ${B.length?B.map(b=>`<div class="row"><div class="t"><b>${esc(b.mentors&&b.mentors.name||'')}</b><small>${dtt(b.starts_at)} · ${b.minutes} ${T.min}</small></div>${b.status==='confirmed'&&b.meeting_url&&new Date(b.starts_at)>new Date(Date.now()-b.minutes*6e4)?`<a class="b p" style="height:36px;font-size:13.5px" href="${esc(b.meeting_url)}" target="_blank" rel="noopener">${T.join}</a>`:pill(T.st,b.status)}</div>`).join('')
    :`<div class="empty">${T.noSess} <a href="mentor.html${LQ}">${T.bookOne}</a></div>`}</div>

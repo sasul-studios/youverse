@@ -234,6 +234,7 @@ body.listing #listMain{animation:lin .45s ease both}
 </main>
 
 <script src="test-data.js"></script>
+<script src="yf-people.js"></script>
 <script src="yv-icons.js"></script>
 <script src="yv-shell.js"></script>
 <script>
@@ -252,9 +253,7 @@ document.title=T.title;const $=s=>document.querySelector(s),$$=s=>[...document.q
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
 
 /* placeholder characters until the client sends real people (with written consent for every photo) */
-const AR='أبجدهوزحطيكلمنسعفصقرشت',EN='ABCDEFGHIJKLMNOPQRSTUVW';
-const COUNT={H:4,F:3,O:3,S:4,C:0};let n0=0;
-const PEOPLE={};ORDER.forEach(k=>{PEOPLE[k]=[...Array(COUNT[k])].map(()=>({ini:(en?EN:AR)[n0++],name:T.name,line:T.line,photo:null,href:SH.APP+(en?'#masterclass-en':'#masterclass')}));});
+const PEOPLE=YF.people(en,T);   /* shared with each character's file (yf-people.js): a character opens their own page */
 const face=p=>p.photo?`<img src="${p.photo}" alt="">`:p.ini;
 const mine=ORDER.includes(SH.light)?SH.light:null;
 const order=mine?[mine,...ORDER.filter(k=>k!==mine)]:ORDER;
@@ -458,11 +457,12 @@ world.addEventListener('pointerout',e=>{if(e.target.closest('.orb')&&!focus)paus
 let LW=null;   /* the world the list shows (null = every world) */
 function renderList(k){LW=ORDER.includes(k)?k:null;
  const ppl=(LW?[LW]:ORDER).flatMap(w=>PEOPLE[w].map(p=>({...p,k:w})));
- if(LW){$('#top').innerHTML=`<div class="whead" style="--c:${C[LW]}"><span class="wp"><img src="img/worlds/${LW}-640.webp" alt=""></span><div><div class="wl">${YVI(LW,15)}${T.light} ${L[LW].name}${LW===mine?`<em>${T.yours}</em>`:''}</div><h1>${L[LW].world}</h1><p>${L[LW].worldDesc}</p></div></div>`;}
+ if(LW){$('#top').innerHTML=`<div class="whead" style="--c:${C[LW]}"><span class="wp"><img src="img/worlds/${LW}-640.webp" alt=""></span><div><div class="wl">${YVI(LW,15)}${en?L[LW].name+' '+T.light:T.light+' '+L[LW].name}${LW===mine?`<em>${T.yours}</em>`:''}</div><h1>${L[LW].world}</h1><p>${L[LW].worldDesc}</p></div></div>`;}
  else $('#top').innerHTML=`<h1>${T.h1}</h1><p>${T.sub}</p>`;
  $('#wchips').innerHTML=`<button type="button" data-w="" aria-pressed="${!LW}">${T.all}</button>`+order.map(w=>`<button type="button" data-w="${w}" style="--c:${C[w]}" aria-pressed="${LW===w}">${YVI(w,14,C[w])}${L[w].world}</button>`).join('');
  $('#list').innerHTML=ppl.length?`<ul class="faces">${ppl.map(p=>`<li><a href="${p.href}" style="--c:${C[p.k]}"><span class="fc">${face(p)}</span><b>${p.name}</b><small>${p.line}</small></a></li>`).join('')}</ul>`:`<div class="none">${LW?T.soon:T.none}</div>`;YVLater($('#list'),en);
  try{const u=new URL(location.href);if(LW)u.searchParams.set('w',LW);else u.searchParams.delete('w');history.replaceState(null,'',u);}catch(e){}}
+const W0=new URLSearchParams(location.search).get('w');   /* read before the first list clears it from the address */
 renderList();
 function setView(l,k){unfocus(true);cancelTween();if(l)renderList(k);else{renderList(null);}
  document.body.classList.remove('listing');void document.body.offsetWidth;document.body.classList.toggle('listing',l);
@@ -470,7 +470,7 @@ function setView(l,k){unfocus(true);cancelTween();if(l)renderList(k);else{render
 const openWorld=j=>setView(true,order[j-1]);   /* a world: straight to its own list */
 $('#wchips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;renderList(b.dataset.w||null);scrollTo({top:0,behavior:RM?'auto':'smooth'});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v==='list');});
-{const w=new URLSearchParams(location.search).get('w');if(ORDER.includes(w))setTimeout(()=>setView(true,w));}
+if(ORDER.includes(W0))setTimeout(()=>setView(true,W0));   /* finder.html?w=S opens that world's list (from a YouFinder's file) */
 
 /* ---------- stars: light on phones, drawn once ---------- */
 (function(){const m=innerWidth<760,dpr=Math.min(devicePixelRatio||1,m?1.5:2);const NS=m?[90,40,22]:[220,90,45];

@@ -198,7 +198,7 @@ document.getElementById('app').innerHTML=`
  <div class="q"><span class="eb">${T.fdE}</span><span class="mk" aria-hidden="true"><svg width="46" height="38" viewBox="0 0 46 38" fill="currentColor" opacity=".7"><path d="M0 38V22C0 9 6 2 18 0l2 6c-6 2-9 6-9 12h8v20Zm26 0V22c0-13 6-20 18-22l2 6c-6 2-9 6-9 12h8v20Z"/></svg></span><blockquote>${T.q}</blockquote>
   <div class="who"><b>${T.fn}</b><span>${T.ft}</span></div><span class="draft">${T.draft}</span></div></div></div></section>
 <section class="sec"><div class="wrap"><div class="mh"><div class="sh"><h2 class="serif" style="margin-top:0">${T.mcH}</h2><p>${T.mcP}</p></div><a href="finder.html${LQ}">${T.all} ${EN?'→':'←'}</a></div>
- <div class="mcs">${T.MC.map(m=>`<a class="mc" href="app.html#${EN?'masterclass-en':'masterclass'}"><div class="tp" style="--g:${m[2]}"><i>${T.tag}</i></div><div class="bd"><h3 class="serif">${m[0]}</h3><span class="mt">${m[1]}</span><div class="ft"><span>${T.price}</span><span>${T.det}</span></div></div></a>`).join('')}</div></div></section>
+ <div class="mcs">${T.MC.map(m=>`<a class="mc" href="masterclass.html${EN?'?lang=en':''}"><div class="tp" style="--g:${m[2]}"><i>${T.tag}</i></div><div class="bd"><h3 class="serif">${m[0]}</h3><span class="mt">${m[1]}</span><div class="ft"><span>${T.price}</span><span>${T.det}</span></div></div></a>`).join('')}</div></div></section>
 <footer><div class="wrap"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30" onerror="this.src='img/logo-h128.webp'"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.cr}</small></div></footer>`;
 if(window.YVLater)YVLater(document.getElementById('app'),EN);
 </script>

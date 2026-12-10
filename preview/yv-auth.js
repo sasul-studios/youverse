@@ -19,6 +19,7 @@
     var h = location.hash.replace('#', '');
     if (/^you(-en)?$/.test(h)) location.replace('space.html' + (/-en$/.test(h) ? '?lang=en' : ''));
     else if (/^register(-en)?$/.test(h)) location.replace('account.html' + (/-en$/.test(h) ? '?lang=en' : ''));
+    else if (/^masterclass(-en)?$/.test(h)) location.replace('masterclass.html' + (/-en$/.test(h) ? '?lang=en' : ''));   /* the old masterclass page: now each YouFinder's own file */
   }
   if (/app\.html|\/$/.test(location.pathname)) { route(); window.addEventListener('hashchange', route); }
 
