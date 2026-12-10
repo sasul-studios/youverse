@@ -139,13 +139,13 @@ html[lang=en] .chap h3{font-size:20px}
 
 /* their story */
 .story{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
-.steps{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:14px}
-.steps:before{content:"";position:absolute;top:28px;bottom:28px;inset-inline-start:27px;width:2px;background:linear-gradient(color-mix(in srgb,var(--c) 30%,transparent),var(--c))}
-.steps li{position:relative;display:flex;gap:18px;align-items:flex-start;padding:18px 20px 18px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.steps .dot{width:20px;height:20px;flex:none;margin:6px 8px 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 75%);box-shadow:0 0 16px var(--c);z-index:1}
-.steps li:nth-child(1) .dot{width:14px;height:14px;margin:9px 11px 0;opacity:.7}.steps li:nth-child(3) .dot{width:26px;height:26px;margin:3px 5px 0}
-.steps b{display:block;color:var(--c);font-size:14px;font-weight:800}
-.steps span{display:block;margin-top:4px;font-size:16px;line-height:1.7;color:rgba(234,244,246,.86)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+.steps li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.steps li:not(:last-child):after{content:"";position:absolute;top:64px;bottom:-16px;inset-inline-start:27px;width:2px;border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--c) 60%,transparent),color-mix(in srgb,var(--c) 18%,transparent))}   /* one clean line from one step to the next */
+.steps .sn{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.steps li:last-child .sn{background:var(--c);border-color:var(--c);color:#03060E;box-shadow:0 0 34px -6px var(--c)}   /* today: the brightest */
+.steps .sh{display:block;color:var(--c);font-size:14px;font-weight:800;margin-top:6px}
+.steps .st{display:block;margin-top:6px;font-size:17px;line-height:1.75;color:rgba(234,244,246,.88)}
 
 /* certificate and the two small cards */
 .certw{max-width:760px}
@@ -335,7 +335,7 @@ $('#app').innerHTML=`
 
 <section class="sec" id="story"><div class="wrap story">
  <div><div class="eyebrow">${ic('sparkle',17)}${P.name}</div><h2>${T.sH}</h2><p class="lead">${T.sP}</p></div>
- <ol class="steps">${T.steps.map(([h,t])=>`<li><span class="dot"></span><div><b>${h}</b><span>${t}</span></div></li>`).join('')}</ol>
+ <ol class="steps">${T.steps.map(([h,t],j)=>`<li><span class="sn">${ic(['bulb','bolt','flame'][j],24)}</span><div><b class="sh">${h}</b><span class="st">${t}</span></div></li>`).join('')}</ol>
 </div></section>
 
 <section class="sec" id="cert"><div class="wrap"><div class="certw">
