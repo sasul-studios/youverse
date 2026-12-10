@@ -102,6 +102,14 @@
 @media (prefers-reduced-motion:reduce){.callig .ink{-webkit-mask-image:none;mask-image:none}.callig .sh{display:none}}
 .bloom{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 100% 86% at 50% 46%,#FFFBF3 0%,rgba(255,240,212,.96) 34%,rgba(255,214,160,.62) 62%,rgba(255,186,120,.18) 86%,rgba(255,170,100,0) 100%)}   /* the light of the door, as you step through it */
 .bloom.wo{background:radial-gradient(ellipse 90% 80% at 50% 48%,#fffaf2 0%,#fff1dc 55%,#ffe7cb 100%)}   /* full white-out: walking into the light */
+/* client, Dec 2026: stepping through the door, its light floods out softly, like the doors of YouPartner:
+   a wash that only fades (no hard edges) and a soft core that grows from the door, then everything fades into the space */
+#flash{position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:8;pointer-events:none;opacity:0;overflow:hidden;
+ background:radial-gradient(circle at var(--fx,50%) var(--fy,55%),#FFF6E8 0%,color-mix(in srgb,#FFC98A 58%,#0A1222) 48%,#03060E 100%);transition:opacity .6s ease}
+#flash i{position:absolute;left:var(--fx,50%);top:var(--fy,55%);width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;border-radius:50%;
+ background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.92) 30%,rgba(255,214,150,.55) 64%,transparent 100%);transform:scale(.12);transition:transform .95s cubic-bezier(.3,.6,.2,1)}
+#flash.on{opacity:1}#flash.on i{transform:scale(2.6)}
+#flash.out{opacity:0;transition:opacity .8s ease}#flash.out i{transform:scale(2.6);transition:none}
 </style>
 <style>
 /* returning visitors: a short welcome instead of the long door scene */
@@ -192,6 +200,7 @@ html.vb #scene,html.vb .top{display:none}
   <div class="hint" id="hint">اسحب للأسفل<i></i></div>
   <div class="load" id="load"><span id="bar"></span></div>
 </div></section>
+<div id="flash" aria-hidden="true"><i></i></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -301,7 +310,7 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
   const a=s*Kc,e=qx-a*Q[0],f=qy-a*Q[1];setT(fgL,a,e,f);                              /* portal + ground: the camera moves in */
   const inA=1-sstep(XF[0],XF[1],s);
   if(inA<1||ds>0){  /* the universe seen through the opening: far away, so it grows slower than the arch */
-   const px=e+a*OPC[0],py=f+a*OPC[1],m=sstep(.5,1,t),cx=px+(VW/2-px)*m,cy=py+(VH/2-py)*m;
+   const px=e+a*OPC[0],py=f+a*OPC[1],m=sstep(.5,1,t),cx=px+(VW/2-px)*m,cy=py+(VH/2-py)*m;DX=px;DY=py;
    const full=ds>0||(inside&&OPEN);   /* OPEN: the screen grew taller than the opening - once inside, let the world fill it */
    if(OPEN||portal._ov){const ov=full?'visible':'';if(portal._ov!==ov){portal._ov=ov;portal.style.overflow=ov;}}
    const xL=full?0:Math.max(0,e+a*PORT[0]),xR=full?VW:Math.min(VW,e+a*(PORT[0]+PORT[2])),yT=full?0:Math.max(0,f+a*PORT[1]),yB=full?VHC:Math.min(VHC,f+a*(PORT[1]+PORT[3]));
@@ -317,11 +326,26 @@ function startLayers(A){   /* A = folder made by tools/portal-scene/prep.py (sce
   setO(L['fg-lo'],!inside&&lo?1:0);setO(L['fg-mid'],!inside&&mid?1:0);setO(L['fg-hi'],!inside&&hiL&&!x3?1:0);if(XL)XL.forEach(c=>setO(c,!inside&&x3?1:0));
   setO(starsEl,1-sstep(SF[0],SF[1],s));
   /* client, Dec 2026: a warm light as you step through the door, then the space with twinkling stars */
-  setO(bloom,.96*(FL?sstep(FL-.13,FL-.035,p)*(1-sstep(FL+.005,FL+.085,p)):sstep(AP-.11,AP-.03,p)*(1-sstep(AP+.005,AP+.085,p))));
+  {const TH=FL?FL-.105:AP-.05;if(p>=TH&&lastP<TH&&!FLA){FLA=true;doorFlash();}if(p<TH-.08)FLA=false;lastP=p;}   /* reaching the door: its light, once (again after going back) */
   setO(TW,FL?ds:sstep(AP-.03,AP+.02,p));
   {const g='scale('+(1+.07*ease(u)).toFixed(4)+')';if(TW._s!==g){TW._s=g;TW.style.transform=g;}}   /* drifts closer with the space */
  }
  let C3=null;
+ /* the door's light: time-based like the YouPartner doors, so it never stays on screen while the scroll waits */
+ let FLA=false,lastP=0,DX=0,DY=0,ftw=null;const FLS=$('flash');
+ function doorFlash(){if(matchMedia('(prefers-reduced-motion:reduce)').matches){glide(0);return;}
+  const w=innerWidth,h=innerHeight;FLS.style.setProperty('--fx',Math.round(Math.min(Math.max(DX,w*.3),w*.7))+'px');FLS.style.setProperty('--fy',Math.round(Math.min(Math.max(DY,h*.35),h*.62)+h*.15)+'px');   /* from the door, kept near the middle */
+  FLS.classList.remove('out');void FLS.offsetWidth;FLS.classList.add('on');
+  setTimeout(()=>{FLS.classList.add('out');FLS.classList.remove('on');},730);
+  setTimeout(()=>FLS.classList.remove('out'),1700);
+  setTimeout(()=>glide(950),220);}
+ function glide(d){   /* under the light, the page moves on to the title by itself (any scroll back or a new touch stops it) */
+  const max=scene.offsetHeight-(VH0||innerHeight),X2=WARP&&WARP.tail?max*WARP.tail/(WARP.base+WARP.ex+WARP.tail-100):0,y1=Math.round(max-X2),y0=scrollY;
+  if(y1<=y0+2)return;if(!d){scrollTo(0,y1);return;}
+  const t0=performance.now(),E=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,me={c:false};ftw=me;
+  (function st(now){if(me.c)return;const k=Math.min(1,(now-t0)/d);scrollTo(0,y0+(y1-y0)*E(k));if(k<1)requestAnimationFrame(st);else ftw=null;})(t0);}
+ const stopGlide=()=>{if(ftw){ftw.c=true;ftw=null;}};
+ addEventListener('wheel',e=>{if(e.deltaY<0)stopGlide();},{passive:true});addEventListener('touchstart',stopGlide,{passive:true});addEventListener('keydown',stopGlide);
  const makeTop=()=>{if(topL)return;const src=L['cosmos-2x'];topL=document.createElement('div');topL.className='L';topL.style.opacity='0';
   let c=C3;if(!c){c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d',{alpha:false}).drawImage(src,0,0);}
   place(c,R['cosmos-2x']);c.style.opacity='1';topL.appendChild(c);world.appendChild(topL);};
