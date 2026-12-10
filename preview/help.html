@@ -90,9 +90,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 
 .yf nav a{text-decoration:none;color:#CFE7EA}.yf nav a:hover{color:#fff}
 .yf small{font-size:13px;color:#9FC3C8}
 @media (max-width:760px){.yf .fw{flex-direction:column;align-items:flex-start;padding:0 18px;gap:10px}.yf nav{gap:14px 18px}}
+/* client, Dec 2026: the same night sky as the home page (yv-sky.js): dark glass cards, light text, aqua glass buttons */
+:root{--ink:#F1F8FA;--ink2:rgba(226,240,243,.8);--mut:rgba(226,240,243,.62);--line:rgba(255,255,255,.1);--teal:#8FEFF2;--green:#5EE0A0;--glass:linear-gradient(180deg,rgba(24,34,66,.76),rgba(10,16,38,.76))}
+body{background:transparent!important;color:var(--ink)}
+h1,h2{color:#fff}
+.c{background:var(--glass)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -40px rgba(0,0,0,.8)!important}
+.wi{background:rgba(92,225,230,.12)!important;color:#8FEFF2!important}.way.wa .wi{background:rgba(94,224,160,.13)!important;color:#7CF0B6!important}
+.tag{background:rgba(94,224,160,.14)!important;color:#8EF3C2!important}.tag.t{background:rgba(92,225,230,.13)!important;color:#9FF3F5!important}
+.b{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;height:46px!important}
+.b.p,.b.g{--g:#5CE1E6;color:color-mix(in srgb,var(--g) 22%,#021014)!important;text-shadow:0 1px 0 rgba(255,255,255,.25);
+ background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.1) 100%),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent))!important;
+ border:1px solid color-mix(in srgb,var(--g) 30%,rgba(255,255,255,.8))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 22px -12px rgba(255,255,255,.45),0 16px 40px -22px color-mix(in srgb,var(--g) 85%,transparent)!important}
+.b.g{--g:#3DDC97}.b.p svg,.b.g svg{stroke:currentColor}
+.safe{background:rgba(242,169,59,.09)!important;border-color:rgba(242,169,59,.3)!important;color:#F6D29A!important}.safe svg{color:#F2A93B!important}
+.chip{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.12)!important;color:rgba(226,240,243,.86)!important}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.1) 50%,rgba(255,255,255,.05)),rgba(92,225,230,.86)!important;border-color:rgba(214,252,253,.7)!important;color:#04343C!important}
+.faq summary small{background:rgba(92,225,230,.12)!important;color:#9FF3F5!important}.faq summary i{background:rgba(255,255,255,.07)!important}
+input,select,textarea{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;color:#fff!important}
+input::placeholder,textarea::placeholder{color:rgba(226,240,243,.42)}select option{background:#0E1638;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:#5CE1E6!important;box-shadow:0 0 0 3px rgba(92,225,230,.18)!important}
+.done .ok{background:rgba(94,224,160,.13)!important;color:#7CF0B6!important;box-shadow:0 0 0 10px rgba(94,224,160,.06)!important}
+.ticket{background:rgba(255,255,255,.07)!important}
+.toast{background:rgba(10,20,40,.96)!important;border:1px solid rgba(150,235,240,.25)}
+.yv-later{color:#FF7A7E!important}
+.yf{background:rgba(3,6,16,.8)!important;border-top:1px solid rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
+<script src="yv-sky.js"></script>
 <div id="yv-shell" data-page="help"></div>
 <main id="app"></main>
 <footer class="yf" id="yf"></footer>
