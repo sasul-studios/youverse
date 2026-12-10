@@ -113,7 +113,8 @@ input:focus,select:focus,textarea:focus{border-color:#5CE1E6!important;box-shado
 .ticket{background:rgba(255,255,255,.07)!important}
 .toast{background:rgba(10,20,40,.96)!important;border:1px solid rgba(150,235,240,.25)}
 .yv-later{color:#FF7A7E!important}
-.yf{background:rgba(3,6,16,.8)!important;border-top:1px solid rgba(255,255,255,.06)}
+.way .ct{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(143,239,242,.35);overflow-wrap:anywhere}.way .ct:hover{border-bottom-color:var(--teal)}
+.yf{background:linear-gradient(180deg,rgba(3,6,16,.8),rgba(3,6,16,.8) calc(100% - 40px),rgba(3,6,16,0))!important;border-top:1px solid rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
@@ -130,7 +131,8 @@ input:focus,select:focus,textarea:focus{border-color:#5CE1E6!important;box-shado
    - WhatsApp for a short question or an urgent problem during working hours;
    - the contact form for anything that needs follow-up (sign-up, payment, sessions): it gives a request number,
      lands in the admin dashboard and the support email, and the reply goes to the user's email.
-   Not live yet: the WhatsApp number, the support email and working hours come from the client. */
+   The WhatsApp number and the email are the client's (Dec 2026); the working hours still come from the client. */
+const WA_NUM='97433943705',MAIL='you.youthplatform@gmail.com';
 const Q=new URLSearchParams(location.search),en=Q.get('lang')==='en';
 document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -139,8 +141,8 @@ const TOPICS=['signup','pay','sessions','parent'];
 const T=en?{
  title:'Youverse · Help & contact',eb:'Help & contact',h1:'How can we help?',
  lead:'Quick answers to the most common questions, and two ways to reach the Youverse team if you run into a problem with signing up, paying or a session.',
- waT:'WhatsApp',waTag:'Fastest',waP:'For a short question or an urgent problem.',waNum:'[Support WhatsApp number]',waHrs:'[Working hours]',waB:'Message us on WhatsApp',waSoon:'Preview: the button works once the support WhatsApp number is added.',
- fmT:'Contact form',fmTag:'With a request number',fmP:'For anything that needs follow-up. You get a request number, and we reply to your email within one working day.',fmMail:'Or email us: [Support email]',fmB:'Write to us',
+ waT:'WhatsApp',waTag:'Fastest',waP:'For a short question or an urgent problem.',waNum:'+974 3394 3705',waHrs:'[Working hours]',waB:'Message us on WhatsApp',waHi:'Hello Youverse team, I need help with: ',
+ fmT:'Contact form',fmTag:'With a request number',fmP:'For anything that needs follow-up. You get a request number, and we reply to your email within one working day.',fmMail:'Or email us: ',fmB:'Write to us',
  safe:'The Youverse team will never ask you for your password, a verification code or your card details, by WhatsApp or by email.',
  fqH:'Common questions',fqP:'Pick a topic to see its questions.',all:'All',
  tp:{signup:'Sign-up and sign-in',pay:'Payment and refunds',sessions:'Sessions',parent:'Parent account',other:'Something else'},
@@ -164,8 +166,8 @@ const T=en?{
 :{
  title:'Youverse · المساعدة والتواصل',eb:'المساعدة والتواصل',h1:'كيف نساعدك؟',
  lead:'إجابات سريعة عن أكثر الأسئلة شيوعاً، وطريقتان للتواصل مع فريق Youverse إذا واجهتك مشكلة في التسجيل أو الدفع أو الجلسات.',
- waT:'واتساب',waTag:'الأسرع',waP:'لسؤال قصير أو مشكلة عاجلة.',waNum:'[رقم واتساب الدعم]',waHrs:'[أوقات العمل]',waB:'راسلنا على واتساب',waSoon:'معاينة: يعمل الزر بعد إضافة رقم واتساب الدعم.',
- fmT:'نموذج التواصل',fmTag:'برقم طلب',fmP:'لكل ما يحتاج إلى متابعة. يصلك رقم لطلبك، ونرد عليك على بريدك خلال يوم عمل.',fmMail:'أو راسلنا على: [بريد الدعم]',fmB:'اكتب لنا',
+ waT:'واتساب',waTag:'الأسرع',waP:'لسؤال قصير أو مشكلة عاجلة.',waNum:'+974 3394 3705',waHrs:'[أوقات العمل]',waB:'راسلنا على واتساب',waHi:'مرحباً فريق Youverse، أحتاج مساعدة بخصوص: ',
+ fmT:'نموذج التواصل',fmTag:'برقم طلب',fmP:'لكل ما يحتاج إلى متابعة. يصلك رقم لطلبك، ونرد عليك على بريدك خلال يوم عمل.',fmMail:'أو راسلنا على: ',fmB:'اكتب لنا',
  safe:'لن يطلب منك فريق Youverse أبداً كلمة المرور أو رمز التحقق أو بيانات بطاقتك، لا عبر واتساب ولا عبر البريد.',
  fqH:'أسئلة شائعة',fqP:'اختر موضوعاً لتظهر أسئلته.',all:'الكل',
  tp:{signup:'التسجيل والدخول',pay:'الدفع والاسترداد',sessions:'الجلسات',parent:'حساب وليّ الأمر',other:'أمر آخر'},
@@ -192,16 +194,17 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const ME=(()=>{try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');const u=s&&s.user;return u?{name:(u.user_metadata&&u.user_metadata.full_name)||'',mail:u.email||''}:null;}catch(e){return null;}})();
 let topic=TOPICS.includes(Q.get('topic'))?Q.get('topic'):'';   /* help-t.html?topic=pay#contact opens the payment questions and the form on that topic */
 
+const WA='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(T.waHi);
 $('#app').innerHTML=`
  <span class="eb">${YVI('help',18)}${T.eb}</span>
  <h1 class="serif">${T.h1}</h1>
  <p class="lead">${T.lead}</p>
  <div class="ways">
   <div class="c way wa"><span class="wi">${YVI('chat',24)}</span><span class="tag">${T.waTag}</span><h3>${T.waT}</h3><p>${T.waP}</p>
-   <ul><li>${YVI('chat',15)}<span dir="auto">${T.waNum}</span></li><li>${YVI('clock',15)}${T.waHrs}</li></ul>
-   <button type="button" class="b g" id="wa">${YVI('chat',18)}${T.waB}</button></div>
+   <ul><li>${YVI('chat',15)}<a class="ct" dir="ltr" href="${WA}" target="_blank" rel="noopener">${T.waNum}</a></li><li>${YVI('clock',15)}${T.waHrs}</li></ul>
+   <a class="b g" id="wa" href="${WA}" target="_blank" rel="noopener">${YVI('chat',18)}${T.waB}</a></div>
   <div class="c way"><span class="wi">${YVI('mail',24)}</span><span class="tag t">${T.fmTag}</span><h3>${T.fmT}</h3><p>${T.fmP}</p>
-   <ul><li>${YVI('mail',15)}<span>${T.fmMail}</span></li></ul>
+   <ul><li>${YVI('mail',15)}<span>${T.fmMail}<a class="ct" dir="ltr" href="mailto:${MAIL}">${MAIL}</a></span></li></ul>
    <a class="b p" href="#contact" id="toForm">${YVI('mail',18)}${T.fmB}</a></div>
  </div>
  <div class="safe">${YVI('shield',18)}<span>${T.safe}</span></div>
@@ -237,7 +240,6 @@ function drawForm(){
    <button type="button" class="b" id="again" style="margin-top:16px">${T.again}</button></div>`;
   $('#again').onclick=drawForm;$('#formBox').scrollIntoView({behavior:'smooth',block:'center'});};}
 
-$('#wa').onclick=()=>toast(T.waSoon);
 $('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30" onerror="this.src='img/logo-h128.webp'"><nav>${(en?[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','#contact']]:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','#contact']]).map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${en?'© 2026 Youverse · C.R. No. 258110':'© 2026 Youverse · السجل التجاري: 258110'}</small></div>`;
 drawFaq();drawForm();
 if(location.hash==='#contact')setTimeout(()=>$('#contact').scrollIntoView(),60);

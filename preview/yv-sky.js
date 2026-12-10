@@ -2,12 +2,15 @@
    Load it right after <body>. It adds a fixed sky behind the page: a smooth indigo-to-violet gradient with a whisper of grain,
    few stars twinkling on three canvases drawn once (only their opacity animates), four soft glows that breathe, and every
    4 to 6 seconds a meteor with a long thin tail, from a different place each time and in either direction.
-   Everything that moves only changes transform or opacity, so scrolling stays smooth. Nothing moves for visitors who ask for less motion. */
+   Everything that moves only changes transform or opacity, so scrolling stays smooth. Nothing moves for visitors who ask for less motion.
+   The bottom of the sky is one flat violet, the same colour as the page behind it: Safari on iOS 26 never draws a fixed layer under its
+   floating bottom bar and shows the page colour there instead, so the sky and that strip now meet without a line (client, Dec 2026). */
 (function(){
 if(document.getElementById('sky'))return;
-const css=`html{background:#070A23}
+const css=`html{background:#282066}   /* = the flat bottom of the sky below */
 #sky{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;   /* its height does not change when the phone's address bar hides */
- background:radial-gradient(120% 42% at 50% -6%,rgba(112,140,255,.22),rgba(112,140,255,0) 70%),radial-gradient(140% 58% at 50% 118%,rgba(138,104,246,.42),rgba(138,104,246,0) 72%),
+ background:linear-gradient(180deg,rgba(40,32,102,0) 70%,#282066 84%),   /* the lowest sixth is flat, whatever the height of the phone's bottom bar */
+  radial-gradient(120% 42% at 50% -6%,rgba(112,140,255,.22),rgba(112,140,255,0) 70%),radial-gradient(140% 58% at 50% 118%,rgba(138,104,246,.42),rgba(138,104,246,0) 72%),
   radial-gradient(60% 30% at 92% 30%,rgba(92,225,230,.07),rgba(92,225,230,0) 70%),linear-gradient(180deg,#070A23 0%,#0C1035 36%,#14164A 68%,#20195C 100%)}
 #sky:before{content:"";position:absolute;inset:0;background:url(img/worlds/grain.webp);opacity:.18}
 #tw,#bks,#mets{position:absolute;inset:0}
@@ -38,7 +41,7 @@ function paintTw(box,seed){if(!box)return;const w=box.clientWidth||innerWidth,h=
 const TW=sky.querySelector('#tw');paintTw(TW,17);
 /* a few soft glows that breathe, like the blurred lights in the client's sample */
 (function(){const b=sky.querySelector('#bks');let s=29;const r=()=>(s=(s*9301+49297)%233280)/233280;
- for(let i=0;i<4;i++){const d=Math.round(16+r()*30),e=document.createElement('i');e.style.cssText=`width:${d}px;height:${d}px;left:${(r()*94).toFixed(1)}%;top:${(4+r()*88).toFixed(1)}%;--d:${(7+r()*7).toFixed(1)}s;--dl:${(-r()*9).toFixed(1)}s`;b.appendChild(e);}})();
+ for(let i=0;i<4;i++){const d=Math.round(16+r()*30),e=document.createElement('i');e.style.cssText=`width:${d}px;height:${d}px;left:${(r()*94).toFixed(1)}%;top:${(4+r()*74).toFixed(1)}%;--d:${(7+r()*7).toFixed(1)}s;--dl:${(-r()*9).toFixed(1)}s`;b.appendChild(e);}})();
 /* meteors: one every 4 to 6 seconds, never while the page is hidden */
 (function(){if(RM)return;const box=sky.querySelector('#mets'),rand=(a,b)=>a+Math.random()*(b-a);
  const pool=[0,1].map(()=>{const e=document.createElement('i');e.className='met';box.appendChild(e);e.addEventListener('animationend',()=>e.classList.remove('go'));return e;});
