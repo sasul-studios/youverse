@@ -383,6 +383,15 @@ body.mside #intro,body.mside #ask,body.mside #cast{display:none}
 
 /* one button shape across the site: a rounded rectangle like «أعد الاختبار» (radius 14px) */
 .btn{border-radius:14px!important}.view,.tabs{border-radius:14px!important}.view button,.tabs button{border-radius:10px!important}.chip,.fbtn,.gpill,.fplay{border-radius:12px!important}.free{border-radius:18px!important}.free .btn{border-radius:12px!important}.ys-test{border-radius:12px!important}
+/* client, Dec 2026: the cyan buttons as aqua glass - the same bright colour, like water, with a soft glow (no hard ring) */
+.btn:not(.ghost):not(.dark):not(.gr):not(.lc){--g:#5CE1E6}
+.btn.lc{--g:var(--c,#5CE1E6)}
+.btn:not(.ghost):not(.dark):not(.gr):not(.lc), .btn.lc{color:color-mix(in srgb,var(--g) 22%,#021014)!important;text-shadow:0 1px 0 rgba(255,255,255,.25);
+ background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.1) 100%),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent))!important;
+ border:1px solid color-mix(in srgb,var(--g) 30%,rgba(255,255,255,.8))!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 -12px 22px -12px rgba(255,255,255,.45),inset 0 0 22px color-mix(in srgb,var(--g) 30%,transparent),0 16px 46px -22px color-mix(in srgb,var(--g) 85%,transparent),0 0 90px -36px color-mix(in srgb,var(--g) 75%,transparent)!important;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+@media (hover:hover) and (pointer:fine){.btn:not(.ghost):not(.dark):not(.gr):not(.lc):hover, .btn.lc:hover{transform:translateY(-2px)!important;filter:brightness(1.06) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 -12px 22px -12px rgba(255,255,255,.5),inset 0 0 26px color-mix(in srgb,var(--g) 36%,transparent),0 20px 52px -20px color-mix(in srgb,var(--g) 95%,transparent),0 0 100px -32px color-mix(in srgb,var(--g) 85%,transparent)!important}}
 </style>
 </head>
 <body class="cold">

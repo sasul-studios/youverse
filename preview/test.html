@@ -133,7 +133,17 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 .bkh{font-size:clamp(30px,4.4vw,44px);line-height:1.35;color:#fff;margin:0 0 8px;text-align:center}
 .bkl{font-size:clamp(16px,2vw,18px);color:rgba(234,244,246,.72);margin:0 auto 6px;text-align:center}
 /* one button shape across the site: a rounded rectangle like «أعد الاختبار» (radius 14px) */
-.btn{border-radius:14px!important}.field{border-radius:14px}</style>
+.btn{border-radius:14px!important}.field{border-radius:14px}/* client, Dec 2026: the cyan buttons as aqua glass - the same bright colour, like water, with a soft glow (no hard ring) */
+.btn{--g:#5CE1E6}
+.world .btn, .btn2.main{--g:var(--c,#5CE1E6)}
+.btn, .world .btn, .btn2.main{color:color-mix(in srgb,var(--g) 22%,#021014)!important;text-shadow:0 1px 0 rgba(255,255,255,.25);
+ background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.1) 100%),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent))!important;
+ border:1px solid color-mix(in srgb,var(--g) 30%,rgba(255,255,255,.8))!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 -12px 22px -12px rgba(255,255,255,.45),inset 0 0 22px color-mix(in srgb,var(--g) 30%,transparent),0 16px 46px -22px color-mix(in srgb,var(--g) 85%,transparent),0 0 90px -36px color-mix(in srgb,var(--g) 75%,transparent)!important;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+@media (hover:hover) and (pointer:fine){.btn:hover, .world .btn:hover, .btn2.main:hover{transform:translateY(-2px)!important;filter:brightness(1.06) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 -12px 22px -12px rgba(255,255,255,.5),inset 0 0 26px color-mix(in srgb,var(--g) 36%,transparent),0 20px 52px -20px color-mix(in srgb,var(--g) 95%,transparent),0 0 100px -32px color-mix(in srgb,var(--g) 85%,transparent)!important}}
+.btn:before{background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent)!important}
+</style>
 </head>
 <body class="dark">
 <div class="bg"></div>
