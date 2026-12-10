@@ -196,6 +196,7 @@ function saveResult(){   /* save the result (row-level security: visitors can ad
   .catch(x=>{S.saved=true;LAST=Date.now();try{localStorage.setItem('yvTestAt',String(LAST));}catch(y){}console.warn('result not saved',x&&x.message);return {ok:false};});}
 const lockNote=()=>`<p class="lockn">${YVI('lock',15,'currentColor',2)}<span>${esc(LOCK[lang](openOn()))}</span></p>`;
 if(ME.l&&(!AGAIN||locked()))Object.assign(S,{screen:'back',light:ME.l,saved:true});
+if(S.screen==='back'&&new URLSearchParams(location.search).has('see'))S.screen='result';   /* ?see=1 (the header card's «نتيجتك كاملة») opens the full result straight away */
 const HALO=cls=>`<div class="halo ${cls}" id="halo">${['#7FB2FF','#F2A93B','#5CE1E6','#F08BB4','#A99BFF'].map((c,i)=>`<div class="ring r${i+1}"><i style="--c:${c}"></i></div>`).join('')}<div class="coreW"><div class="orb"></div></div></div>`;
 const T=()=>D[lang],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function setLang(l){lang=l;const t=T();document.documentElement.lang=l;document.documentElement.dir=t.dir;
