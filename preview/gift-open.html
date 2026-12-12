@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Youverse · هدية لك</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="img/logo-light.webp">
+<script>window.YV_LOGO='img/logo-light.webp';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The gift a student receives (client, Dec 2026): gift-open.html?c=ABCD-EFGH-JKLM opens the card, and «استلم هديتك»
+   puts the masterclass in their account (database function gift_redeem, after signing in). The card is read with gift_view,
+   which anyone holding the code may call. ?demo=paid|mine|taken|pending|cancelled|none shows sample data. */
+:root{--ink:#F1F8FA;--ink2:rgba(241,248,250,.82);--mut:rgba(241,248,250,.6);--line:rgba(255,255,255,.1);--oc:#F2C86B}
+*{box-sizing:border-box}
+html{background:#282066}
+body{margin:0;background:transparent;color:var(--ink);font-family:Almarai,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.w{max-width:620px;margin:0 auto;padding:30px 20px 70px;text-align:center}
+.serif{font-family:Amiri,serif}html[lang=en] .serif{font-family:Lora,serif}
+.ld{color:var(--mut);padding:80px 0}
+.c{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+/* before opening: the wrapped gift */
+.wrap{padding:34px 24px 30px}
+.box{width:150px;height:150px;margin:6px auto 0;position:relative}
+.box .b{position:absolute;left:18px;right:18px;bottom:0;height:92px;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--oc) 70%,#fff),color-mix(in srgb,var(--oc) 75%,#000));box-shadow:0 26px 50px -20px color-mix(in srgb,var(--oc) 70%,transparent)}
+.box .l{position:absolute;left:6px;right:6px;top:30px;height:34px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--oc) 55%,#fff),var(--oc));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.box .rb{position:absolute;left:50%;top:30px;bottom:0;width:20px;margin-left:-10px;background:rgba(255,255,255,.85)}
+.box .bw{position:absolute;left:50%;top:6px;width:84px;height:34px;margin-left:-42px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.box .bw:before,.box .bw:after{content:'';position:absolute;top:2px;width:36px;height:26px;border:7px solid rgba(255,255,255,.9);border-radius:50%}
+.box .bw:before{left:2px;transform:rotate(-18deg)}.box .bw:after{right:2px;transform:rotate(18deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.box{animation:bob 2.6s ease-in-out infinite}
+.opening .box .l,.opening .box .bw{transform:translateY(-46px) rotate(-12deg)}
+.wrap h1{margin:22px 0 0;font-size:clamp(28px,7vw,40px);line-height:1.45}
+.wrap p{margin:10px 0 0;color:var(--ink2);font-size:16px;line-height:1.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:15px;border:1px solid rgba(255,255,255,.45);cursor:pointer;text-decoration:none;
+ font:800 16px Almarai,sans-serif;color:#2A1A00;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 54%),linear-gradient(180deg,color-mix(in srgb,var(--oc) 70%,#fff),var(--oc));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 30px -14px color-mix(in srgb,var(--oc) 80%,transparent)}
+.btn.gl{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn:disabled{opacity:.6;cursor:default}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+/* the card */
+.card{opacity:0;transform:translateY(26px) scale(.94);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.card.on{opacity:1;transform:none}
+.card canvas{width:100%;aspect-ratio:1080/1350;border-radius:22px;display:block;box-shadow:0 40px 90px -36px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.mc{display:flex;align-items:center;gap:14px;text-align:start;margin-top:18px}
+.mc img{width:54px;height:54px;flex:none}
+.mc small{display:block;color:var(--oc);font-weight:800;font-size:12.5px}.mc b{display:block;font-size:17px;line-height:1.5;margin-top:2px}.mc span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.note{margin:14px 0 0;color:var(--mut);font-size:13.5px;line-height:1.8}
+.ok{color:#8EF3C2;font-weight:800}.err{color:#FF9A9A;font-weight:700;font-size:14px;line-height:1.8;margin:12px 0 0}
+.st{padding:34px 24px}.st .ic{width:66px;height:66px;margin:0 auto;border-radius:20px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:var(--oc)}
+.st h1{margin:16px 0 0;font-size:30px;line-height:1.45}.st p{margin:10px 0 0;color:var(--ink2);line-height:1.85}
+.code{display:flex;gap:10px;max-width:420px;margin:20px auto 0}
+.code input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:700 17px/1 Lora,monospace;letter-spacing:2px;text-align:center;text-transform:uppercase}
+.code input:focus{outline:none;border-color:var(--oc)}
+.gsp{position:fixed;inset:0;pointer-events:none;z-index:0}.gsp i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
+main{position:relative;z-index:1;flex:1 0 auto;width:100%}   /* short states keep the footer at the bottom */
+.demo{display:inline-block;margin:0 0 14px;font-size:12px;font-weight:800;color:#F6C77A;background:rgba(242,169,59,.12);border:1px solid rgba(242,169,59,.3);border-radius:999px;padding:4px 12px}
+.yf{background:#0A0B20;border-top:1px solid rgba(255,255,255,.06);color:#CFE7EA;padding:20px 0;position:relative;z-index:1}
+.yf .fw{max-width:1040px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;gap:10px}
+.yf img{width:96px;height:auto}.yf nav{display:flex;gap:22px;flex-wrap:wrap}.yf nav a{color:#CFE7EA;text-decoration:none;font-size:14px}.yf small{color:#9FC3C8;font-size:13px}
+@media (prefers-reduced-motion:reduce){.box,.gsp i{animation:none}.card,.box .l,.box .bw{transition:none}}
+</style>
+</head>
+<body>
+<script src="yv-sky.js"></script>
+<div id="yv-shell" data-page=""></div>
+<div class="gsp" id="gsp" aria-hidden="true"></div>   <!-- not "tw": yv-sky.js uses that id for its stars -->
+<main class="w"><div id="app"><p class="ld">…</p></div></main>
+<footer class="yf" id="yf"></footer>
+<script src="yv-icons.js"></script>
+<script src="yv-shell.js"></script>
+<script src="yv-gift.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),EN=Q.get('lang')==='en',LQ=EN?'?lang=en':'',DEMO=Q.get('demo'),CODE=(Q.get('c')||'').trim();
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+const SBU='https://bhcvhdyutwanorlpesnu.supabase.co',SBK='sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm';   /* publishable key: safe in the page */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const OI={eid:'moon',grad:'cap',success:'award',love:'gift'};
+const T=EN?{title:'Youverse · A gift for you',have:f=>'You have a gift from '+f,haveP:'Someone who loves you sent you a masterclass on Youverse.',open:'Open your gift',
+  your:'Your gift',with:'with',ch:n=>n+' chapters',mn:n=>n+' minutes',take:'Receive your gift',save:'Save the card',
+  signNote:'Sign in or create an account, and the masterclass arrives in your account.',done:'Done! The masterclass is now in your account.',start:'Start the masterclass',space:'My Space',
+  eTaken:'This gift was already received by another account.',eEnrolled:'You have already joined this masterclass. The gift is still unused, so it can go to someone else.',
+  eReady:'This gift is still waiting for its payment.',eBlock:'This account cannot receive gifts.',eAny:'Something went wrong. Please try again.',
+  noneH:'We could not find this gift',noneP:'Check the link, or type the gift code.',go:'Open',
+  pendH:'Your gift is almost ready',pendP:'It opens once its payment is complete.',cancH:'This gift was cancelled',cancP:'It can no longer be received.',
+  mineH:'Your gift is in your account',mineP:'You received this gift. The masterclass is waiting for you.',takenH:'This gift was received',takenP:'It was received by another account.',
+  demo:'Preview with sample data',F:[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','help.html?lang=en#contact']],copy:'© 2026 Youverse · C.R. No. 258110'}
+ :{title:'Youverse · هدية لك',have:f=>'لديك هدية من '+f,haveP:'شخص يحبك أهداك ماستركلاس على Youverse.',open:'افتح هديتك',
+  your:'هديتك',with:'مع',ch:n=>n+' فصول',mn:n=>n+' دقيقة',take:'استلم هديتك',save:'احفظ البطاقة',
+  signNote:'سجّل دخولك أو أنشئ حساباً، ويصل الماستركلاس إلى حسابك.',done:'تم! الماستركلاس الآن في حسابك.',start:'ابدأ الماستركلاس',space:'مساحتي',
+  eTaken:'استُلمت هذه الهدية من حساب آخر.',eEnrolled:'أنت مشترك في هذا الماستركلاس بالفعل. الهدية لم تُستخدم، ويمكن إهداؤها لشخص آخر.',
+  eReady:'هذه الهدية بانتظار إتمام الدفع.',eBlock:'لا يمكن لهذا الحساب استلام الهدايا.',eAny:'حدث خطأ، حاول مرة أخرى.',
+  noneH:'لم نجد هذه الهدية',noneP:'تأكد من الرابط، أو اكتب رمز الهدية.',go:'افتح',
+  pendH:'هديتك تكاد تكون جاهزة',pendP:'تُفتح بعد إتمام دفعها.',cancH:'أُلغيت هذه الهدية',cancP:'لم يعد بالإمكان استلامها.',
+  mineH:'هديتك في حسابك',mineP:'استلمت هذه الهدية، والماستركلاس بانتظارك.',takenH:'استُلمت هذه الهدية',takenP:'استلمها حساب آخر.',
+  demo:'معاينة ببيانات تجريبية',F:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','help.html#contact']],copy:'© 2026 Youverse · السجل التجاري: 258110'};
+document.title=T.title;
+let G=null;
+const signed=()=>{try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');return !!(s&&s.user);}catch(e){return false;}};
+const mcHref=m=>m&&m.sort>0?`masterclass.html?w=${m.world}&i=${m.sort-1}${EN?'&lang=en':''}`:'space.html'+LQ;
+const mcT=m=>EN?(m.title_en||m.title_ar):m.title_ar;
+
+function stateV(icon,h,p,extra){return `<div class="c st">${DEMO?`<span class="demo">${T.demo}</span>`:''}<div class="ic">${YVI(icon,30,'currentColor')}</div><h1 class="serif">${h}</h1><p>${p}</p>${extra||''}</div>`;}
+function render(){const A=$('#app');
+ if(!G){A.innerHTML=stateV('gift',T.noneH,T.noneP,`<form class="code" id="cf"><input id="ci" maxlength="16" placeholder="ABCD-EFGH-JKLM" aria-label="${T.noneH}" value="${esc(CODE)}"><button class="btn" type="submit">${T.go}</button></form>`);
+  $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(v)location.href='gift-open.html?c='+encodeURIComponent(v)+(EN?'&lang=en':'');};return;}
+ document.documentElement.style.setProperty('--oc',YVGift.OCC[G.occasion].c);
+ if(G.status==='pending')return A.innerHTML=stateV('clock',T.pendH,T.pendP);
+ if(G.status==='cancelled')return A.innerHTML=stateV('lock',T.cancH,T.cancP);
+ if(G.status==='redeemed'&&!G.mine)return A.innerHTML=stateV('check',T.takenH,T.takenP);
+ if(G.status==='redeemed')return A.innerHTML=stateV('check',T.mineH,T.mineP,`<div class="acts"><a class="btn" href="${mcHref(G.masterclass)}">${T.start}</a><a class="btn gl" href="space.html${LQ}">${T.space}</a></div>`);
+ /* paid: the wrapped gift first */
+ A.innerHTML=`${DEMO?`<span class="demo">${T.demo}</span>`:''}<div class="c wrap" id="wr"><div class="box" aria-hidden="true"><span class="b"></span><span class="rb"></span><span class="l"></span><span class="bw"></span></div>
+  <h1 class="serif">${esc(T.have(G.from_name))}</h1><p>${T.haveP}</p><div class="acts"><button class="btn" type="button" id="op">${YVI(OI[G.occasion],19,'currentColor',2)}${T.open}</button></div></div>`;
+ $('#op').onclick=openIt;
+ if(Q.get('open')==='1')openIt();}   /* back from signing in: straight to the card */
+async function openIt(){const wr=$('#wr');wr.classList.add('opening');sparkle();await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:520));
+ const m=G.masterclass;
+ $('#app').innerHTML=`${DEMO?`<span class="demo">${T.demo}</span>`:''}<div class="card" id="cd"><canvas id="cv" width="1080" height="1350" aria-label="${esc(T.have(G.from_name))}"></canvas>
+  <div class="c mc"><img src="img/worlds/${m.world}-96.webp" alt="" width="54" height="54"><div><small>${T.your}</small><b>${esc(mcT(m))}</b><span>${[m.mentor_name?T.with+' '+esc(m.mentor_name):'',m.chapters?T.ch(m.chapters):'',m.minutes?T.mn(m.minutes):''].filter(Boolean).join(' · ')}</span></div></div>
+  <div class="acts" id="ac"><button class="btn" type="button" id="tk">${YVI('check',19,'currentColor',2)}${T.take}</button><button class="btn gl" type="button" id="sv">${T.save}</button></div>
+  ${signed()?'':`<p class="note">${T.signNote}</p>`}<p class="err" id="er" hidden></p></div>`;
+ await YVGift.draw($('#cv'),{occasion:G.occasion,en:EN,to:G.to_name,from:G.from_name,message:G.message,title:mcT(m),finder:m.mentor_name||''});
+ requestAnimationFrame(()=>$('#cd').classList.add('on'));
+ $('#sv').onclick=()=>$('#cv').toBlob(b=>{const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='youverse-gift.jpg';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/jpeg',.92);
+ $('#tk').onclick=take;}
+async function take(){const er=$('#er'),bt=$('#tk');er.hidden=true;
+ if(DEMO){return done(G.masterclass);}
+ if(!signed()){const next='gift-open.html?c='+encodeURIComponent(CODE)+'&open=1'+(EN?'&lang=en':'');location.href='account.html?mode=signup&next='+encodeURIComponent(next)+(EN?'&lang=en':'');return;}
+ bt.disabled=true;
+ try{const SB=await new Promise((ok,no)=>{const mk=()=>window.supabase.createClient(SBU,SBK);if(window.supabase)return ok(mk());const s=document.createElement('script');s.src='vendor/supabase-2.45.4.js';s.onload=()=>ok(mk());s.onerror=no;document.head.appendChild(s);});
+  const {data,error}=await SB.rpc('gift_redeem',{p_code:CODE});bt.disabled=false;
+  if(error){const m=error.message||'';er.textContent=/already_redeemed/.test(m)?T.eTaken:/already_enrolled/.test(m)?T.eEnrolled:/gift_not_ready/.test(m)?T.eReady:/blocked/.test(m)?T.eBlock:/sign_in/.test(m)?T.signNote:T.eAny;er.hidden=false;return;}
+  done(Object.assign({},G.masterclass,data||{}));}
+ catch(e){bt.disabled=false;er.textContent=T.eAny;er.hidden=false;}}
+function done(m){$('#ac').innerHTML=`<p class="ok" style="width:100%;margin:0 0 6px">${YVI('check',18,'currentColor',2.2)} ${T.done}</p><a class="btn" href="${mcHref(m)}">${T.start}</a><a class="btn gl" href="space.html${LQ}">${T.space}</a>`;
+ const n=document.querySelector('.note');if(n)n.remove();sparkle();}
+function sparkle(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t=$('#gsp');t.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%100}%;animation-delay:${(i%7)*.3}s"></i>`).join('');setTimeout(()=>t.innerHTML='',6000);}
+async function boot(){
+ if(DEMO){const s={paid:'paid',mine:'redeemed',taken:'redeemed',pending:'pending',cancelled:'cancelled'}[DEMO];
+  G=s?{occasion:Q.get('o')||'eid',from_name:EN?'Bu Saad':'بو سعد',to_name:EN?'Sara':'سارة',message:EN?'Eid Mubarak, Sara! A little gift to start your first project.':'كل عام وأنتِ بخير يا سارة، هذه هدية العيد لتبدئي مشروعك الأول.',
+   status:s,mine:DEMO==='mine',masterclass:{id:'m1',title_ar:'فن البداية: من الفكرة إلى أول نموذج',title_en:'The art of starting',world:'F',sort:1,mentor_name:EN?'Noura Al-Salem':'نورة السالم',chapters:6,minutes:45}}:null;
+  return render();}
+ if(CODE){try{const h={apikey:SBK,'Content-Type':'application/json'};try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');if(s&&s.access_token&&s.expires_at*1000>Date.now())h.Authorization='Bearer '+s.access_token;}catch(e){}
+  const r=await fetch(SBU+'/rest/v1/rpc/gift_view',{method:'POST',headers:h,body:JSON.stringify({p_code:CODE})});G=r.ok?await r.json():null;}catch(e){G=null;}}
+ render();}
+$('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.copy}</small></div>`;
+boot();
+</script>
+<script src="yv-auth.js"></script>
+</body>
+</html>

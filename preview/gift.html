@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youverse · أهدِ ماستركلاس لمن تحب</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="img/logo-light.webp">
+<script>window.YV_LOGO='img/logo-light.webp';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* «أهدِ ماستركلاس لمن تحب» (client, Dec 2026): choose the occasion and the masterclass, write the card, see it, then pay.
+   Payment opens with SkipCash; until then the admin issues gifts sold directly (admin «الهدايا»).
+   The masterclasses come from the database (published ones). ?demo=1 shows sample masterclasses (never linked from the site). */
+:root{--ink:#F1F8FA;--ink2:rgba(241,248,250,.82);--mut:rgba(241,248,250,.6);--line:rgba(255,255,255,.1);--oc:#F2C86B}
+*{box-sizing:border-box}
+html{background:#282066}
+body{margin:0;background:transparent;color:var(--ink);font-family:Almarai,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:34px 22px 80px}
+.serif{font-family:Amiri,serif}html[lang=en] .serif{font-family:Lora,serif}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--oc);margin:0 0 12px}
+.hero h1{margin:0;font-size:clamp(32px,4.8vw,48px);line-height:1.35}
+.hero p{margin:10px 0 0;color:var(--ink2);font-size:16px;line-height:1.85;max-width:620px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:30px;align-items:start;margin-top:30px}
+.c{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.step+.step{margin-top:18px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.sh i{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 15px Lora,serif;font-style:normal;background:color-mix(in srgb,var(--oc) 18%,transparent);color:var(--oc)}
+.sh h2{margin:0;font-size:21px;line-height:1.5}
+/* occasions */
+.occ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.occ button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:800 14.5px Almarai,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.occ button span{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.occ button[aria-checked=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+/* masterclasses */
+.mcs{display:flex;flex-direction:column;gap:10px}
+.mc{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.mc[aria-checked=true]{border-color:var(--oc);background:color-mix(in srgb,var(--oc) 9%,transparent)}
+.mc .pl{width:44px;height:44px;flex:none}
+.mc .t{flex:1;min-width:0}.mc b{display:block;font-size:15.5px;line-height:1.5}.mc small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.mc .pr{font-weight:800;font-size:15px;white-space:nowrap}
+.mc .ck{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.3)}.mc[aria-checked=true] .ck{border:7px solid var(--oc)}
+.empty{color:var(--ink2);line-height:1.9}
+/* the card fields */
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:800;color:var(--ink2)}
+label.full{grid-column:1/-1}
+input,textarea{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:15px/1.7 Almarai,sans-serif;padding:11px 14px}
+input{height:48px}textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--oc);box-shadow:0 0 0 3px color-mix(in srgb,var(--oc) 22%,transparent)}
+.cnt{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:400;color:var(--mut)}
+.err{color:#FF9A9A;font-size:13px;font-weight:700;margin:10px 0 0}
+/* the preview and paying */
+.side{position:sticky;top:78px}
+.prev{width:100%;aspect-ratio:1080/1350;border-radius:20px;display:block;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);background:#0A0B20}
+.pay{margin-top:16px}
+.tot{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--ink2)}.tot b{font:700 26px Lora,serif;color:#fff}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;height:52px;margin-top:14px;padding:0 20px;border-radius:15px;border:1px solid rgba(255,255,255,.45);cursor:pointer;
+ font:800 16px Almarai,sans-serif;color:#2A1A00;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 54%),linear-gradient(180deg,#F8DA8E,#F2C86B);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 30px -14px rgba(242,200,107,.7)}
+.soon{margin:10px 0 0;text-align:center;color:var(--mut);font-size:13px;line-height:1.7}
+.how{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.how li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.how li b{width:24px;height:24px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);font:700 12px Lora,serif;color:#fff}
+.demo{display:inline-block;margin:0 0 14px;font-size:12px;font-weight:800;color:#F6C77A;background:rgba(242,169,59,.12);border:1px solid rgba(242,169,59,.3);border-radius:999px;padding:4px 12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;transition:opacity .25s,transform .25s;z-index:90;background:#0B1430;border:1px solid rgba(242,200,107,.4);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14.5px;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.yf{background:#0A0B20;border-top:1px solid rgba(255,255,255,.06);color:#CFE7EA;padding:20px 0}
+.yf .fw{max-width:1120px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;gap:10px}
+.yf img{width:96px;height:auto}.yf nav{display:flex;gap:22px;flex-wrap:wrap}.yf nav a{color:#CFE7EA;text-decoration:none;font-size:14px}.yf small{color:#9FC3C8;font-size:13px}
+@media (max-width:900px){.lay{grid-template-columns:1fr}.side{position:static}.prev{max-width:420px;margin:0 auto}}
+@media (max-width:560px){.w{padding:22px 16px 60px}.c{padding:18px;border-radius:20px}.occ{grid-template-columns:repeat(2,minmax(0,1fr))}.f{grid-template-columns:1fr}.prev{max-width:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="yv-sky.js"></script>
+<div id="yv-shell" data-page=""></div>
+<main class="w" id="app"></main>
+<footer class="yf" id="yf"></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="yv-icons.js"></script>
+<script src="yv-shell.js"></script>
+<script src="yv-gift.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),EN=Q.get('lang')==='en',LQ=EN?'?lang=en':'',DEMO=Q.get('demo');
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+const SBU='https://bhcvhdyutwanorlpesnu.supabase.co',SBK='sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm';   /* publishable key: safe in the page */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LC={H:'#7FB2FF',F:'#F2A93B',O:'#5CE1E6',S:'#F08BB4',C:'#A99BFF'};
+const CONTACT=/https?:\/\/|www\.|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|(^|\s)@[\w.]{3,}|\+?[0-9٠-٩۰-۹]([ ()\-]?[0-9٠-٩۰-۹]){7,}/i;
+const OI={eid:'moon',grad:'cap',success:'award',love:'gift'};
+const T=EN?{title:'Youverse · Give a masterclass',kick:'Give a masterclass',h1:'Give a masterclass to someone you love',
+  lead:'Choose the occasion and the masterclass, and write your message. The gift arrives as a link with a beautiful card.',
+  s1:'The occasion',s2:'The masterclass',s3:'Your card',to:'To',from:'From',msg:'Your message',msgP:'A few words with your gift (optional)',
+  with:'with',q:'QAR',none:'No masterclass is open for gifts yet. They appear here once they are published.',
+  total:'Total',pay:'Pay and send the gift',soon:'Online payment opens soon.',
+  how:['After paying, you get the gift link and the card image.','Send them to the one you love, on WhatsApp for example.','They open the link and the masterclass arrives in their account.'],
+  eName:'Write both names.',eContact:'Please remove phone numbers, emails and links from the card.',ePick:'Choose a masterclass.',
+  demo:'Preview with sample data',occ:{eid:'Eid',grad:'Graduation',success:'Success',love:'For someone you love'},
+  F:[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','help.html?lang=en#contact']],copy:'© 2026 Youverse · C.R. No. 258110'}
+ :{title:'Youverse · أهدِ ماستركلاس لمن تحب',kick:'أهدِ ماستركلاس',h1:'أهدِ ماستركلاس لمن تحب',
+  lead:'اختر المناسبة والماستركلاس واكتب رسالتك، وتصل الهدية برابط وبطاقة جميلة.',
+  s1:'المناسبة',s2:'الماستركلاس',s3:'بطاقتك',to:'إلى',from:'من',msg:'رسالتك',msgP:'كلمات قليلة مع هديتك (اختياري)',
+  with:'مع',q:'ر.ق',none:'لا يوجد ماستركلاس متاح للإهداء بعد. تظهر الماستركلاسات هنا بعد نشرها.',
+  total:'المجموع',pay:'ادفع وأرسل الهدية',soon:'الدفع الإلكتروني يتفعّل قريباً.',
+  how:['بعد الدفع يصلك رابط الهدية وصورة البطاقة.','أرسلهما لمن تحب، على واتساب مثلاً.','يفتح الرابط، ويصل الماستركلاس إلى حسابه.'],
+  eName:'اكتب الاسمين.',eContact:'من فضلك احذف أرقام الهواتف والبريد والروابط من البطاقة.',ePick:'اختر ماستركلاس.',
+  demo:'معاينة ببيانات تجريبية',occ:{eid:'عيد',grad:'تخرّج',success:'نجاح',love:'لمن تحب'},
+  F:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','help.html#contact']],copy:'© 2026 Youverse · السجل التجاري: 258110'};
+document.title=T.title;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800);};
+let MC=[];const S={occ:['eid','grad','success','love'].includes(Q.get('o'))?Q.get('o'):'eid',mc:null,to:'',from:'',msg:''};
+/* a signed-in buyer's first name goes in «من» */
+try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');const n=s&&s.user&&s.user.user_metadata&&s.user.user_metadata.full_name;if(n)S.from=String(n).trim().split(/\s+/)[0];}catch(e){}
+
+function draw(){$('#app').style.setProperty('--oc',YVGift.OCC[S.occ].c);
+ $('#app').innerHTML=`${DEMO?`<span class="demo">${T.demo}</span>`:''}
+ <section class="hero"><p class="kick">${YVI('gift',16,'currentColor')}${T.kick}</p><h1 class="serif">${T.h1}</h1><p>${T.lead}</p></section>
+ <div class="lay"><div>
+  <section class="c step"><div class="sh"><i>1</i><h2>${T.s1}</h2></div>
+   <div class="occ" role="radiogroup" aria-label="${T.s1}">${Object.keys(YVGift.OCC).map(k=>`<button type="button" role="radio" data-o="${k}" aria-checked="${S.occ===k}" style="--c:${YVGift.OCC[k].c}"><span>${YVI(OI[k],24,'currentColor')}</span>${T.occ[k]}</button>`).join('')}</div></section>
+  <section class="c step"><div class="sh"><i>2</i><h2>${T.s2}</h2></div>
+   ${MC.length?`<div class="mcs" role="radiogroup" aria-label="${T.s2}">${MC.map(m=>`<button type="button" class="mc" role="radio" data-m="${esc(m.id)}" aria-checked="${S.mc===m.id}">
+     <img class="pl" src="img/worlds/${m.world}-96.webp" alt="" width="44" height="44"><span class="t"><b>${esc(EN?(m.title_en||m.title_ar):m.title_ar)}</b>${m.mentor_name?`<small>${T.with} ${esc(m.mentor_name)}</small>`:''}</span>
+     <span class="pr">${+m.price_qar} ${T.q}</span><span class="ck" aria-hidden="true"></span></button>`).join('')}</div>`:`<p class="empty">${T.none}</p>`}</section>
+  <section class="c step"><div class="sh"><i>3</i><h2>${T.s3}</h2></div>
+   <div class="f"><label>${T.to}<input id="to" maxlength="40" autocomplete="off" value="${esc(S.to)}"></label><label>${T.from}<input id="from" maxlength="40" value="${esc(S.from)}"></label>
+    <label class="full">${T.msg}<textarea id="msg" maxlength="300" placeholder="${esc(T.msgP)}">${esc(S.msg)}</textarea><span class="cnt"><span></span><span id="cn">${S.msg.length}/300</span></span></label></div>
+   <p class="err" id="err" hidden></p></section>
+ </div>
+ <aside class="side"><canvas class="prev" id="pv" width="1080" height="1350" aria-label="${T.s3}"></canvas>
+  <div class="c pay"><div class="tot"><span>${T.total}</span><b id="tot">—</b></div><button class="btn" type="button" id="pay">${YVI('gift',19,'currentColor',2)}${T.pay}</button><p class="soon">${T.soon}</p>
+   <ol class="how">${T.how.map((h,i)=>`<li><b>${i+1}</b><span>${h}</span></li>`).join('')}</ol></div></aside></div>`;
+ bind();prev();}
+let pt=0;
+function prev(){clearTimeout(pt);pt=setTimeout(async()=>{const m=MC.find(x=>x.id===S.mc),cv=$('#pv');if(!cv)return;   /* redrawn a moment after typing stops */
+  $('#tot').textContent=m?`${+m.price_qar} ${T.q}`:'—';
+  await YVGift.draw(cv,{occasion:S.occ,en:EN,to:S.to,from:S.from,message:S.msg,title:m?(EN?(m.title_en||m.title_ar):m.title_ar):'',finder:m&&m.mentor_name||''});},140);}
+function bind(){
+ $('.occ').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;S.occ=b.dataset.o;$('#app').style.setProperty('--oc',YVGift.OCC[S.occ].c);
+  document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-checked',x===b));prev();};
+ const ms=document.querySelector('.mcs');if(ms)ms.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.mc=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-checked',x===b));prev();};
+ ['to','from','msg'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='msg')$('#cn').textContent=S.msg.length+'/300';$('#err').hidden=true;prev();}));
+ $('#pay').onclick=()=>{const er=$('#err'),no=m=>{er.textContent=m;er.hidden=false;er.scrollIntoView({behavior:'smooth',block:'center'});};
+  if(!S.mc)return no(MC.length?T.ePick:T.none);if(!S.to.trim()||!S.from.trim())return no(T.eName);if(CONTACT.test(S.to+' '+S.from+' '+S.msg))return no(T.eContact);
+  toast(T.soon);};}   /* SkipCash: create the gift and its order here, then go to payment */
+async function boot(){
+ if(DEMO){MC=[{id:'m1',title_ar:'فن البداية: من الفكرة إلى أول نموذج',title_en:'The art of starting',mentor_name:EN?'Noura Al-Salem':'نورة السالم',world:'F',sort:1,price_qar:149},
+  {id:'m2',title_ar:'كيف تبدأ مشروعك الأول',title_en:'How to start your first project',mentor_name:EN?'Dr. Hind Al-Ansari':'د. هند الأنصاري',world:'H',sort:1,price_qar:149},
+  {id:'m3',title_ar:'فن الإقناع والتأثير',title_en:'The art of persuasion',mentor_name:EN?'Sara Al-Kuwari':'أ. سارة الكواري',world:'O',sort:1,price_qar:169}];}
+ else{try{const r=await fetch(SBU+'/rest/v1/masterclasses?select=id,title_ar,title_en,mentor_name,world,sort,price_qar&status=eq.published&order=world.asc,sort.asc,created_at.asc',{headers:{apikey:SBK}});MC=r.ok?(await r.json()).filter(m=>+m.price_qar>0):[];}catch(e){MC=[];}}   /* a free masterclass needs no gift */
+ /* from a YouFinder's page: gift.html?w=F&i=0 picks that masterclass */
+ const w=Q.get('w'),i=+Q.get('i')||0,pick=Q.get('mc')?MC.find(m=>m.id===Q.get('mc')):MC.find(m=>m.world===w&&m.sort===i+1);
+ S.mc=pick?pick.id:(MC.length===1?MC[0].id:null);
+ draw();}
+$('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.copy}</small></div>`;
+boot();
+</script>
+<script src="yv-auth.js"></script>
+</body>
+</html>

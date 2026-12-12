@@ -28,6 +28,7 @@ section{scroll-margin-top:84px}
 .btn.p{background:var(--c);border-color:var(--c);color:#03060E;box-shadow:0 14px 40px -14px var(--c)}
 .btn.p:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 18%,transparent),0 18px 44px -10px var(--c)}
 .btn.wide{width:100%}
+.btn.gift{margin-top:10px;text-decoration:none;gap:8px}   /* «أهدِ ماستركلاس لمن تحب» (client, Dec 2026) */
 
 /* ===== the hero: a close-up of their world ===== */
 .hero{position:relative;overflow:hidden;isolation:isolate;padding:54px 0 96px}
@@ -382,6 +383,7 @@ $('#app').innerHTML=`
   <div class="bk"><span>${T.price}</span>${ic(k,18,c)}</div>
   <div class="pr">${T.priceV}</div>
   <button class="btn p wide" type="button" data-buy>${T.buy}</button>
+  <a class="btn wide gift" href="gift.html?w=${k}&i=${i}${en?'&lang=en':''}">${ic('gift',18,'currentColor')}${en?'Give this masterclass':'أهدِ هذا الماستركلاس'}</a>
   <p class="pay">${T.pay}</p>
   <ul class="perks">${T.perks.map((t,j)=>`<li>${ic(['stack','award','chat'][j],18)}${t}</li>`).join('')}</ul>
  </aside>

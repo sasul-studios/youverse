@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+</head><body style="margin:0;background:#000"><canvas id="cv" width="1080" height="1350"></canvas>
+<script src="yv-gift.js"></script>
+<script>/* test page (not deployed): one gift card */
+const Q=new URLSearchParams(location.search),en=Q.get('en')==='1';window.done=false;
+YVGift.draw(document.getElementById('cv'),{occasion:Q.get('o')||'eid',en,to:Q.get('to')||'',from:Q.get('from')||'',message:Q.get('m')||'',title:Q.get('t')||'',finder:Q.get('f')||''}).then(()=>window.done=true);
+</script></body></html>

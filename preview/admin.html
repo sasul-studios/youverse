@@ -109,7 +109,7 @@ tbody tr{cursor:pointer;transition:background .12s}tbody tr:hover{background:#F6
 .ov.on{opacity:1;pointer-events:auto}
 .dr{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:#fff;z-index:90;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:24px;overflow-y:auto;box-shadow:0 0 60px rgba(0,0,0,.2)}
 html[dir=rtl] .dr{transform:translateX(-105%)}.dr.on{transform:none!important}
-.dr .x,.md .x{position:absolute;top:16px;inset-inline-start:16px;width:36px;height:36px;border-radius:50%;border:0;background:#F0F5F6;cursor:pointer;font-size:18px}
+.dr .x,.md .x{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border-radius:50%;border:0;background:#F0F5F6;cursor:pointer;font-size:18px}
 .dr .hd{display:flex;align-items:center;gap:14px;margin:34px 0 20px}.dr .hd .av{width:54px;height:54px;font-size:20px}
 .dr .hd h2{font-size:26px}.dr .hd small{color:var(--mut)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px;margin:0 0 18px}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700}
@@ -226,7 +226,7 @@ const fmt=n=>n.toLocaleString('en-US'),qar=n=>fmt(n)+' ر.ق';
 const SB=window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm');   /* publishable key: safe in the page, access is enforced by row-level security */
 const LIGHTS={H:{n:'الأفق',e:YVI('H',15),w:'عالم المؤسسين',c:'#7FB2FF'},F:{n:'الصانع',e:YVI('F',15),w:'عالم الصنّاع',c:'#F2A93B'},O:{n:'المدار',e:YVI('O',15),w:'عالم التأثير',c:'#5CE1E6'},S:{n:'الشرارة',e:YVI('S',15),w:'عالم المبدعين',c:'#F08BB4'},C:{n:'البوصلة',e:YVI('C',15),w:'عالم الاكتشاف',c:'#A99BFF'}};
 const now=Date.now(),DAY=864e5;
-let DEMO=false,ME=null,USERS=[],PAYS=[],MC=[],RESULTS=[],SETTINGS={},MENTORS=[],QS=[],RT=[],QA_ERR=false,PEOPLE={};
+let DEMO=false,ME=null,USERS=[],PAYS=[],MC=[],RESULTS=[],SETTINGS={},MENTORS=[],QS=[],RT=[],QA_ERR=false,PEOPLE={},GF=[],GF_ERR=false;
 const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function loadSample(){DEMO=true;let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280,pick=a=>a[Math.floor(rnd()*a.length)];
  const FN=['سارة','محمد','نورة','عبدالله','مريم','خالد','ريم','فهد','لولوة','حمد','جواهر','يوسف','هيا','علي','دانة','سلطان','شيخة','راشد','العنود','ناصر','أمل','تميم','ليان','جاسم','روضة','مبارك','غلا','عمر','نوف','سعود'];
@@ -253,6 +253,9 @@ function loadSample(){DEMO=true;let seed=7;const rnd=()=>(seed=(seed*9301+49297)
   {id:'q2',mc:4,uid:u(8).id,b:'هل يكفي أن تكون الفكرة جيدة لتقنع الآخرين؟',a:'لا، اربطها دائماً بما يهمّ من تخاطبه، وابدأ بسؤال لا بجواب.',st:'answered',when:now-3*DAY,aw:now-2*DAY},
   {id:'q3',mc:4,uid:u(12).id,b:'تابعوني على حسابي في إنستغرام',a:'',st:'hidden',when:now-4*DAY}];
  RT=[{mc:4,uid:u(8).id,s:5,c:'واضح وعملي، أنصح به.',hid:false,when:now-DAY},{mc:4,uid:u(3).id,s:4,c:'',hid:false,when:now-2*DAY}];
+ GF=[{id:'g1',code:'K7QM-3XPA-9RTD',mc:4,occ:'eid',from:'بو سعد',to:'سارة',msg:'كل عام وأنتِ بخير يا سارة.',st:'paid',via:'admin',when:now-2*36e5},
+  {id:'g2',code:'H2WN-8CZE-5LUB',mc:1,occ:'grad',from:'أمك وأبوك',to:'فهد',msg:'مبروك التخرّج يا فهد، فخورون بك.',st:'redeemed',via:'admin',when:now-3*DAY,rb:u(8).id,ra:now-2*DAY},
+  {id:'g3',code:'P9FV-4JSK-6YGA',mc:1,occ:'success',from:'خالتك نوف',to:'مريم',msg:'',st:'cancelled',via:'admin',when:now-6*DAY}];
  SETTINGS={registration_open:true,parental_consent_required:true,send_7day_plan:true,maintenance:false,notify_each_payment:true,weekly_summary:true,notify_consent_request:false};}
 const T=t=>t?new Date(t).getTime():null;
 async function loadReal(){DEMO=false;
@@ -286,7 +289,10 @@ async function loadReal(){DEMO=false;
  const [qq,rr]=await Promise.all([SB.from('mc_questions').select('*').order('created_at',{ascending:false}).limit(500),SB.from('mc_ratings').select('*').order('updated_at',{ascending:false}).limit(500)]);
  QA_ERR=!!(qq.error||rr.error);
  QS=(qq.data||[]).map(q=>({id:q.id,mc:q.masterclass_id,uid:q.user_id,b:q.body,a:q.answer||'',st:q.status,when:T(q.created_at),aw:T(q.answered_at)}));
- RT=(rr.data||[]).map(r=>({mc:r.masterclass_id,uid:r.user_id,s:r.stars,c:r.comment||'',hid:r.hidden,when:T(r.updated_at)}));}
+ RT=(rr.data||[]).map(r=>({mc:r.masterclass_id,uid:r.user_id,s:r.stars,c:r.comment||'',hid:r.hidden,when:T(r.updated_at)}));
+ /* gift masterclasses: before the database update the page says so */
+ const gq=await SB.from('gifts').select('*').order('created_at',{ascending:false}).limit(500);GF_ERR=!!gq.error;
+ GF=(gq.data||[]).map(g=>({id:g.id,code:g.code,mc:g.masterclass_id,occ:g.occasion,from:g.from_name,to:g.to_name,msg:g.message||'',st:g.status,via:g.paid_via,when:T(g.created_at),rb:g.redeemed_by,ra:T(g.redeemed_at)}));}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const emptyMsg=t=>`<div class="empty">${t}</div>`;
 
@@ -314,6 +320,7 @@ const PAGES=[
  {k:'mentors',t:'المرشدون',s:'مرشدو عالم يو مينتور: الإضافة والاعتماد والأوقات والأسعار',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><path d="M8.5 10h7M8.5 13h4.5"/></svg>'},
  {k:'trainers',t:'المدربون',s:'مدربو عالم يو فايندر: الإضافة والاعتماد والأوقات والأسعار',i:I.users},
  {k:'qa',t:'الأسئلة والتقييمات',s:'أسئلة المشتركين لليوفايندرز وتقييماتهم: المتابعة والإخفاء',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.7.5-.7 1.1M12 14.2v.1"/></svg>'},
+ {k:'gifts',t:'الهدايا',s:'«أهدِ ماستركلاس لمن تحب»: إصدار الهدايا ومتابعتها',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.4 5.2 6.8 5.4 7.4 7.4c.3 1 2 1.1 4.6 1.1M12 8.5c1.6-3.3 5.2-3.1 4.6-1.1-.3 1-2 1.1-4.6 1.1"/></svg>'},
  {k:'pay',t:'المدفوعات',s:'عمليات الدفع عبر SkipCash',i:I.pay},
  {k:'set',t:'الإعدادات',s:'حساب المدير وإعدادات المنصة',i:I.set}];
 
@@ -502,6 +509,51 @@ V.qa=()=>{const L=QS.filter(q=>qf==='all'||q.st===qf),vis=RT.filter(r=>!r.hid),a
  ${RT.length?RT.map(r=>`<tr><td>${who(r.uid)}<small style="color:var(--mut);font-size:12px">${ago(r.when)}</small></td><td>${esc(mcName(r.mc))}</td><td><span class="rs">${'★'.repeat(r.s)}<i>${'★'.repeat(5-r.s)}</i></span></td><td class="qb">${r.c?esc(r.c):'—'}</td>
   <td>${r.hid?`<button class="btn sm ghost" data-rh="show" data-mc="${r.mc}" data-uid="${r.uid}">إظهار</button>`:`<button class="btn sm ghost" style="color:var(--bad)" data-rh="hide" data-mc="${r.mc}" data-uid="${r.uid}">إخفاء</button>`}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">لا توجد تقييمات بعد.</td></tr>'}</tbody></table></div></div>`;};
 
+/* «أهدِ ماستركلاس لمن تحب» (client, Dec 2026): until SkipCash is live, gifts sold directly are issued here; each has a secret link */
+const OCCN={eid:'عيد',grad:'تخرّج',success:'نجاح',love:'لمن تحب'};
+const gLink=c=>new URL('gift-open.html?c='+c,location.href).href;
+const copyT=t=>navigator.clipboard.writeText(t).then(()=>toast('تم نسخ الرابط'),()=>{const i=$('#glk');if(i)i.select();toast('انسخ الرابط من الخانة');});
+const loadGift=()=>new Promise((ok,no)=>{if(window.YVGift)return ok();const s=document.createElement('script');s.src='yv-gift.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+const giftImg=async(id,code)=>{const g=GF.find(x=>(id&&String(x.id)===String(id))||(code&&x.code===code));if(!g)return;await loadGift();const m=MC.find(x=>String(x.id)===String(g.mc))||{};
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;await YVGift.draw(cv,{occasion:g.occ,to:g.to,from:g.from,message:g.msg,title:m.t||'',finder:m.m||''});
+ cv.toBlob(b=>{const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='youverse-gift-'+g.code+'.jpg';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/jpeg',.92);};
+V.gifts=()=>{const n=s=>GF.filter(g=>g.st===s).length;
+ return `${GF_ERR?`<div class="card" style="margin-bottom:18px;background:#FFF8E8;border-color:#F3DFAE"><b>تُفعَّل هذه الصفحة بعد تحديث قاعدة البيانات.</b></div>`:''}<div class="grid kpis">
+ ${kpi(YVI('gift',17,'#C98A12'),'#FFF3DA','بانتظار الاستلام',fmt(n('paid')),'أُرسلت ولم تُستلم',1)}
+ ${kpi(YVI('check',17,'#1E9E6A'),'#E3F6EE','استُلمت',fmt(n('redeemed')),'صارت في حسابات أصحابها',1)}
+ ${kpi(YVI('card',17,'#127F87'),'#E8F7F8','كل الهدايا',fmt(GF.length),'منذ البداية',1)}
+ ${kpi(YVI('lock',17,'#6B5BD6'),'#EEEBFC','ملغاة',fmt(n('cancelled')),'لا يمكن استلامها',1)}</div>
+ <div class="card" style="margin-top:18px"><div class="tools"><button class="btn" id="gfAdd">+ إصدار هدية</button><span class="chip">حتى يتفعّل الدفع الإلكتروني: أصدر هنا الهدايا المباعة مباشرة</span></div>
+ <div class="tw"><table><thead><tr><th>الرمز</th><th>المناسبة</th><th>إلى / من</th><th>الماستركلاس</th><th>الحالة</th><th></th></tr></thead><tbody>
+ ${GF.length?GF.map(g=>`<tr><td style="white-space:nowrap"><code dir="ltr" style="font-size:13px">${esc(g.code)}</code><br><small style="color:var(--mut);font-size:12px">${ago(g.when)}</small></td><td>${OCCN[g.occ]||esc(g.occ)}</td>
+  <td class="qb"><b>${esc(g.to)}</b><br><small style="color:var(--mut)">من ${esc(g.from)}</small></td><td>${esc(mcName(g.mc))}</td>
+  <td>${g.st==='paid'?'<span class="st warn">بانتظار الاستلام</span>':g.st==='redeemed'?`<span class="st ok">استُلمت</span>${g.rb&&PEOPLE[g.rb]&&PEOPLE[g.rb].e?`<br><small dir="ltr" style="color:var(--mut);font-size:12px">${esc(PEOPLE[g.rb].e)}</small>`:''}`:g.st==='pending'?'<span class="st mute">بانتظار الدفع</span>':'<span class="st mute">ملغاة</span>'}</td>
+  <td style="white-space:nowrap">${g.st==='paid'?`<button class="btn sm ghost" data-gl="${esc(g.code)}">نسخ الرابط</button> `:''}<button class="btn sm ghost" data-gc="${esc(g.id)}">البطاقة</button>${g.st==='paid'?` <button class="btn sm ghost" style="color:var(--bad)" data-gx="${esc(g.id)}">إلغاء</button>`:''}</td></tr>`).join('')
+  :'<tr><td colspan="6" class="empty">لم تُصدر أي هدية بعد.</td></tr>'}</tbody></table></div>
+ <div class="hint" style="margin:14px 0 0">يفتح صاحب الهدية الرابط ويسجّل دخوله، فيصل الماستركلاس إلى حسابه. الرابط سري: أرسله لصاحب الهدية فقط.</div></div>`;};
+const giftDone=code=>{const g=GF.find(x=>x.code===code)||{},link=gLink(code);
+ openMd(`<h2>الهدية جاهزة</h2><p style="color:var(--mut);line-height:1.8;margin:6px 0 14px">أرسل الرابط وصورة البطاقة لصاحب الهدية. الرابط سري، ويستلم الهدية أول من يفتحه ويسجّل دخوله.</p>
+  <div class="lk"><b>رابط الهدية</b><div class="lkr"><input id="glk" dir="ltr" readonly value="${esc(link)}" aria-label="رابط الهدية"><button class="btn sm" type="button" id="gcp">نسخ</button></div></div>
+  <div class="act"><button class="btn" id="gim">حمّل صورة البطاقة</button><a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">افتح الهدية</a><button class="btn ghost" data-close>تم</button></div>`);
+ $('#gcp').onclick=()=>copyT(link);$('#gim').onclick=()=>giftImg(g.id,code);};
+const giftForm=()=>{const pubs=MC.filter(m=>m.st==='pub');
+ openMd(`<h2>إصدار هدية</h2><form class="fm" id="gff">
+ <label class="w">الماستركلاس<select name="mc" required>${pubs.length?pubs.map(m=>`<option value="${m.id}">${esc(m.t)}${m.m?' · '+esc(m.m):''}</option>`).join(''):'<option value="">لا يوجد ماستركلاس منشور</option>'}</select></label>
+ <label>المناسبة<select name="occ">${Object.keys(OCCN).map(k=>`<option value="${k}">${OCCN[k]}</option>`).join('')}</select></label>
+ <label>إلى<input name="to" maxlength="40" required></label>
+ <label>من<input name="from" maxlength="40" required></label>
+ <label class="w">الرسالة (اختياري)<textarea name="msg" maxlength="300"></textarea></label>
+ <div class="w" style="font-size:12.5px;color:var(--mut);line-height:1.7;margin-top:-6px">تُصدر الهدية مدفوعة. لا تُقبل أرقام الهواتف أو البريد أو الروابط في البطاقة.</div>
+ </form><div class="act"><button class="btn" id="gfSave">إصدار</button><button class="btn ghost" data-close>إلغاء</button></div>`);
+ $('#gfSave').onclick=async()=>{const f=$('#gff');if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));if(!d.mc)return toast('انشر ماستركلاس أولاً');
+  if(/https?:\/\/|www\.|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|(^|\s)@[\w.]{3,}|\+?[0-9٠-٩۰-۹]([ ()\-]?[0-9٠-٩۰-۹]){7,}/i.test(d.to+' '+d.from+' '+d.msg))return toast('احذف أرقام الهواتف والبريد والروابط من البطاقة');
+  let code;
+  if(DEMO){const r=()=>Math.random().toString(36).slice(2,6).toUpperCase();code='DEMO-'+r()+'-'+r();GF.unshift({id:'g'+Date.now(),code,mc:d.mc,occ:d.occ,from:d.from,to:d.to,msg:d.msg,st:'paid',via:'admin',when:Date.now()});}
+  else{$('#gfSave').disabled=true;const {data,error}=await SB.rpc('admin_issue_gift',{p_masterclass:d.mc,p_occasion:d.occ,p_from:d.from,p_to:d.to,p_message:d.msg||null});
+   if(error){$('#gfSave').disabled=false;return toast(/no_contact_details/.test(error.message)?'احذف أرقام الهواتف والبريد والروابط من البطاقة':'تعذّر الإصدار: '+error.message);}
+   code=data;await refresh();}
+  go('gifts');giftDone(code);};};
+
 let pf='';
 V.pay=()=>{const paid=PAYS.filter(p=>p.st==='paid'),r=PAYS.filter(p=>!pf||p.st===pf);return `<div class="grid kpis">
  ${kpi(YVI('award',17,'#B8860B'),'#FFF3DA','إجمالي المدفوع',qar(paid.reduce((s,p)=>s+p.amt,0)),paid.length+' عملية',1)}
@@ -545,10 +597,16 @@ function go(k){cur=k;const p=PAGES.find(x=>x.k===k);$('#pt').textContent=p.t;$('
  if(k==='pay'){$('#pf').onchange=e=>{pf=e.target.value;go('pay');};$('#pcsv').onclick=()=>csv('youverse-payments.csv',[['رقم العملية','المستخدم','البند','المبلغ','الحالة','التاريخ'],...PAYS.map(p=>[p.id,p.u.n,p.what,p.amt,p.st,date(p.when)])]);}
  if(k==='mc'){$('#mcAdd').onclick=()=>mcForm(0);}
  if(k==='qa'){$('#qf').onchange=e=>{qf=e.target.value;go('qa');};}
+ if(k==='gifts'){$('#gfAdd').onclick=giftForm;}
  if(k==='mentors'||k==='trainers'){$('#mtAdd').onclick=()=>mtForm(0);$('#mf').onchange=e=>{mf=e.target.value;go(KT().pg);};}
  history.replaceState(null,'','#'+k);}
 $('#nav').onclick=e=>{const a=e.target.closest('a');if(a)go(a.dataset.k);};
 $('#view').onclick=e=>{
+ const gl=e.target.closest('[data-gl]');if(gl)return copyT(gLink(gl.dataset.gl));
+ const gc=e.target.closest('[data-gc]');if(gc)return giftImg(gc.dataset.gc);
+ const gx=e.target.closest('[data-gx]');if(gx){const g=GF.find(x=>String(x.id)===gx.dataset.gx);if(!g||!confirm('إلغاء هدية '+g.to+'؟ لن يستطيع أحد استلامها.'))return;
+  if(DEMO){g.st='cancelled';go('gifts');return toast('أُلغيت الهدية (بيانات تجريبية)');}
+  return SB.from('gifts').update({status:'cancelled'}).eq('id',g.id).eq('status','paid').then(({error})=>{if(error)return toast('تعذّر الإلغاء: '+error.message);g.st='cancelled';go('gifts');toast('أُلغيت الهدية');});}
  const qh=e.target.closest('[data-qh]');if(qh){const q=QS.find(x=>String(x.id)===qh.dataset.id),ns=qh.dataset.qh==='hide'?'hidden':(q.a?'answered':'open');
   if(DEMO){q.st=ns;go('qa');return toast(ns==='hidden'?'تم الإخفاء':'تم الإظهار');}
   return SB.from('mc_questions').update({status:ns}).eq('id',q.id).then(({error})=>{if(error)return toast('تعذّر الحفظ: '+error.message);q.st=ns;go('qa');toast(ns==='hidden'?'تم الإخفاء':'تم الإظهار');});}
