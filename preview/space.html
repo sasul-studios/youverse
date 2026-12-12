@@ -23,6 +23,11 @@ h1{font-size:48px;margin:0;line-height:1.4}
 html[dir=rtl] .light{padding:8px 8px 8px 18px}
 .light i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
+.pp{display:flex;align-items:center;gap:18px;margin-top:18px;text-decoration:none;color:inherit;border-color:rgba(242,200,107,.3)!important}
+.pp-b{width:64px;height:64px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #F2C86B;color:#F2C86B}
+.pp-b small{font-size:10px;font-weight:800}.pp-b b{font:700 24px/1 Lora,serif}
+.pp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pp-t small{color:#F2C86B;font-weight:800;font-size:12.5px}.pp-t b{font-size:19px}.pp-t span{color:var(--mut);font-size:13.5px}
+.pp-g{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#F2C86B;white-space:nowrap}html[dir=rtl] .pp-g svg{transform:scaleX(-1)}
 .b{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:inherit;font-size:15px;cursor:pointer}
 .b.p{background:var(--teal);border-color:var(--teal);color:#fff}
 .note{margin-top:20px;background:#FFF3DA;color:#7A5300;border-radius:18px;padding:14px 18px;line-height:1.8;font-size:14.5px}
@@ -121,12 +126,13 @@ const lname=k=>LT[k]?(EN?LT[k].en:LT[k].ar):'';
  if(!session)return location.replace('account.html?mode=login&next='+encodeURIComponent('space.html'+LQ)+(EN?'&lang=en':''));
  try{const id=localStorage.getItem('yvResultId');if(id){const {error}=await SB.rpc('claim_test_result',{result_id:id});if(!error)localStorage.removeItem('yvResultId');}}catch(x){}
  const uid=session.user.id;
- const [pr,en,bk,rs,od]=await Promise.all([
+ const [pr,en,bk,rs,od,pp]=await Promise.all([
   SB.from('profiles').select('full_name,light,is_minor,parent_consent,plan,plan_until').eq('id',uid).single(),
   SB.from('enrollments').select('progress,created_at,masterclasses(id,title_ar,title_en,minutes)').eq('user_id',uid).order('created_at',{ascending:false}),
   SB.from('bookings').select('id,starts_at,minutes,status,meeting_url,mentors(name)').eq('user_id',uid).order('starts_at',{ascending:false}).limit(20),
   SB.from('test_results').select('light,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(10),
-  SB.from('orders').select('item_label,amount_qar,status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(10)]);
+  SB.from('orders').select('item_label,amount_qar,status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(10),
+  SB.rpc('my_passport')]);
  const p=pr.data||{},E=en.data||[],B=bk.data||[],R=rs.data||[],O=od.data||[];
  const light=p.light||(()=>{try{return localStorage.getItem('yvLight')}catch(x){return null}})();
  if(p.light)try{localStorage.setItem('yvLight',p.light);}catch(x){}
@@ -134,6 +140,13 @@ const lname=k=>LT[k]?(EN?LT[k].en:LT[k].ar):'';
  const plan=p.plan&&p.plan_until&&new Date(p.plan_until)>new Date()?`${T[p.plan]||p.plan}`:'';
  const sessN=B.filter(b=>['confirmed','completed'].includes(b.status)).length;
  const L=LT[light];
+ /* «جواز Youverse» (client, Dec 2026): the level and stamps, with a link to the passport */
+ const passCard=()=>{if(pp.error||!pp.data)return '';const n=Object.values(pp.data).filter(Boolean).length,TH=[0,3,5,8,11],
+   NM=EN?['Explorer','Voyager','Trailblazer','Star','Youverse Ambassador']:['مستكشف','رحّالة','صانع أثر','نجم','سفير Youverse'];let li=0;TH.forEach((t,i)=>{if(n>=t)li=i;});
+  try{localStorage.setItem('yvPass:'+uid,JSON.stringify({l:li+1,n}));}catch(x){}
+  return `<a class="c pp" href="passport.html${LQ}"><span class="pp-b"><small>${EN?'Level':'المستوى'}</small><b>${li+1}</b></span>
+   <span class="pp-t"><small>${EN?'Youverse passport':'جواز Youverse'}</small><b>${NM[li]}</b><span>${EN?n+' of 12 stamps':n+' من 12 ختماً'}</span></span>
+   <span class="pp-g">${EN?'Open my passport':'افتح جوازي'} ${ic('play',14,'currentColor')}</span></a>`;};
  /* client, Dec 2026: the test can be retaken one month after the last one */
  let lastAt=R[0]?Date.parse(R[0].created_at):0;try{lastAt=Math.max(lastAt,+localStorage.getItem('yvTestAt')||0);}catch(x){}
  const WAITD=lastAt&&Date.now()-lastAt<30*864e5?new Date(lastAt+30*864e5).toLocaleDateString(EN?'en-GB':'ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
@@ -147,6 +160,7 @@ const lname=k=>LT[k]?(EN?LT[k].en:LT[k].ar):'';
   <div class="c k"><span>${T.mc}</span><b>${E.length}</b></div>
   <div class="c k"><span>${T.ss}</span><b>${sessN}</b></div>
   <div class="c k"><span>${T.sub}</span><b style="font-size:${plan?'22px':'20px'}">${plan||T.none}</b>${plan?`<span>${T.until} ${dt(p.plan_until)}</span>`:''}</div></div>
+ ${passCard()}
  <div class="grid two">
   <div class="c"><h2>${ic('play',18,'#127F87')}${T.learn}</h2>
    ${E.length?E.map(x=>{const m=x.masterclasses||{};return `<div class="row"><div class="dot">${ic('book',17,'#127F87')}</div><div class="t"><b>${esc(EN?(m.title_en||m.title_ar):(m.title_ar||m.title_en))}</b><div class="bar"><i style="width:${x.progress||0}%"></i></div></div><span class="pill">${x.progress||0}%</span></div>`;}).join('')

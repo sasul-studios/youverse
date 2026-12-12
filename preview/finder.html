@@ -533,11 +533,17 @@ function renderList(k){LW=ORDER.includes(k)?k:null;
  try{const u=new URL(location.href);if(LW)u.searchParams.set('w',LW);else u.searchParams.delete('w');history.replaceState(null,'',u);}catch(e){}}
 const W0=new URLSearchParams(location.search).get('w');   /* read before the first list clears it from the address */
 renderList();
-function setView(l,k){unfocus(true);cancelTween();if(l)renderList(k);else{renderList(null);}
+/* «زرت عالمك» passport stamp (client, Dec 2026): the first time a signed-in student opens their own world, with their own session */
+function markWorld(k){try{const s=JSON.parse(localStorage.getItem('sb-bhcvhdyutwanorlpesnu-auth-token')||'null');
+ if(!k||!s||!s.user||!s.access_token||k!==localStorage.getItem('yvLight')||localStorage.getItem('yvWorld:'+s.user.id)||s.expires_at*1000<Date.now())return;
+ fetch('https://bhcvhdyutwanorlpesnu.supabase.co/rest/v1/rpc/passport_mark',{method:'POST',body:'{"p_kind":"world"}',
+  headers:{apikey:'sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm',Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'}})
+  .then(r=>{if(r.ok)localStorage.setItem('yvWorld:'+s.user.id,'1');}).catch(()=>{});}catch(e){}}
+function setView(l,k){unfocus(true);cancelTween();if(l){renderList(k);markWorld(k);}else{renderList(null);}
  document.body.classList.remove('listing');void document.body.offsetWidth;document.body.classList.toggle('listing',l);
  $$('.view button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='list')===l));scrollTo(0,0);if(!l){layout();kick();}}
 const openWorld=j=>setView(true,order[j-1]);   /* a world: straight to its own list */
-$('#wchips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;renderList(b.dataset.w||null);scrollTo({top:0,behavior:RM?'auto':'smooth'});});
+$('#wchips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;renderList(b.dataset.w||null);markWorld(b.dataset.w);scrollTo({top:0,behavior:RM?'auto':'smooth'});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v==='list');});
 if(ORDER.includes(W0))setTimeout(()=>setView(true,W0));   /* finder.html?w=S opens that world's list (from a YouFinder's file) */
 

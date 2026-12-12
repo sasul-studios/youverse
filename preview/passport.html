@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Youverse · جواز Youverse</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="img/logo-light.webp">
+<script>window.YV_LOGO='img/logo-light.webp';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* «جواز Youverse» (client, Dec 2026): a stamp for each step of the student's journey, and levels as the stamps add up.
+   The stamps come from the database function my_passport(), which reads the student's own records, so they cannot be made up.
+   ?demo=1 | new | full | guest shows sample data (never linked from the site). */
+:root{--ink:#F1F8FA;--ink2:rgba(241,248,250,.82);--mut:rgba(241,248,250,.6);--line:rgba(255,255,255,.1);--lc:#5CE1E6;--gold:#F2C86B}
+*{box-sizing:border-box}
+html{background:#282066}
+body{margin:0;background:transparent;color:var(--ink);font-family:Almarai,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:34px 22px 70px}
+.serif{font-family:Amiri,serif}html[lang=en] .serif{font-family:Lora,serif}
+.ld{color:var(--mut);text-align:center;padding:80px 0}
+.c{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--gold);margin:0 0 12px}
+.hero{display:flex;align-items:center;gap:24px;margin:4px 0 28px}
+.cover{width:92px;height:122px;flex:none;border-radius:10px 14px 14px 10px;position:relative;background:linear-gradient(160deg,#16245A,#0B1438 70%);box-shadow:inset 6px 0 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(242,200,107,.35),0 18px 40px -18px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold)}
+.cover b{font:700 10px Lora,serif;letter-spacing:2px}.cover i{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(242,200,107,.7);display:flex;align-items:center;justify-content:center}
+.hero h1{margin:0;font-size:clamp(32px,4.8vw,46px);line-height:1.35}
+.hero p{margin:10px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.85;max-width:560px}
+/* the level */
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+.ring{position:relative;width:128px;height:128px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n small{font-size:12px;font-weight:800;color:var(--mut)}.ring .n b{font:700 46px/1 Lora,serif;margin-top:4px}
+.lv h2{margin:0;font-size:34px;line-height:1.4}
+.lv .cnt{margin:6px 0 0;color:var(--ink2);font-size:15px;line-height:1.8}
+.lv .cnt b{color:#fff}
+.path{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.path span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.path span.on{color:#06222A;background:var(--lc);border-color:transparent}
+.path span.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 35%,transparent)}
+/* the next stamp */
+.nx{display:flex;align-items:center;gap:18px;margin-top:18px}
+.nx .stp{width:74px;height:74px;flex:none}
+.nx small{display:block;color:var(--gold);font-weight:800;font-size:12.5px}
+.nx h3{margin:4px 0 0;font-size:18px}.nx p{margin:4px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.7}
+.nx .t{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:13px;border:1px solid rgba(255,255,255,.45);cursor:pointer;text-decoration:none;white-space:nowrap;
+ font:800 14.5px Almarai,sans-serif;color:#03343A;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1) 46%,rgba(255,255,255,0) 54%),linear-gradient(180deg,#9DF0F3,#5CE1E6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px -12px rgba(92,225,230,.7)}
+.btn.gl{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* the passport page */
+.pg{margin-top:26px;position:relative;border-radius:26px;padding:28px 26px 30px;border:1px solid rgba(242,200,107,.28);
+ background:radial-gradient(circle at 50% 0,rgba(242,200,107,.07),transparent 60%),repeating-radial-gradient(circle at 50% 120%,rgba(255,255,255,.028) 0 1px,transparent 1px 22px),linear-gradient(180deg,#101A3E,#0A1130);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 80px -50px rgba(0,0,0,.9)}
+.pg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pg-h h2{margin:0;font-size:24px}
+.pg-h small{font:600 11px Lora,serif;letter-spacing:3px;color:rgba(242,200,107,.7)}
+.pg-h .k{color:var(--ink2);font-size:14px}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;margin-top:22px}
+.sl{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.stp{width:112px;height:112px;display:block;overflow:visible}
+.stp .rt{font:700 9.5px Lora,serif;letter-spacing:2.6px;fill:currentColor}
+.stp .dt{font:700 9px Lora,serif;letter-spacing:1.6px;fill:currentColor}
+.sl.on .stp{color:var(--sc);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--sc) 38%,transparent))}
+.sl.off .stp{color:rgba(255,255,255,.22)}
+.sl h4{margin:12px 0 0;font-size:14.5px;line-height:1.5}
+.sl.off h4{color:var(--ink2)}
+.sl p{margin:4px 0 0;font-size:12.5px;line-height:1.65;color:var(--mut);max-width:190px}
+.sl.on p{color:var(--sc);font-weight:700}
+/* a new stamp lands */
+@keyframes land{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}55%{opacity:1;transform:scale(.94) rotate(var(--r))}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
+.sl.nw .stp{animation:land .62s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.sl .stp{transform:rotate(var(--r))}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;transition:opacity .25s,transform .25s;z-index:90;background:#0B1430;border:1px solid rgba(242,200,107,.4);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14.5px;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* locked */
+.lock{max-width:640px;margin:20px auto 0;text-align:center;padding:34px 26px}
+.lock h1{margin:16px 0 0;font-size:32px;line-height:1.45}
+.lock p{color:var(--ink2);line-height:1.9;margin:12px 0 0}
+.lock .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.lock .row{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.lock .row .stp{width:78px;height:78px;color:rgba(255,255,255,.22)}
+.demo{display:inline-block;margin:0 0 14px;font-size:12px;font-weight:800;color:#F6C77A;background:rgba(242,169,59,.12);border:1px solid rgba(242,169,59,.3);border-radius:999px;padding:4px 12px}
+.yf{background:#0A0B20;border-top:1px solid rgba(255,255,255,.06);color:#CFE7EA;padding:20px 0}
+.yf .fw{max-width:1040px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;gap:10px}
+.yf img{width:96px;height:auto}.yf nav{display:flex;gap:22px;flex-wrap:wrap}.yf nav a{color:#CFE7EA;text-decoration:none;font-size:14px}.yf small{color:#9FC3C8;font-size:13px}
+@media (max-width:820px){.gr{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}.stp{width:96px;height:96px}}
+@media (max-width:560px){.w{padding:22px 16px 56px}.hero{gap:16px}.cover{width:70px;height:94px}.cover b{font-size:8px}.cover i{width:30px;height:30px}
+ .lv{grid-template-columns:1fr;justify-items:center;text-align:center}.path{justify-content:center}.lv h2{font-size:30px}
+ .nx{flex-wrap:wrap}.nx .btn{width:100%}.pg{padding:22px 12px 24px;border-radius:22px}.gr{gap:20px 4px}.stp{width:86px;height:86px}.sl h4{font-size:13.5px}.sl p{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.sl.nw .stp{animation:none}}
+</style>
+</head>
+<body>
+<script src="yv-sky.js"></script>
+<div id="yv-shell" data-page="you"></div>
+<main class="w"><div id="app"><p class="ld">…</p></div></main>
+<footer class="yf" id="yf"></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="yv-icons.js"></script>
+<script src="vendor/supabase-2.45.4.js"></script>
+<script src="yv-shell.js"></script>
+<script src="yv-auth.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),EN=Q.get('lang')==='en',LQ=EN?'?lang=en':'',DEMO=Q.get('demo');
+if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+const SB=window.supabase?window.supabase.createClient('https://bhcvhdyutwanorlpesnu.supabase.co','sb_publishable_mKEqP1C7P-lnGcWQwaQM3w_cm1A1NXm'):null;   /* publishable key: safe in the page; access is enforced by the database */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LC={H:'#7FB2FF',F:'#F2A93B',O:'#5CE1E6',S:'#F08BB4',C:'#A99BFF'};
+const P=(window.YVI&&YVI.paths)||{};
+const STAR='<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>';
+/* the stamps, in the order of the journey: key, icon, colour, Arabic and English title, how to earn it */
+const ST=[
+ ['account','you','#A99BFF','بداية الرحلة','The journey begins','أنشئ حسابك في Youverse.','Create your Youverse account.'],
+ ['test','bulb','#5CE1E6','اكتشفت ضوءك','You found your Light','أجرِ اختبار الضوء.','Take the Light test.'],
+ ['world','world','#7FB2FF','زرت عالمك','You visited your world','ادخل عالمك في يو فايندر.','Visit your world in YouFinder.'],
+ ['share','sparkle','#F08BB4','شاركت ضوءك','You shared your Light','شارك بطاقة ضوئك في قصتك.','Share your Light card in your story.'],
+ ['mc_first','play','#F2A93B','أول ماستركلاس','First masterclass','اشترك في أول ماستركلاس.','Join your first masterclass.'],
+ ['ask','chat','#5CE1E6','سؤال لليوفايندر','A question for a YouFinder','اسأل اليوفايندر في ماستركلاس اشتركت فيه.','Ask the YouFinder of a masterclass you joined.'],
+ ['mc_half','flame','#7FB2FF','منتصف الطريق','Half way there','أكمل نصف ماستركلاس.','Finish half of a masterclass.'],
+ ['cert','award','#F2C86B','أول شهادة','First certificate','أكمل ماستركلاس كاملاً.','Finish a whole masterclass.'],
+ ['rate','star','#F08BB4','قيّمت ماستركلاس','You rated a masterclass','قيّم ماستركلاس اشتركت فيه.','Rate a masterclass you joined.'],
+ ['session','users','#A99BFF','أول جلسة مع مرشد','First mentor session','احضر جلسة مع مرشد في يو مينتور.','Have a session with a mentor in YouMentor.'],
+ ['gift','gift','#F2A93B','أهديت ماستركلاس','You gave a masterclass','أهدِ ماستركلاس لمن تحب.','Give a masterclass to someone you love.'],
+ ['retake','moon','#5CE1E6','ضوء متجدد','A renewed Light','أعد الاختبار بعد شهر من آخر مرة.','Retake the test a month after the last one.']];
+const ROT=[-7,5,-3,8,-5,3,-9,6,-4,7,-6,4];
+/* levels by the number of stamps */
+const LV=[[0,'مستكشف','Explorer'],[3,'رحّالة','Voyager'],[5,'صانع أثر','Trailblazer'],[8,'نجم','Star'],[11,'سفير Youverse','Youverse Ambassador']];
+const T=EN?{title:'Youverse · Youverse passport',kick:'Youverse passport',h1:'My passport',lead:'Every step of your journey leaves a stamp. Collect stamps to rise through the levels.',
+  lvl:'Level',of:(n,t)=>'<b>'+n+'</b> of '+t+' stamps',left:(n,l,name)=>n+(n===1?' stamp':' stamps')+' to level '+l+': '+name,top:'You reached the top level. Well done!',
+  next:'Your next stamp',stamps:'My stamps',on:'Earned',go:{test:'Take the test',world:'Visit your world',share:'Share your Light',mc_first:'Choose a masterclass',ask:'Back to learning',mc_half:'Back to learning',cert:'Back to learning',rate:'Back to learning',session:'Book a session',gift:'Give a masterclass',retake:'Retake the test'},
+  nw:n=>n===1?'A new stamp in your passport':n+' new stamps in your passport',
+  lockH:'Your passport is waiting',lockP:'Every step on Youverse earns a stamp: the test, your world, your first masterclass, your first certificate and more. Sign in to see your stamps and your level.',
+  in:'Sign in',up:'Create an account',demo:'Preview with sample data',months:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+  F:[['About us','home.html?lang=en#about'],['Terms','#'],['Privacy','#'],['Contact us','help.html?lang=en#contact']],copy:'© 2026 Youverse · C.R. No. 258110'}
+ :{title:'Youverse · جواز Youverse',kick:'جواز Youverse',h1:'جوازي',lead:'كل خطوة في رحلتك تترك ختماً. اجمع الأختام لترتقي في المستويات.',
+  lvl:'المستوى',of:(n,t)=>'<b>'+n+'</b> من '+t+' ختماً',left:(n,l,name)=>(n===1?'باقي ختم واحد':n===2?'باقي ختمان':'باقي '+n+' أختام')+' لتصل إلى المستوى '+l+': '+name,top:'وصلت إلى أعلى مستوى. أحسنت!',
+  next:'ختمك التالي',stamps:'أختامي',on:'حصلت عليه',go:{test:'ابدأ الاختبار',world:'ادخل عالمك',share:'شارك ضوءك',mc_first:'اختر ماستركلاس',ask:'تابع تعلّمك',mc_half:'تابع تعلّمك',cert:'تابع تعلّمك',rate:'تابع تعلّمك',session:'احجز جلسة',gift:'أهدِ ماستركلاس',retake:'أعد الاختبار'},
+  nw:n=>n===1?'ختم جديد في جوازك':n===2?'ختمان جديدان في جوازك':n+' أختام جديدة في جوازك',
+  lockH:'جوازك بانتظارك',lockP:'كل خطوة في Youverse تمنحك ختماً: الاختبار، وعالمك، وأول ماستركلاس، وأول شهادة وغيرها. سجّل دخولك لترى أختامك ومستواك.',
+  in:'تسجيل الدخول',up:'أنشئ حساباً',demo:'معاينة ببيانات تجريبية',months:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+  F:[['من نحن','home.html#about'],['الشروط والأحكام','#'],['سياسة الخصوصية','#'],['تواصل معنا','help.html#contact']],copy:'© 2026 Youverse · السجل التجاري: 258110'};
+document.title=T.title;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200);};
+const fmt=d=>new Date(d).toLocaleDateString(EN?'en-GB':'ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const lvlOf=n=>{let i=0;LV.forEach((l,k)=>{if(n>=l[0])i=k;});return i;};
+
+/* one stamp: a double ring, YOUVERSE along the top, the icon, and the month it was earned */
+function stamp(i,earned,date){const s=ST[i],id='rp'+i+(earned?'e':'o');
+ const ic=s[1]==='star'?STAR:(P[s[1]]||'');
+ return `<svg class="stp" viewBox="0 0 120 120" style="--r:${ROT[i]}deg" aria-hidden="true">
+  <defs><path id="${id}" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="${earned?3.2:2}" ${earned?'':'stroke-dasharray="5 5"'}/>
+  ${earned?`<circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.4 3"/>
+  <text class="rt"><textPath href="#${id}" xlink:href="#${id}" startOffset="25%" text-anchor="middle">YOUVERSE</textPath></text>
+  <text class="dt" x="60" y="99" text-anchor="middle">${date?T.months[new Date(date).getMonth()]+' '+new Date(date).getFullYear():'✦ ✦ ✦'}</text>`:''}
+  <circle cx="60" cy="60" r="27" fill="currentColor" fill-opacity="${earned?.14:.06}" stroke="currentColor" stroke-width="${earned?2:1.4}"/>
+  <g transform="translate(43 43) scale(1.42)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${earned?ic:(P.lock||'')}</g></svg>`;}
+
+let ST8='load',D={},K=null,NAME='',UID='';
+function demo(){const d=n=>new Date(Date.now()-n*864e5).toISOString();K='S';NAME=EN?'Sara':'سارة';
+ const all={account:d(40),test:d(38),world:d(37),share:d(30),mc_first:d(20),ask:d(12),mc_half:true,cert:true,rate:d(4),session:d(9),gift:d(2),retake:d(6)};
+ const pick=DEMO==='full'?Object.keys(all):DEMO==='new'?['account','test']:['account','test','world','share','mc_first'];
+ D={};pick.forEach(k=>D[k]=all[k]);}
+async function boot(){
+ if(DEMO){if(DEMO==='guest')ST8='guest';else{demo();ST8='me';}return render();}
+ if(!SB){ST8='guest';return render();}
+ try{const {data}=await SB.auth.getSession();const u=data&&data.session&&data.session.user;if(!u){ST8='guest';return render();}
+  UID=u.id;NAME=String((u.user_metadata&&u.user_metadata.full_name)||'').trim().split(/\s+/)[0]||'';
+  /* a share that could not reach the database earlier is sent now */
+  try{if(localStorage.getItem('yvShared')){const r=await SB.rpc('passport_mark',{p_kind:'share'});if(!r.error)localStorage.removeItem('yvShared');}}catch(e){}
+  const [ps,pr]=await Promise.all([SB.rpc('my_passport'),SB.from('profiles').select('light').eq('id',u.id).maybeSingle()]);
+  D=ps.data||{};K=(pr.data&&pr.data.light)||(()=>{try{return localStorage.getItem('yvLight')}catch(e){return null}})();ST8='me';}
+ catch(e){ST8='guest';}
+ render();}
+
+function render(){const A=$('#app');
+ if(ST8==='load'){A.innerHTML='<p class="ld">…</p>';return;}
+ if(ST8==='guest'){const NEXT=encodeURIComponent('passport.html'+LQ),L=EN?'&lang=en':'';
+  A.innerHTML=`<div class="c lock">${DEMO?`<span class="demo">${T.demo}</span>`:''}<div class="row">${[1,4,7,10].map(i=>stamp(i,false)).join('')}</div>
+   <h1 class="serif">${T.lockH}</h1><p>${T.lockP}</p>
+   <div class="acts"><a class="btn" href="account.html?mode=login${L}&next=${NEXT}">${T.in}</a><a class="btn gl" href="account.html?mode=signup${L}&next=${NEXT}">${T.up}</a></div></div>`;return;}
+ const c=LC[K]||'#5CE1E6';document.documentElement.style.setProperty('--lc',c);
+ const got=ST.map(s=>D[s[0]]?(D[s[0]]===true?'yes':D[s[0]]):null),n=got.filter(Boolean).length,li=lvlOf(n),nxt=LV[li+1];
+ const pct=nxt?(n-LV[li][0])/(nxt[0]-LV[li][0]):1,R=56,CIRC=2*Math.PI*R;
+ /* new stamps since the last visit on this device */
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('yvStamps:'+(UID||'demo'))||'[]');}catch(e){}
+ const earnedKeys=ST.filter((s,i)=>got[i]).map(s=>s[0]),fresh=earnedKeys.filter(k=>!seen.includes(k));
+ try{localStorage.setItem('yvStamps:'+(UID||'demo'),JSON.stringify(earnedKeys));localStorage.setItem('yvPass:'+(UID||'demo'),JSON.stringify({l:li+1,n}));}catch(e){}
+ /* the next stamp to aim for: the first missing one that can be earned now */
+ const retakeOpen=D.test&&D.test!==true&&Date.now()-Date.parse(D.retake||D.test)>30*864e5;
+ const ni=ST.findIndex((s,i)=>!got[i]&&s[0]!=='account'&&(s[0]!=='retake'||retakeOpen));
+ const href={test:'test.html'+LQ,world:'finder.html'+(K?'?w='+K+(EN?'&lang=en':''):LQ),mc_first:'finder.html'+(K?'?w='+K+(EN?'&lang=en':''):LQ),ask:'space.html'+LQ,mc_half:'space.html'+LQ,cert:'space.html'+LQ,rate:'space.html'+LQ,
+  session:'mentor.html'+LQ,gift:'gift.html'+LQ,retake:'test.html'+(EN?'?lang=en&':'?')+'again=1'};
+ let d=0;
+ $('#app').innerHTML=`${DEMO?`<span class="demo">${T.demo}</span>`:''}
+ <section class="hero"><div class="cover" aria-hidden="true"><b>YOUVERSE</b><i>${YVI('world',20,'currentColor',1.5)}</i><b>PASSPORT</b></div>
+  <div><p class="kick">${YVI('award',16,'currentColor')}${T.kick}</p><h1 class="serif">${T.h1}</h1><p>${T.lead}</p></div></section>
+ <section class="c lv"><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
+   <circle cx="64" cy="64" r="${R}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(CIRC*Math.max(.02,pct)).toFixed(1)} ${CIRC.toFixed(1)}"/></svg>
+   <div class="n"><small>${T.lvl}</small><b>${li+1}</b></div></div>
+  <div><h2 class="serif">${LV[li][EN?2:1]}</h2><p class="cnt">${T.of(n,ST.length)} · ${nxt?T.left(nxt[0]-n,li+2,LV[li+1][EN?2:1]):T.top}</p>
+   <div class="path">${LV.map((l,i)=>`<span class="${i<=li?'on':''} ${i===li?'now':''}">${i+1} · ${l[EN?2:1]}</span>`).join('')}</div></div></section>
+ ${ni>=0?`<section class="c nx">${stamp(ni,false)}<div class="t"><small>${T.next}</small><h3>${ST[ni][EN?4:3]}</h3><p>${ST[ni][EN?6:5]}</p></div>
+   ${ST[ni][0]==='share'?(K?`<button class="btn" type="button" id="goShare">${T.go.share}</button>`:''):`<a class="btn" href="${href[ST[ni][0]]}">${T.go[ST[ni][0]]}</a>`}</section>`:''}
+ <section class="pg"><div class="pg-h"><h2 class="serif">${T.stamps}</h2><small>YOUVERSE · PASSPORT</small><span class="k">${T.of(n,ST.length)}</span></div>
+  <div class="gr">${ST.map((s,i)=>{const g=got[i],nw=g&&fresh.includes(s[0]);
+   return `<div class="sl ${g?'on':'off'} ${nw?'nw':''}" style="--sc:${s[2]};--d:${nw?(d++)*.16+.25:0}s">${stamp(i,!!g,g&&g!=='yes'?g:null)}
+    <h4>${s[EN?4:3]}</h4><p>${g?(g==='yes'?T.on:fmt(g)):s[EN?6:5]}</p></div>`;}).join('')}</div></section>`;
+ const gs=$('#goShare');if(gs)gs.onclick=()=>window.YVShareOpen&&YVShareOpen({light:K,name:NAME,en:EN});
+ if(fresh.length&&seen.length)setTimeout(()=>toast(T.nw(fresh.length)),400);}   /* the first visit shows every stamp landing, without a message */
+$('#yf').innerHTML=`<div class="fw"><img src="img/logo-light.webp" alt="Youverse" width="96" height="30"><nav>${T.F.map(f=>`<a href="${f[1]}">${f[0]}</a>`).join('')}</nav><small>${T.copy}</small></div>`;
+boot();
+</script>
+</body>
+</html>
