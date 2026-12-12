@@ -18,9 +18,16 @@ const D={ar:{names:{H:'الأفق',F:'الصانع',O:'المدار',S:'الشر
   my:'My Light',of:n=>n+'’s Light',cta:'Find your Light at youverse.qa',
   title:'Share your Light',sub:'A card ready for your Instagram and Snapchat story.',style:'Style',styles:{sky:'Sky',orbit:'Orbit'},
   showName:'Show my name',share:'Share',save:'Save image',hint:'On Instagram choose “Your story”, then add a link sticker: youverse.qa',saved:'Image saved',close:'Close',making:'Making your card…'}};
-/* occasion styles (National Day, Eid…) are added in their season, from the client's own templates (client, Dec 2026) */
+/* occasion styles (National Day, Eid…): the admin uploads a template with its dates in the dashboard («قوالب المناسبات»),
+   and during those days (Qatar time) it shows here as an extra style. Loaded once per page, after the sheet opens. */
+const today=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Qatar'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}};
+let occP=null;
+function occasions(){return occP||(occP=(async()=>{try{const d=today();
+ const r=await fetch(`${SBU}/rest/v1/share_occasions?select=id,name_ar,name_en,bg_path,accent&active=is.true&starts_on=lte.${d}&ends_on=gte.${d}&order=starts_on.asc,created_at.asc`,{headers:{apikey:SBK}});
+ return r.ok?(await r.json()).map(x=>({id:x.id,ar:x.name_ar,en:x.name_en||x.name_ar,src:`${SBU}/storage/v1/object/public/share-templates/${encodeURIComponent(x.bg_path)}`,c:x.accent})):[];}catch(e){return [];}})());}
 const W=1080,H=1920;
-const imgs={};const img=src=>imgs[src]||(imgs[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;}));
+const imgs={};const img=src=>imgs[src]||(imgs[src]=new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';   /* a template from storage: the card can still be saved */
+ i.onload=()=>ok(i);i.onerror=no;i.src=src;}));
 let fontsP=null;
 function fonts(){return fontsP||(fontsP=(async()=>{
  if(!document.querySelector('link[href*="family=Amiri"]')){const l=document.createElement('link');l.rel='stylesheet';
@@ -39,19 +46,22 @@ function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);
 function pill(x,cx,cy,t,font,stroke,fill,txt){x.font=font;const w=x.measureText(t).width+88,h=86;rr(x,cx-w/2,cy-h/2,w,h,h/2);x.fillStyle=fill;x.fill();
  x.lineWidth=2.5;x.strokeStyle=stroke;x.stroke();x.fillStyle=txt;x.fillText(t,cx,cy+2);}
 async function draw(cv,o){
- const x=cv.getContext('2d'),K=o.light,c=LC[K],T=o.en?D.en:D.ar,V=window.YV_TEST&&YV_TEST[o.en?'en':'ar'],L=V&&V.lights&&V.lights[K];
+ const oc=o.style==='occ'&&o.occ,x=cv.getContext('2d'),K=o.light,c=oc?oc.c:LC[K],T=o.en?D.en:D.ar,V=window.YV_TEST&&YV_TEST[o.en?'en':'ar'],L=V&&V.lights&&V.lights[K];
  const name=(L&&L.name)||T.names[K],tag=(L&&L.tagline)||T.tags[K],world=T.worlds[K],orb=o.style==='orbit';
- const [pl,logo]=await Promise.all([img(`img/worlds/${K}-1024.webp`),img('img/logo-light.webp')]);await fonts();
+ const [pl,logo,bg]=await Promise.all([img(`img/worlds/${K}-1024.webp`),img('img/logo-light.webp'),oc?img(oc.src):null]);await fonts();
  x.save();x.clearRect(0,0,W,H);x.direction=o.en?'ltr':'rtl';x.textAlign='center';x.textBaseline='middle';
- /* the sky */
- let g=x.createLinearGradient(0,0,0,H);
+ /* the sky, or the occasion's template (cover-fitted, with a soft shade behind the text) */
+ let g;const cy=orb?800:790;cv.dir=o.en?'ltr':'rtl';
+ if(bg){const k=Math.max(W/bg.width,H/bg.height),bw=bg.width*k,bh=bg.height*k;x.drawImage(bg,(W-bw)/2,(H-bh)/2,bw,bh);
+  g=x.createRadialGradient(540,1020,60,540,1020,880);g.addColorStop(0,'rgba(0,0,0,.30)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(540,cy,40,540,cy,600);g.addColorStop(0,hexA(c,.28));g.addColorStop(1,hexA(c,0));x.fillStyle=g;x.fillRect(0,0,W,H);}
+ else{g=x.createLinearGradient(0,0,0,H);
  if(orb){g.addColorStop(0,'#0B0E26');g.addColorStop(.55,'#141640');g.addColorStop(1,'#0A0B20');}
  else{g.addColorStop(0,'#070A1C');g.addColorStop(.46,'#141344');g.addColorStop(1,'#282066');}
  x.fillStyle=g;x.fillRect(0,0,W,H);
- const cy=orb?800:790;cv.dir=o.en?'ltr':'rtl';
  g=x.createRadialGradient(540,cy,40,540,cy,orb?700:640);g.addColorStop(0,hexA(c,.42));g.addColorStop(1,hexA(c,0));x.fillStyle=g;x.fillRect(0,0,W,H);
  g=x.createRadialGradient(900,1700,20,900,1700,700);g.addColorStop(0,'rgba(120,90,230,.30)');g.addColorStop(1,'rgba(120,90,230,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
- stars(x,orb?110:230,7+K.charCodeAt(0),null);
+ stars(x,orb?110:230,7+K.charCodeAt(0),null);}
  /* the logo, the label */
  const lw=200,lh=lw*logo.height/logo.width;x.drawImage(logo,540-lw/2,236,lw,lh);
  const ly=orb?380:410;
@@ -68,6 +78,7 @@ async function draw(cv,o){
  x.shadowColor=hexA(c,.7);x.shadowBlur=46;x.fillStyle='#fff';x.font=o.en?'600 150px Lora':'700 170px Amiri';x.fillText(name,540,1240);x.shadowBlur=0;
  /* the lines below follow the Light's name, so a deep letter (like ع) never touches them */
  const wy=1240+Math.max(60,x.measureText(name).actualBoundingBoxDescent||0)+58;
+ if(bg){x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;}
  x.font='700 44px Almarai';x.fillStyle=c;x.fillText(world,540,wy);
  x.font=o.en?'500 50px Lora':'400 56px Amiri';x.fillStyle='rgba(255,255,255,.9)';const tl=wrap(x,tag,860).slice(0,2);tl.forEach((l,i)=>x.fillText(l,540,wy+88+i*76));
  /* the way to the site, above the story's reply bar */
@@ -121,9 +132,14 @@ async function open(o){o=Object.assign({light:'O',name:'',en:document.documentEl
    <div class="ysh-b">${canShare?`<button class="pr" type="button" data-a="share" disabled>${T.share}</button>`:''}<button type="button" class="${canShare?'':'pr'}" data-a="save" disabled>${T.save}</button></div>
    <p class="ysh-h">${T.hint}</p></div></div>`;
  document.body.appendChild(box);const back=document.activeElement;requestAnimationFrame(()=>box.classList.add('on'));
- const cv=box.querySelector('canvas'),bs=box.querySelectorAll('[data-a]');let file=null,ver=0;
- async function redo(){const v=++ver;bs.forEach(b=>b.disabled=true);file=null;
-  await draw(cv,{light:o.light,en:o.en,style:st.style,name:st.name?nm:''});if(v!==ver)return;
+ const cv=box.querySelector('canvas'),bs=box.querySelectorAll('[data-a]'),me=box;let file=null,ver=0,occ=[];
+ occasions().then(L=>{if(box!==me||!L.length)return;occ=L;const ch=me.querySelector('.ysh-ch');
+  L.forEach(t=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.s='occ:'+t.id;b.textContent=o.en?t.en:t.ar;ch.appendChild(b);});});
+ async function redo(){const v=++ver;bs.forEach(b=>b.disabled=true);file=null;const t=occ.find(x=>'occ:'+x.id===st.style);
+  try{await draw(cv,{light:o.light,en:o.en,style:t?'occ':st.style,occ:t,name:st.name?nm:''});}
+  catch(e){if(v!==ver||!t)return;   /* the template did not load: drop it and go back to the sky */
+   occ=occ.filter(x=>x!==t);const b=me.querySelector(`[data-s="occ:${t.id}"]`);if(b)b.remove();st.style='sky';me.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-checked',x.dataset.s==='sky'));return redo();}
+  if(v!==ver)return;
   cv.toBlob(b=>{if(v!==ver||!b)return;file=new File([b],`youverse-light-${o.light}.jpg`,{type:'image/jpeg'});
    bs.forEach(x=>x.disabled=x.dataset.a==='share'&&!(navigator.canShare&&navigator.canShare({files:[file]})));},'image/jpeg',.92);}
  function close(){document.removeEventListener('keydown',key);box.classList.remove('on');const b=box;box=null;setTimeout(()=>b.remove(),240);if(back&&back.focus)back.focus();}
