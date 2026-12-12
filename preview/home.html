@@ -32,7 +32,7 @@ a{color:inherit}
 .hero .eb,.hero h1,.hero .sub,.me,.worlds,.one,.me-k{position:relative;z-index:1}
 /* signed in (or back after the test): their own world - their Light's planet, an orbit with three moons (the three worlds), their next step */
 .me{text-align:center;padding:4px 0 6px}
-.me .pl{--ps:180px;position:relative;width:var(--ps);height:var(--ps);margin:10px auto 16px}
+.me .pl{--ps:180px;position:relative;width:var(--ps);height:var(--ps);margin:10px auto 16px;pointer-events:none}   /* the planet and its wide orbits are only a picture: taps reach the buttons under them */
 .me .pl:before{content:"";position:absolute;inset:-46%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 30%,transparent),transparent)}
 .me .pl>img{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;animation:fl 10s ease-in-out infinite alternate}
 /* no Light yet: a glass emblem waits where the planet will be */
@@ -68,6 +68,8 @@ a{color:inherit}
 .cont .go2{--g:var(--k);flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--g) 22%,#021014);
  background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.1) 100%),linear-gradient(180deg,color-mix(in srgb,var(--g) 90%,transparent),color-mix(in srgb,var(--g) 74%,transparent));
  border:1px solid color-mix(in srgb,var(--g) 30%,rgba(255,255,255,.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 14px -8px rgba(255,255,255,.45),0 10px 24px -12px color-mix(in srgb,var(--g) 90%,transparent)}
+.me .pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.me .pill.shr{border:0;cursor:pointer;font-family:inherit;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .15s}.me .pill.shr:hover{background:rgba(255,255,255,.14)}
 .me-k{margin:40px 0 18px;text-align:center;color:var(--mut);font-weight:800;font-size:14px}
 /* the three worlds: same rows in every card, so the difference reads across; dark glass, each in its world's colour */
 .worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
@@ -193,7 +195,7 @@ footer small{font-size:13px;color:#9FC3C8}
 const EN=new URLSearchParams(location.search).get('lang')==='en',LQ=EN?'?lang=en':'';
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Youverse · Home';}
 const svg=(p,s=22,c='currentColor',w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC={finder:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+const IC={share:'<path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M5.5 11.5v7a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-7"/>',finder:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
  partner:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0"/>',
  mentor:'<path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><path d="M8.5 10h7M8.5 13h4.5"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',arrow:EN?'<path d="M5 12h14M13 6l6 6-6 6"/>':'<path d="M19 12H5M11 6l-6 6 6 6"/>',
@@ -276,11 +278,14 @@ function meHTML(){const P=T.P,L=st.light&&LN[st.light]?st.light:null,k=L?LC[L]:'
  const orb=(cls,moons)=>`<div class="orb ${cls}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="49.5" ry="49.5" vector-effect="non-scaling-stroke"/></svg>${moons?'<div class="spin"><b class="m m1"></b><b class="m m2"></b><b class="m m3"></b></div>':''}</div>`;
  const core=L?`<img src="img/worlds/${L}-640.webp" alt="" width="640" height="640" decoding="async" fetchpriority="high">`:`<span class="lt">${svg(IC.spark,46,'currentColor',1.6)}</span>`;
  return `<div class="me" style="--k:${k}"><div class="pl">${orb('o2',0)}${orb('bk',1)}${core}${orb('fr',1)}</div>
-  ${L?`<span class="pill">${svg(IC.spark,15,k,2)}${P.your}: <b style="color:${k}">${LN[L]}</b></span>`:''}
+  ${L?`<div class="pills"><span class="pill">${svg(IC.spark,15,k,2)}${P.your}: <b style="color:${k}">${LN[L]}</b></span><button class="pill shr" type="button" id="shr">${svg(IC.share,15,'currentColor',2)}${EN?'Share':'شارك'}</button></div>`:''}
   <h1 class="serif">${h1}</h1><p class="sub">${sub}</p>
   <a class="cont" href="${c.h}"><span class="th">${svg(c.i,21,k,1.9)}</span><span class="tx"><small>${c.s}</small><b>${c.b}</b>${c.p!=null?`<span class="pr"><span class="bar"><i style="width:${Math.max(4,c.p)}%"></i></span>${c.p}%</span>`:''}</span><span class="go2" aria-hidden="true">${svg(IC.arrow,18,'currentColor',2.2)}</span></a></div>
   <p class="me-k">${P.k}</p>`;}
 const fillMe=()=>{const m=document.getElementById('me');if(m)m.innerHTML=meHTML();};
+/* «شارك ضوءك» (client, Dec 2026): the card opens from the button beside the «ضوؤك» pill */
+document.addEventListener('click',e=>{if(!e.target.closest('#shr')||!st.light||!window.YVShareOpen)return;
+ window.YVShareOpen({light:st.light,name:String((st.user&&st.user.name)||st.name||'').trim().split(/\s+/)[0]||'',en:EN});});
 const VIS=st.st==='new';
 document.getElementById('app').innerHTML=`
 <section class="hero"><div class="wrap">${VIS?`<span class="eb">${svg(IC.spark,16,'#5CE1E6',2)}${T.eb}</span><h1 class="serif">${T.h1}</h1><p class="sub">${T.sub}</p>`:`<div id="me">${meHTML()}</div>`}

@@ -93,6 +93,7 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.5;margin:0 0 22px;color:#fff;f
 .day span{font-size:15px;line-height:1.7;color:#fff}
 .draft{font-size:12px;font-weight:700;color:#FFD98A;background:rgba(255,217,138,.12);padding:3px 9px;border-radius:8px}
 .sent{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.8}
+.shp{margin:6px 0 0;color:rgba(234,244,246,.78);font-size:15px;line-height:1.8}
 .sharebox{margin-top:10px;padding:14px;border-radius:14px;background:rgba(255,255,255,.06);font-size:15px;line-height:1.8;color:rgba(234,244,246,.9)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .btn2{flex:1;min-width:120px;padding:13px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:background .2s,transform .2s}
@@ -252,8 +253,10 @@ function render(anim){const t=T();let h='';document.body.className=(S.screen==='
   <div class="card sec"><h3 style="justify-content:space-between"><span>${YVI("calendar",19)} ${esc(t.sections.days)}</span><span class="draft">${lang==='ar'?'مسودة':'Draft'}</span></h3>
    <div class="days">${L.days.map((d,k)=>`<div class="day"><small>${esc(t.dayLabel(k+1))}</small><span>${esc(d)}</span></div>`).join('')}</div></div>
   ${S.email?`<div class="card sec sent"><span style="display:flex">${YVI("mail",24)}</span><span>${esc(t.planSent(S.email))}</span></div>`:''}
-  <div class="card sec"><h3>${YVI("sparkle",19)} ${esc(t.shareTitle)}</h3><div class="sharebox" id="stext">${esc(share)}</div>
-   <div class="row"><button class="btn2 main" id="copy" type="button">${esc(t.copy)}</button><button class="btn2" id="share" type="button">${esc(t.share)}</button></div></div>
+  <div class="card sec"><h3>${YVI("sparkle",19)} ${esc(t.shareTitle)}</h3><p class="shp">${lang==='ar'?'صمّمنا لك بطاقة بضوئك وكوكبك، جاهزة لقصتك على إنستغرام وسناب شات.':'We made you a card with your Light and your planet, ready for your Instagram and Snapchat story.'}</p>
+   <div class="row"><button class="btn2 main" id="card" type="button">${lang==='ar'?'شارك بطاقة ضوئك':'Share your Light card'}</button></div>
+   <p class="shp" style="margin-top:18px">${lang==='ar'?'أو انسخ هذا النص:':'Or copy this text:'}</p><div class="sharebox" id="stext">${esc(share)}</div>
+   <div class="row"><button class="btn2" id="copy" type="button">${esc(t.copy)}</button><button class="btn2" id="share" type="button">${esc(t.share)}</button></div></div>
   <div class="c">${locked()?lockNote():`<button class="link" id="retake" type="button" style="margin-top:18px">↻ ${esc(t.retake)}</button>`}</div></section>`;}
  app.innerHTML=h;app.classList.toggle('still',!anim);if(!anim)app.querySelectorAll('.screen').forEach(e=>e.style.animation='none');
  if(anim)scrollTo({top:0,behavior:'instant'});bind();}
@@ -283,6 +286,7 @@ function bind(){const t=T(),on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('#peek',e=>{e.preventDefault();try{sessionStorage.setItem('yvWorld',S.light);}catch(x){}location.href='app.html#youfinder'+(lang==='en'?'-en':'');});
   on('#copy',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(txt);b.textContent=T().copied;}catch(e){b.textContent=T().copyFailed;}setTimeout(()=>{if($('#copy'))$('#copy').textContent=T().copy;},1800);});
   on('#share',async()=>{if(navigator.share){try{await navigator.share({text:txt});}catch(e){}}else $('#copy').click();});
+  on('#card',()=>{const go=()=>YVShare.open({light:S.light,name:S.name,en:lang==='en'});if(window.YVShare)return go();const s=document.createElement('script');s.src='yv-share.js';s.onload=go;document.head.appendChild(s);});   /* «شارك ضوءك» (client, Dec 2026) */
   on('#retake',()=>{Object.assign(S,{ans:Array(10).fill(null),light:null,worldOpen:false,saved:false});go('welcome');});   /* saved:false: a retaken test is saved too */}}
 function burst(cb){const h=$('#halo');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return cb();
  const r=h.getBoundingClientRect(),b=document.createElement('div');b.className='burst';b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';

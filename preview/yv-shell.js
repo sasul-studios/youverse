@@ -67,7 +67,8 @@ const css=`.ys{position:sticky;top:0;z-index:60;font-family:Almarai,sans-serif; 
 .ys-hr{display:block;height:1px;background:rgba(255,255,255,.09);margin:4px 8px}
 .ys-mi{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;color:rgba(232,246,248,.9);font-size:14.5px;font-weight:700;line-height:1.5}
 .ys-mi svg{width:18px;height:18px;flex:none;color:var(--lc)}a.ys-mi:hover{background:rgba(255,255,255,.08);color:#fff}
-.ys-mi.off{color:rgba(232,246,248,.55);font-weight:400;font-size:13.5px}.ys-mi.off svg{color:rgba(232,246,248,.42)}
+.ys-mi.off{color:rgba(232,246,248,.55);font-weight:400;font-size:13.5px}
+button.ys-mi{width:100%;border:0;background:none;font-family:inherit;text-align:start;cursor:pointer}button.ys-mi:hover{background:rgba(255,255,255,.08);color:#fff}.ys-mi.off svg{color:rgba(232,246,248,.42)}
 @media (max-width:899px){.ys-row{padding:10px 14px;gap:8px}.ys-nav,.ys-acts .ys-sec,.ys-acts .ys-help{display:none}.ys-acts{margin-inline-start:auto;gap:7px}.ys-burger{display:flex}
  .ys-lang{border:1px solid rgba(255,255,255,.2);height:38px;padding:0 11px;border-radius:12px;background:rgba(255,255,255,.07)}.ys-lang svg{display:none}
  .ys-test{font-size:13px;padding:0 13px;height:38px;display:flex;align-items:center;border-radius:12px}
@@ -90,13 +91,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){hd.classList.remove
    then My Space and log out (a visitor with a Light is asked to keep it in an account instead). */
 const LC={H:'#7FB2FF',F:'#F2A93B',O:'#5CE1E6',S:'#F08BB4',C:'#A99BFF'};
 const WN={ar:{H:'عالم المؤسسين',F:'عالم الصنّاع',O:'عالم التأثير',S:'عالم المبدعين',C:'عالم الاكتشاف'},en:{H:'The Founders World',F:'The Makers World',O:'The Influence World',S:'The Creators World',C:'The Discovery World'}};
-const M=en?{your:'Your Light: ',world:'Your world: ',inF:'Your world in YouFinder',full:'Your full result',again:'Retake the test',wait:d=>'You can retake the test from '+d,space:'My Space',out:'Log out',keep:'Create an account to keep your Light',none:'You have not found your Light yet',take:'Find your Light',acct:'My account',hi:n=>'Hi, '+n,open:'Your account',fd:'YouFinder dashboard'}
-          :{your:'ضوؤك: ',world:'عالمك: ',inF:'عالمك في يو فايندر',full:'نتيجتك كاملة',again:'أعد الاختبار',wait:d=>'إعادة الاختبار متاحة من '+d,space:'مساحتي',out:'تسجيل الخروج',keep:'أنشئ حساباً واحفظ ضوءك',none:'لم تكتشف ضوءك بعد',take:'اكتشف ضوءك',acct:'حسابي',hi:n=>'أهلاً، '+n,open:'حسابك',fd:'لوحة اليوفايندر'};
+const M=en?{your:'Your Light: ',world:'Your world: ',inF:'Your world in YouFinder',full:'Your full result',again:'Retake the test',wait:d=>'You can retake the test from '+d,space:'My Space',out:'Log out',keep:'Create an account to keep your Light',share:'Share your Light',none:'You have not found your Light yet',take:'Find your Light',acct:'My account',hi:n=>'Hi, '+n,open:'Your account',fd:'YouFinder dashboard'}
+          :{your:'ضوؤك: ',world:'عالمك: ',inF:'عالمك في يو فايندر',full:'نتيجتك كاملة',again:'أعد الاختبار',wait:d=>'إعادة الاختبار متاحة من '+d,space:'مساحتي',out:'تسجيل الخروج',keep:'أنشئ حساباً واحفظ ضوءك',share:'شارك ضوءك',none:'لم تكتشف ضوءك بعد',take:'اكتشف ضوءك',acct:'حسابي',hi:n=>'أهلاً، '+n,open:'حسابك',fd:'لوحة اليوفايندر'};
 I.planet='<circle cx="12" cy="12" r="5"/><path d="M5.2 15.9C2.6 17.6 1.6 19.2 2.3 20c1.2 1.4 6.4-.6 11.6-4.4s8.8-8 7.9-9.6c-.5-.8-2.3-.6-4.7.4"/>';
 I.doc='<path d="M7 3.5h7l4.5 4.5V20a.6.6 0 0 1-.6.6H7a.6.6 0 0 1-.6-.6V4.1a.6.6 0 0 1 .6-.6Z"/><path d="M14 3.5V8h4.5M9.5 12.5h5.5M9.5 16h5.5"/>';
 I.again='<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 3.5v5.1h-5.1"/>';I.clock='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 I.out='<path d="M14.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3.5"/><path d="M9.5 8 5.5 12l4 4M5.5 12H15"/>';I.keep='<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 11.2-5.6M18 14v6M15 17h6"/>';
-I.spark='<path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2L10 10z"/>';I.board='<rect x="3.5" y="3.5" width="7" height="8" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.6"/>';I.down='<path d="m6 9.5 6 6 6-6"/>';
+I.spark='<path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2L10 10z"/>';I.board='<rect x="3.5" y="3.5" width="7" height="8" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.6"/>';I.down='<path d="m6 9.5 6 6 6-6"/>';I.share='<path d="M12 14.5V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M5.5 11.5v7a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-7"/>';
 let lastAt=0;try{lastAt=+localStorage.getItem('yvTestAt')||0;}catch(e){}
 /* is this account a YouFinder? '1', or '0|<when checked>' (checked again after a day), cached per account */
 let fnd=null;try{fnd=U?localStorage.getItem('yvF:'+U.id):null;}catch(e){}
@@ -107,15 +108,16 @@ function drawMe(){
  const K=light,lc=K?LC[K]:'#5CE1E6',open=me.classList.contains('open'),LL=LN[en?'en':'ar'];
  const pic=()=>K?`<span class="ys-pl"><img src="img/worlds/${K}-96.webp" alt="" width="46" height="46"></span>`:`<span class="ys-pl ys-av">${svg('you')}</span>`;
  const name=first?esc(first):'',label=name||(K?LL[K]:M.acct);
- const mi=(k,t,u,c)=>u?`<a class="ys-mi" role="menuitem" href="${u}">${svg(k)}<span>${t}</span></a>`:`<span class="ys-mi ${c||''}">${svg(k)}<span>${t}</span></span>`;
+ const mi=(k,t,u,c)=>u==='#share'?`<button class="ys-mi" type="button" role="menuitem" data-share>${svg(k)}<span>${t}</span></button>`:u?`<a class="ys-mi" role="menuitem" href="${u}">${svg(k)}<span>${t}</span></a>`:`<span class="ys-mi ${c||''}">${svg(k)}<span>${t}</span></span>`;
  let card='<div class="ys-ch">'+pic()+'<div>'+(K?`<b>${M.your+LL[K]}</b><small>${M.world+WN[en?'en':'ar'][K]}</small>`:`<b>${name?M.hi(name):M.open}</b><small>${M.none}</small>`)+'</div></div>';
  if(K){const wait=lastAt&&Date.now()-lastAt<30*864e5;
-  card+=mi('planet',M.inF,amp(FINDER+q,'w='+K))+mi('doc',M.full,amp(TEST+q,'see=1'))
+  card+=mi('planet',M.inF,amp(FINDER+q,'w='+K))+mi('share',M.share,'#share')+mi('doc',M.full,amp(TEST+q,'see=1'))
    +(wait?mi('clock',M.wait(new Date(lastAt+30*864e5).toLocaleDateString(en?'en-GB':'ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})),'','off'):mi('again',M.again,amp(TEST+q,'again=1')));}
  else card+=mi('spark',M.take,TEST+q);
  card+='<i class="ys-hr"></i>'+(U?(fnd==='1'?mi('board',M.fd,'finder-me.html'+q):'')+mi('you',M.space,'space.html'+q)+mi('out',M.out,amp('account.html'+q,'mode=logout')):mi('keep',M.keep,'account.html'+q));
  me.innerHTML=`<button class="ys-chip" type="button" aria-haspopup="menu" aria-expanded="${open}"${U&&U.email?` title="${esc(U.email)}"`:''}>${pic()}<span class="ys-nm${name?'':' lc'}">${label}</span>${svg('down')}</button><div class="ys-card" role="menu">${card}</div>`;
  me.style.setProperty('--lc',lc);me.classList.toggle('nol',!K);
+ const sh=me.querySelector('[data-share]');if(sh)sh.onclick=()=>{me.classList.remove('open');window.YVShareOpen({light:K,name:first,en});};
  me.querySelector('.ys-chip').onclick=e=>{e.stopPropagation();hd.classList.remove('open');const o=me.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);if(o)sync();};}
 /* the account knows best: its Light (on a new device) and its last test date, read once with the student's own session */
 let synced=false;
@@ -129,6 +131,8 @@ function sync(){if(synced||!U||!ses.access_token)return;synced=true;
   const t=r&&r[0]&&Date.parse(r[0].created_at);if(t&&t>lastAt){lastAt=t;ch=true;}
   if(Array.isArray(f)){const v=f.length?'1':'0|'+Date.now();if(v[0]!==String(fnd||'')[0])ch=true;fnd=v;try{localStorage.setItem('yvF:'+U.id,v);}catch(e){}}
   if(ch)drawMe();});}
+/* «شارك ضوءك»: the card script loads only when someone opens it */
+window.YVShareOpen=o=>{const go=()=>window.YVShare.open(o);if(window.YVShare)return go();const s=document.createElement('script');s.src='yv-share.js';s.onload=go;document.head.appendChild(s);};
 window.YV_SHELL={en,APP,TEST,FINDER,MENTOR,light};
 drawMe();if(U&&(!light||fnd===null))sync();
 })();
